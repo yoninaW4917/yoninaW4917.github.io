@@ -1,0 +1,369 @@
+.page {
+  min-height: 100svh;
+}
+
+/* ——— Origin ————————————————————————————————————————————————————— */
+.originGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: var(--space-8);
+  align-items: start;
+}
+
+.timeline {
+  position: relative;
+  list-style: none;
+  padding: 0;
+  display: grid;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: calc(7.5rem + var(--space-5) + 5px);
+  top: 0.6rem;
+  bottom: 0.6rem;
+  width: 1px;
+  background: var(--line-strong);
+}
+
+.event {
+  display: grid;
+  grid-template-columns: 7.5rem 11px 1fr;
+  gap: var(--space-5);
+  padding-bottom: var(--space-6);
+}
+
+.eventDate {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  letter-spacing: 0.04em;
+  color: var(--fg-soft);
+  text-align: right;
+  padding-top: 0.15rem;
+}
+
+.eventMark {
+  position: relative;
+  width: 11px;
+  height: 11px;
+  margin-top: 0.4rem;
+  border: 1.5px solid var(--fg);
+  border-radius: 50%;
+  background: var(--bg);
+}
+
+.eventMark[data-kind='origin'] {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.eventMark[data-kind='investigate'] {
+  border-radius: 2px;
+}
+
+.eventMark[data-kind='speak'] {
+  border-radius: 1px;
+  transform: rotate(45deg) scale(0.86);
+}
+
+.eventBody {
+  display: grid;
+  gap: 0.2rem;
+  max-width: 34rem;
+}
+
+.eventKind {
+  color: var(--fg-mute);
+}
+
+.eventLabel {
+  font-family: var(--font-serif);
+  font-size: var(--step-1);
+  line-height: 1.2;
+}
+
+.essay {
+  position: sticky;
+  top: calc(var(--header-h) + var(--space-5));
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+}
+
+.essayTitle {
+  font-family: var(--font-serif);
+  font-size: var(--step-2);
+  font-style: italic;
+  line-height: 1.1;
+}
+
+/* ——— Build ——————————————————————————————————————————————————————— */
+.build {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--space-5);
+  row-gap: var(--space-8);
+}
+
+.impact {
+  grid-column: 1 / span 8;
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: start;
+  gap: var(--space-8);
+  align-items: end;
+}
+
+.impact dd {
+  margin: var(--space-2) 0 0;
+}
+
+.figure {
+  font-family: var(--font-serif);
+  font-weight: 330;
+  font-size: var(--step-5);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+
+.impactNote dd {
+  margin-top: var(--space-2);
+  font-size: var(--step--1);
+}
+
+.note {
+  grid-column: 9 / -1;
+  align-self: end;
+  font-family: var(--font-serif);
+  font-size: var(--step-1);
+  font-style: italic;
+  line-height: 1.35;
+}
+
+.flowWrap {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: var(--space-5);
+}
+
+.flow {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--fg);
+}
+
+.step {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  padding: var(--space-5) var(--space-5) var(--space-5) 0;
+}
+
+.step + .step {
+  padding-left: var(--space-5);
+  border-left: 1px solid var(--line);
+}
+
+/* A tick on the rule above each step, with an arrowhead between steps */
+.step::before {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--fg);
+}
+
+.step:first-child::before {
+  background: var(--accent);
+}
+
+.step:last-child::after {
+  content: '';
+  position: absolute;
+  top: -5px;
+  right: 0;
+  border-style: solid;
+  border-width: 5px 0 5px 8px;
+  border-color: transparent transparent transparent var(--fg);
+}
+
+.stepNum {
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  color: var(--accent-text);
+}
+
+.stepName {
+  font-family: var(--font-serif);
+  font-size: var(--step-2);
+  line-height: 1.1;
+}
+
+.stepDetail {
+  font-size: var(--step--1);
+  max-width: 26ch;
+}
+
+.tools {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: var(--space-5);
+  scroll-margin-top: calc(var(--header-h) + var(--space-5));
+}
+
+.toolList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.tool {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.toolFocus {
+  color: var(--accent-text);
+}
+
+.toolName {
+  font-family: var(--font-serif);
+  font-size: var(--step-3);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.disclaimer {
+  max-width: 48rem;
+}
+
+.credits {
+  grid-column: 1 / span 6;
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+}
+
+.credits dl {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.credits dl div {
+  display: flex;
+  gap: var(--space-4);
+  align-items: baseline;
+}
+
+.credits dt {
+  font-family: var(--font-serif);
+  font-size: var(--step-1);
+}
+
+.credits dd {
+  margin: 0;
+  font-size: var(--step--1);
+}
+
+@media (max-width: 900px) {
+  .originGrid {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  .essay {
+    position: static;
+  }
+
+  .build {
+    row-gap: var(--space-7);
+  }
+
+  .impact,
+  .note,
+  .credits {
+    grid-column: 1 / -1;
+  }
+
+  .impact {
+    grid-template-columns: repeat(2, auto);
+    gap: var(--space-6);
+  }
+
+  .impactNote {
+    grid-column: 1 / -1;
+  }
+
+  .flow {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .step:nth-child(3) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .toolList {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .timeline::before {
+    left: 5px;
+  }
+
+  .event {
+    grid-template-columns: 11px 1fr;
+    grid-template-areas:
+      'mark date'
+      '. body';
+    column-gap: var(--space-4);
+    row-gap: var(--space-1);
+  }
+
+  .eventDate {
+    grid-area: date;
+    text-align: left;
+  }
+
+  .eventMark {
+    grid-area: mark;
+    margin-top: 0.3rem;
+  }
+
+  .eventBody {
+    grid-area: body;
+  }
+
+  .flow {
+    grid-template-columns: 1fr;
+  }
+
+  .step + .step {
+    padding-left: 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .step::before {
+    display: none;
+  }
+
+  .step:last-child::after {
+    display: none;
+  }
+}
