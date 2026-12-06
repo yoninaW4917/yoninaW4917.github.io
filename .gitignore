@@ -158,3 +158,6 @@ vite.config.ts.timestamp-*
 
 # Local tooling
 .claude/
+
+# Raw source media dropped in for processing (never committed)
+intake/
