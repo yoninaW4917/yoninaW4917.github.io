@@ -1,0 +1,159 @@
+/*
+  Design tokens — the single source of truth for colour, type, space and motion.
+  Every component reads these custom properties; change them here, not inline.
+*/
+
+:root {
+  /* ——— Palette ———————————————————————————————————————————————
+     Paper and ink, one signal colour (the "datum"), and six chapter
+     atmospheres. The signal is the only saturated colour on the site. */
+  --paper: #f2eee7;
+  --paper-deep: #e7e1d6;
+  --ink: #15120e;
+  --ink-soft: #47413a;
+  --ink-mute: #675f55;
+  --signal: #e0452a;
+  --signal-ink: #b5341d; /* signal for small text on light grounds (AA) */
+  --signal-bright: #ff6a4a; /* signal for small text on dark grounds (AA) */
+
+  --clinic: #e8ecea;
+  --archive: #ebe4d8;
+  --blueprint: #0c1820;
+  --blueprint-line: #27414f;
+  --blueprint-ink: #d5e2e9;
+  --screen: #0b0b0c;
+  --umber: #1b1512;
+  --umber-ink: #ede2d3;
+
+  /* ——— Typography ——————————————————————————————————————————————— */
+  --font-serif: 'Newsreader Variable', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-sans: 'IBM Plex Sans Variable', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+
+  /* Fluid modular scale (≈1.25 at mobile → ≈1.414 at desktop) */
+  --step--2: clamp(0.7rem, 0.68rem + 0.08vw, 0.76rem);
+  --step--1: clamp(0.82rem, 0.79rem + 0.14vw, 0.9rem);
+  --step-0: clamp(1rem, 0.96rem + 0.18vw, 1.11rem);
+  --step-1: clamp(1.18rem, 1.08rem + 0.45vw, 1.42rem);
+  --step-2: clamp(1.42rem, 1.22rem + 0.95vw, 1.98rem);
+  --step-3: clamp(1.75rem, 1.36rem + 1.9vw, 2.95rem);
+  --step-4: clamp(2.2rem, 1.5rem + 3.4vw, 4.5rem);
+  --step-5: clamp(2.8rem, 1.6rem + 5.9vw, 7.2rem);
+  --step-6: clamp(3.4rem, 1.2rem + 10.6vw, 12.5rem);
+
+  --leading-tight: 0.92;
+  --leading-snug: 1.15;
+  --leading-body: 1.6;
+  --tracking-label: 0.14em;
+
+  /* ——— Space ———————————————————————————————————————————————— */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2.25rem;
+  --space-7: 3.5rem;
+  --space-8: 5.5rem;
+  --space-9: 8.5rem;
+  --gutter: clamp(1.25rem, 4.2vw, 3.75rem);
+  --measure: 38rem;
+  --header-h: 4.25rem;
+
+  /* ——— Motion ———————————————————————————————————————————————
+     One entrance curve, one scene curve. No bounce, no elastic. */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-1: 180ms;
+  --dur-2: 420ms;
+  --dur-3: 760ms;
+
+  /* Viewport unit for the chapter system. JS replaces it with a
+     stable pixel value so mobile toolbars don't resize the scroll. */
+  --u: 1svh;
+
+  color-scheme: light;
+}
+
+/* ——— Atmospheres ————————————————————————————————————————————————
+   Any element with data-theme re-maps the semantic colours. Zero specificity,
+   so component classes can override the painted background. */
+:where([data-theme]) {
+  background-color: var(--bg);
+  color: var(--fg);
+}
+
+[data-theme='paper'] {
+  --bg: var(--paper);
+  --fg: var(--ink);
+  --fg-soft: var(--ink-soft);
+  --fg-mute: var(--ink-mute);
+  --line: rgb(21 18 14 / 0.16);
+  --line-strong: rgb(21 18 14 / 0.42);
+  --accent: var(--signal);
+  --accent-text: var(--signal-ink);
+  --surface: var(--paper-deep);
+}
+
+[data-theme='clinic'] {
+  --bg: var(--clinic);
+  --fg: #111614;
+  --fg-soft: #3d4542;
+  --fg-mute: #5d6662;
+  --line: rgb(17 22 20 / 0.15);
+  --line-strong: rgb(17 22 20 / 0.4);
+  --accent: var(--signal);
+  --accent-text: var(--signal-ink);
+  --surface: #dde3e0;
+}
+
+[data-theme='archive'] {
+  --bg: var(--archive);
+  --fg: var(--ink);
+  --fg-soft: var(--ink-soft);
+  --fg-mute: #625b51;
+  --line: rgb(21 18 14 / 0.16);
+  --line-strong: rgb(21 18 14 / 0.42);
+  --accent: var(--signal);
+  --accent-text: var(--signal-ink);
+  --surface: #e0d8ca;
+}
+
+[data-theme='blueprint'] {
+  --bg: var(--blueprint);
+  --fg: var(--blueprint-ink);
+  --fg-soft: #a9bcc7;
+  --fg-mute: #8aa0ad;
+  --line: rgb(213 226 233 / 0.16);
+  --line-strong: rgb(213 226 233 / 0.42);
+  --accent: var(--signal);
+  --accent-text: var(--signal-bright);
+  --surface: #12232d;
+  color-scheme: dark;
+}
+
+[data-theme='screen'] {
+  --bg: var(--screen);
+  --fg: #ecebe8;
+  --fg-soft: #b6b4ae;
+  --fg-mute: #92908a;
+  --line: rgb(236 235 232 / 0.14);
+  --line-strong: rgb(236 235 232 / 0.4);
+  --accent: var(--signal);
+  --accent-text: var(--signal-bright);
+  --surface: #161617;
+  color-scheme: dark;
+}
+
+[data-theme='umber'] {
+  --bg: var(--umber);
+  --fg: var(--umber-ink);
+  --fg-soft: #c2b5a4;
+  --fg-mute: #a39583;
+  --line: rgb(237 226 211 / 0.15);
+  --line-strong: rgb(237 226 211 / 0.4);
+  --accent: var(--signal);
+  --accent-text: var(--signal-bright);
+  --surface: #261e1a;
+  color-scheme: dark;
+}
