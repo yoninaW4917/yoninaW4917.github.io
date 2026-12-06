@@ -138,9 +138,12 @@ export type Achievement = {
 export type Reel = {
   id: string;
   shortcode: string;
+  /** Instagram path segment: /p/ for posts, /reel/ for reels */
+  kind: 'post' | 'reel';
   date: string;
-  title: string | null;
-  poster: MediaAsset;
+  /** The on-screen caption, quoted as it appears on the cover */
+  caption: string;
+  cover: MediaAsset & { src: string };
 };
 
 export type PianoMoment = {
@@ -152,22 +155,27 @@ export type PianoMoment = {
   pitch: number;
 };
 
-export type Recording = {
+export type Track = {
   id: string;
   title: string;
-  composer: string | null;
-  context: string | null;
-  media: MediaAsset & { kind: 'audio' | 'video' };
+  /** The larger work it belongs to, e.g. "Suite bergamasque" */
+  from?: string;
+  composer: string;
+  /** Path under /public, e.g. /media/piano/debussy-clair-de-lune.mp3; null until recorded */
+  src: string | null;
 };
 
 export type Artwork = {
   id: string;
+  /** As written on the work. "Untitled" when the work carries no title. */
   title: string;
-  year: string | null;
-  medium: string | null;
-  dimensions: string | null;
-  note: string | null;
-  image: MediaAsset;
+  /** Date written on the work (YYYY-MM-DD), or null if it carries none */
+  date: string | null;
+  medium: 'graphite' | 'digital';
+  /** Full-size image for the viewer */
+  image: MediaAsset & { src: string; width: number; height: number };
+  /** Smaller file hung on the wall */
+  thumb: string;
 };
 
 export type WritingEntry = {
@@ -175,11 +183,17 @@ export type WritingEntry = {
   title: string;
   date: string | null;
   kind: string;
-  standfirst: string;
-  readingTime: string | null;
-  /** Where the piece was first published */
+  /** Used for search and share previews */
+  description: string;
+  /** A line quoted verbatim from the text, shown on the preview */
+  excerpt?: string;
+  /** Atmosphere drawn beside the preview */
+  motif?: 'passing' | 'clock';
+  /**
+    Full text lives in src/content/essays/<slug>.md (paragraphs separated by
+    a blank line). Pieces without a file link to where they were published.
+  */
   source?: ExternalLink;
-  /** Full text, one string per paragraph. Leave empty to link out. */
-  body: string[];
-  placeholder?: boolean;
+  /** Between Moments, or a piece shown in the archive beneath it */
+  collection: 'between-moments' | 'archive';
 };

@@ -26,12 +26,10 @@ type Page = { path: string; title: string; description: string; type: 'website' 
 
 const pages: Page[] = [
   ...routeMeta.map((r) => ({ ...r, type: 'website' as const })),
-  ...writing
-    .filter((w) => !w.placeholder)
-    .map((w) => ({
+  ...writing.map((w) => ({
       path: `/creative/writing/${w.slug}`,
       title: `${w.title} — ${siteName}`,
-      description: w.standfirst,
+      description: w.description,
       type: 'article' as const,
     })),
 ];

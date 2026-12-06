@@ -1,25 +1,73 @@
 import type { Artwork } from './types';
 
 /*
-  Drawing & visual art. Each plate is a placeholder until a real image is
-  added: put the file in /public/media/artwork, set `image.src`, `width`,
-  `height` and `alt`, and fill in title, year, medium and a short note.
-  Large images: export ~2400px on the long edge as .webp or .jpg (≤ 600 KB).
+  The Sketchbook. Titles and dates are copied from what is written on each
+  work; nothing is inferred. Graphite pieces are photographed in the
+  sketchbook, on the desk, and are shown that way.
+
+  To add a drawing: export two WebP files to /public/media/artwork
+  (<id>.webp ≈1440px on the long side for photographs, native size for
+  digital work, and <id>-sm.webp at 720px wide), strip location metadata,
+  then add an entry. Order = order on the wall.
 */
 
-const plate = (n: number, title: string): Artwork => ({
-  id: `plate-${n}`,
-  title,
-  year: null,
-  medium: null,
-  dimensions: null,
-  note: null,
-  image: { src: null, alt: '', width: 4, height: 5 },
+const files = (id: string, width: number, height: number, alt: string) => ({
+  image: { src: `/media/artwork/${id}.webp`, alt, width, height },
+  thumb: `/media/artwork/${id}-sm.webp`,
 });
 
-export const artworks: Artwork[] = [plate(1, 'Plate I'), plate(2, 'Plate II'), plate(3, 'Plate III'), plate(4, 'Plate IV'), plate(5, 'Plate V')];
+export const artworks: Artwork[] = [
+  {
+    id: 'levi-ackerman',
+    title: 'Levi Ackerman',
+    date: '2025-06-21',
+    medium: 'graphite',
+    ...files(
+      'levi-ackerman',
+      1440,
+      2560,
+      'Graphite drawing in a spiral sketchbook on a wooden desk: a figure in a flowing cloak lunges forward with a blade in each hand. Titled “Levi Ackerman”, signed and dated, with a pencil resting beside it.',
+    ),
+  },
+  {
+    id: 'omi',
+    title: 'Omi',
+    date: '2026-10-23',
+    medium: 'digital',
+    ...files(
+      'omi',
+      1320,
+      1714,
+      'Digital line sketch of a character in a cap with a single red stripe, leaping sideways and aiming a pistol, one blue eye visible. Titled “Omi” and dated.',
+    ),
+  },
+  {
+    id: 'talia',
+    title: 'Talia',
+    date: '2026-10-23',
+    medium: 'digital',
+    ...files(
+      'talia',
+      1320,
+      1934,
+      'Digital sketch in black and red line of a seated character with one knee raised, a long braid falling behind and the lower face masked. Titled “Talia” and dated.',
+    ),
+  },
+  {
+    id: 'untitled-portrait',
+    title: 'Untitled',
+    date: null,
+    medium: 'graphite',
+    ...files(
+      'untitled-portrait',
+      1440,
+      2560,
+      'Graphite portrait in a spiral sketchbook on a wooden desk: a young man with a bandage across his forehead trailing loose behind him and a plaster on his cheek. Signed, with a pencil laid across the top of the page.',
+    ),
+  },
+];
 
-export const artIntro = {
-  headline: 'Drawing',
-  body: 'A small exhibition. Select a plate to view it full screen; use the arrow keys to move between works.',
+export const mediumLabel: Record<Artwork['medium'], string> = {
+  graphite: 'Graphite, sketchbook',
+  digital: 'Digital',
 };
