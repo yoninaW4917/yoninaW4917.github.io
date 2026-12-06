@@ -1,0 +1,127 @@
+.page {
+  min-height: 100svh;
+}
+
+.room {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--space-5);
+  row-gap: var(--space-5);
+  padding-top: calc(var(--header-h) + var(--space-7));
+}
+
+.room > * {
+  grid-column: 1 / -1;
+}
+
+.kicker {
+  display: flex;
+  gap: 0.9em;
+  align-items: baseline;
+  color: var(--fg-soft);
+}
+
+.kicker b {
+  font-weight: 400;
+  color: var(--accent-text);
+}
+
+.headline {
+  font-family: var(--font-serif);
+  font-weight: 330;
+  font-size: clamp(2.8rem, 0.6rem + 8.6vw, 9.6rem);
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  font-variation-settings: 'opsz' 72;
+  max-width: 12ch;
+}
+
+.stop {
+  margin-left: 0.04em;
+}
+
+.lede {
+  grid-column: 1 / span 5;
+  align-self: start;
+  margin-top: var(--space-7);
+  color: var(--fg-soft);
+}
+
+.rows {
+  grid-column: 7 / -1;
+  grid-row: span 2;
+  margin-top: var(--space-7);
+  border-top: 1px solid var(--line-strong);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 7rem 1fr auto;
+  align-items: baseline;
+  gap: var(--space-4);
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.value {
+  display: grid;
+  gap: 0.2rem;
+  font-family: var(--font-serif);
+  font-size: var(--step-2);
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+  transition: transform var(--dur-2) var(--ease-out);
+}
+
+.note {
+  font-family: var(--font-sans);
+}
+
+.arrow {
+  font-size: var(--step-1);
+  color: var(--fg-mute);
+  transition:
+    transform var(--dur-2) var(--ease-out),
+    color var(--dur-1);
+}
+
+.row:hover .value,
+.row:focus-visible .value {
+  transform: translateX(0.35rem);
+}
+
+.row:hover .arrow,
+.row:focus-visible .arrow {
+  color: var(--accent-text);
+  transform: translate(0.15rem, -0.15rem);
+}
+
+.place {
+  grid-column: 1 / span 5;
+  align-self: end;
+}
+
+@media (max-width: 900px) {
+  .lede,
+  .rows,
+  .place {
+    grid-column: 1 / -1;
+  }
+
+  .rows {
+    grid-row: auto;
+    margin-top: var(--space-5);
+  }
+
+  .lede {
+    margin-top: var(--space-5);
+  }
+
+  .row {
+    grid-template-columns: 5.5rem 1fr auto;
+  }
+
+  .value {
+    font-size: var(--step-1);
+  }
+}
