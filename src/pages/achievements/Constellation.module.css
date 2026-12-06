@@ -1,0 +1,251 @@
+.root {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.chart {
+  --label-w: 9.5rem;
+  position: relative;
+  display: grid;
+  padding-top: 2.25rem;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+/* Year gridlines span every lane */
+.years {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--label-w);
+  right: 0;
+  pointer-events: none;
+}
+
+.year {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  padding-left: 0.4rem;
+  border-left: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: 0.06em;
+  color: var(--fg-mute);
+}
+
+.year:last-child {
+  border-left-style: dashed;
+}
+
+.lane {
+  display: grid;
+  grid-template-columns: var(--label-w) 1fr;
+  align-items: center;
+  height: 3.1rem;
+  border-top: 1px solid var(--line);
+}
+
+.laneLabel {
+  color: var(--fg-soft);
+}
+
+.track {
+  position: relative;
+  height: 100%;
+}
+
+.span {
+  position: absolute;
+  top: 50%;
+  height: 3px;
+  transform: translateY(-50%);
+  background: color-mix(in srgb, var(--fg) 22%, transparent);
+}
+
+.markWrap {
+  position: absolute;
+  top: 50%;
+  width: 0;
+  height: 0;
+}
+
+.mark {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+}
+
+.dot {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1.5px solid var(--fg);
+  background: var(--bg);
+  transition: background-color var(--dur-1);
+}
+
+.mark[data-highlight] .dot,
+.dot[data-k='solid'] {
+  background: var(--fg);
+}
+
+.mark[data-team] .dot,
+.dot[data-k='team'] {
+  background: var(--bg);
+  border-style: dashed;
+  border-width: 1.5px;
+}
+
+.mark:hover .dot,
+.mark:focus-visible .dot,
+.mark[aria-expanded='true'] .dot {
+  background: var(--accent);
+  border-color: var(--accent);
+  border-style: solid;
+}
+
+.mark:hover,
+.mark:focus-visible {
+  z-index: 3;
+}
+
+.tip {
+  position: absolute;
+  bottom: calc(100% + 0.2rem);
+  left: 50%;
+  z-index: 4;
+  display: grid;
+  gap: 0.1rem;
+  width: max-content;
+  max-width: 17rem;
+  padding: 0.45rem 0.6rem;
+  transform: translateX(-50%) translateY(4px);
+  font-family: var(--font-serif);
+  font-size: var(--step--1);
+  line-height: 1.25;
+  text-align: left;
+  color: var(--bg);
+  background: var(--fg);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity var(--dur-1),
+    transform var(--dur-2) var(--ease-out);
+}
+
+.markWrap[data-edge='end'] .tip {
+  left: auto;
+  right: -6px;
+  transform: translateY(4px);
+}
+
+.markWrap[data-edge='start'] .tip {
+  left: -6px;
+  transform: translateY(4px);
+}
+
+.tipDate {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.mark:hover .tip,
+.mark:focus-visible .tip {
+  opacity: 1;
+  transform: translateX(-50%);
+}
+
+.markWrap[data-edge] .mark:hover .tip,
+.markWrap[data-edge] .mark:focus-visible .tip {
+  transform: none;
+}
+
+/* ——— Key and card ———————————————————————————————————————————————— */
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+}
+
+.keyItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.keyBar {
+  display: inline-block;
+  width: 26px;
+  height: 3px;
+  background: color-mix(in srgb, var(--fg) 22%, transparent);
+}
+
+.cardSlot {
+  min-height: 15rem;
+}
+
+.card {
+  max-width: 46rem;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  overflow: hidden;
+}
+
+.cardInner {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-5) var(--space-6) var(--space-6);
+}
+
+.cardHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-4);
+}
+
+.close {
+  display: inline-flex;
+  gap: 0.5em;
+  align-items: baseline;
+}
+
+.close span {
+  font-family: var(--font-sans);
+  font-size: 1.4em;
+  line-height: 0;
+}
+
+.close:hover {
+  color: var(--accent-text);
+}
+
+.cardTitle {
+  font-family: var(--font-serif);
+  font-weight: 380;
+  font-size: var(--step-2);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+
+.cardText {
+  max-width: 40rem;
+  color: var(--fg-soft);
+}
+
+.empty {
+  padding-top: var(--space-3);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: var(--step-1);
+}

@@ -1,0 +1,111 @@
+.page {
+  min-height: 100svh;
+}
+
+/* ——— Featured stories ——————————————————————————————————————————— */
+.featured {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-8) var(--space-7);
+}
+
+.story {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--fg);
+}
+
+.story:nth-child(even) {
+  margin-top: var(--space-8);
+}
+
+.storyNum {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: var(--step-4);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  color: var(--accent-text);
+}
+
+.storyTitle {
+  font-family: var(--font-serif);
+  font-weight: 380;
+  font-size: var(--step-2);
+  line-height: 1.12;
+  letter-spacing: -0.012em;
+  max-width: 26ch;
+}
+
+.storyText {
+  max-width: 36rem;
+  color: var(--fg-soft);
+}
+
+/* ——— Filters ————————————————————————————————————————————————————— */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-7);
+}
+
+.filter {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.55em;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition:
+    background-color var(--dur-1),
+    color var(--dur-1),
+    border-color var(--dur-1);
+}
+
+.filter:hover {
+  border-color: var(--fg);
+}
+
+.filter[aria-pressed='true'] {
+  color: var(--bg);
+  background: var(--fg);
+  border-color: var(--fg);
+}
+
+.count {
+  opacity: 0.6;
+}
+
+.chartWrap {
+  margin-bottom: var(--space-8);
+}
+
+.registerHead {
+  margin-bottom: var(--space-5);
+}
+
+@media (max-width: 900px) {
+  .featured {
+    grid-template-columns: 1fr;
+    gap: var(--space-7);
+  }
+
+  .story:nth-child(even) {
+    margin-top: 0;
+  }
+
+  /* The chart needs width to be legible; small screens get the register only */
+  .chartWrap {
+    display: none;
+  }
+}

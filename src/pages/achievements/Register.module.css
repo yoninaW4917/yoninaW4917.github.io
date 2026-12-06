@@ -1,0 +1,183 @@
+.register {
+  display: grid;
+  gap: var(--space-7);
+}
+
+.year {
+  display: grid;
+  grid-template-columns: minmax(7rem, 1fr) minmax(0, 5fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.yearLabel {
+  position: sticky;
+  top: calc(var(--header-h) + var(--space-4));
+  display: grid;
+  gap: var(--space-2);
+  font-family: var(--font-serif);
+  font-weight: 330;
+  font-size: var(--step-4);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  font-variant-numeric: lining-nums;
+}
+
+.rows {
+  border-top: 1px solid var(--fg);
+}
+
+.row {
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.rowButton {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr) 9rem 1.25rem;
+  gap: var(--space-4);
+  align-items: baseline;
+  width: 100%;
+  padding-block: var(--space-4);
+  text-align: left;
+  transition: background-color var(--dur-1);
+}
+
+.rowButton:hover {
+  background: color-mix(in srgb, var(--fg) 4%, transparent);
+}
+
+.date {
+  color: var(--fg-soft);
+}
+
+.what {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: var(--step-1);
+  line-height: 1.2;
+}
+
+.issuer {
+  font-size: var(--step--1);
+  color: var(--fg-soft);
+}
+
+.cat {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  color: var(--fg-mute);
+}
+
+.team {
+  padding: 0 0.4em;
+  border: 1px dashed currentColor;
+  border-radius: 999px;
+}
+
+.toggle {
+  position: relative;
+  width: 0.9rem;
+  height: 0.9rem;
+  align-self: center;
+}
+
+.toggle::before,
+.toggle::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform var(--dur-2) var(--ease-out);
+}
+
+.toggle::after {
+  transform: rotate(90deg);
+}
+
+.row[data-open] .toggle::after {
+  transform: rotate(0deg);
+}
+
+.row[data-open] .rowButton {
+  color: var(--accent-text);
+}
+
+.row[data-open] .title {
+  color: var(--fg);
+}
+
+.detail {
+  padding: 0 0 var(--space-5) calc(9.5rem + var(--space-4));
+}
+
+.detailInner {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 44rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .detail:not([hidden]) .detailInner {
+    animation: open var(--dur-2) var(--ease-out);
+  }
+}
+
+@keyframes open {
+  from {
+    opacity: 0;
+    transform: translateY(-0.4rem);
+  }
+}
+
+@media (max-width: 900px) {
+  .year {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+
+  .yearLabel {
+    position: static;
+    grid-auto-flow: column;
+    justify-content: start;
+    align-items: baseline;
+    gap: var(--space-4);
+    font-size: var(--step-3);
+  }
+
+  .rowButton {
+    grid-template-columns: minmax(0, 1fr) 1.25rem;
+    grid-template-areas:
+      'date toggle'
+      'what what'
+      'cat cat';
+    row-gap: var(--space-2);
+  }
+
+  .date {
+    grid-area: date;
+  }
+
+  .what {
+    grid-area: what;
+  }
+
+  .cat {
+    grid-area: cat;
+  }
+
+  .toggle {
+    grid-area: toggle;
+  }
+
+  .detail {
+    padding-left: 0;
+  }
+}
