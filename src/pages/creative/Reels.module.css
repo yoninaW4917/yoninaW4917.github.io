@@ -1,0 +1,236 @@
+/* ——— The account total ——————————————————————————————————————————— */
+.stat {
+  display: grid;
+  gap: var(--space-2);
+  margin-bottom: var(--space-7);
+}
+
+.figure {
+  font-family: var(--font-serif);
+  font-size: var(--step-6);
+  line-height: var(--leading-tight);
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* ——— Covers, hung at staggered heights ———————————————————————————— */
+.row {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
+  gap: clamp(1rem, 2.6vw, 2.75rem);
+  align-items: start;
+  perspective: 1600px;
+}
+
+.row[data-count='3'] {
+  --cols: 3;
+  max-width: 62rem;
+}
+
+.row[data-count='2'] {
+  --cols: 2;
+  max-width: 42rem;
+}
+
+.row[data-count='1'] {
+  --cols: 1;
+  max-width: 21rem;
+}
+
+.item {
+  display: grid;
+  gap: var(--space-3);
+}
+
+/* 0, 3, 1, 4 rem: a rhythm, not a grid */
+.item:nth-child(4n + 2) {
+  margin-top: 3rem;
+}
+
+.item:nth-child(4n + 3) {
+  margin-top: 1rem;
+}
+
+.item:nth-child(4n + 4) {
+  margin-top: 4rem;
+}
+
+.cover {
+  display: block;
+  width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  outline: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: 0 40px 70px -40px rgb(0 0 0 / 0.9);
+  transform: rotateY(calc((var(--i) - 1.5) * -3deg));
+  transition:
+    transform var(--dur-3) var(--ease-out),
+    outline-color var(--dur-2);
+  cursor: zoom-in;
+}
+
+.cover:hover,
+.cover:focus-visible {
+  transform: translateY(-0.6rem) rotateY(0deg);
+  outline-color: var(--accent);
+}
+
+.cover:focus-visible {
+  outline-width: 2px;
+  outline-offset: 4px;
+}
+
+.img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-mute);
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  align-items: baseline;
+  margin-top: var(--space-7);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line);
+  font-size: var(--step--1);
+}
+
+/* ——— Viewer ———————————————————————————————————————————————————————— */
+.viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  grid-template-columns: auto minmax(0, 22rem);
+  justify-content: center;
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 5rem);
+  padding: var(--space-6) var(--gutter);
+  background: transparent;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgb(8 8 9 / 0.94);
+}
+
+.viewerCover {
+  position: relative;
+  height: min(86svh, 56rem);
+  width: auto;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+.viewerText {
+  position: relative;
+  display: grid;
+  gap: var(--space-5);
+  justify-items: start;
+}
+
+.viewerCaption {
+  font-family: var(--font-serif);
+  font-size: var(--step-3);
+  line-height: var(--leading-snug);
+}
+
+.viewerNav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cover {
+    transform: none;
+    transition: outline-color var(--dur-2);
+  }
+
+  .cover:hover,
+  .cover:focus-visible {
+    transform: none;
+  }
+}
+
+/* Tablet and phone: one row you swipe through, the covers keep their size */
+@media (max-width: 900px) {
+  .row,
+  .row[data-count] {
+    display: flex;
+    gap: var(--space-4);
+    max-width: none;
+    margin-inline: calc(-1 * var(--gutter));
+    padding: var(--space-2) var(--gutter) var(--space-4);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+
+  .item {
+    flex: 0 0 min(58vw, 15rem);
+    scroll-snap-align: start;
+  }
+
+  .item:nth-child(odd) {
+    margin-top: 0;
+  }
+
+  .item:nth-child(even) {
+    margin-top: 1.5rem;
+  }
+
+  .cover {
+    transform: none;
+  }
+
+  .viewer {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 1fr) auto;
+    justify-items: center;
+    gap: var(--space-4);
+    padding: var(--space-5) var(--gutter);
+  }
+
+  .viewerCover {
+    height: auto;
+    max-height: 100%;
+    max-width: 100%;
+    min-height: 0;
+  }
+
+  .viewerText {
+    width: 100%;
+    gap: var(--space-3);
+  }
+
+  .viewerCaption {
+    font-size: var(--step-1);
+  }
+
+  .viewerNav {
+    margin-top: var(--space-2);
+    gap: var(--space-4);
+  }
+}

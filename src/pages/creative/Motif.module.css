@@ -1,0 +1,121 @@
+/* ——— Passing: scenery from a train window ———————————————————————————— */
+.passing {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 5.5rem;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+}
+
+.passing[data-size='reader'] {
+  height: 7rem;
+}
+
+.row {
+  position: absolute;
+  left: 0;
+  width: 200%;
+  background-repeat: repeat-x;
+  background-position: 0 50%;
+}
+
+/* Far: small, dense, slow. Near: larger, sparse, fast. */
+.row[data-row='far'] {
+  top: 18%;
+  height: 4px;
+  background-image: radial-gradient(circle, var(--fg-mute) 1.2px, transparent 1.6px);
+  background-size: 14px 4px;
+  --speed: 38s;
+  opacity: 0.6;
+}
+
+.row[data-row='mid'] {
+  top: 46%;
+  height: 6px;
+  background-image: radial-gradient(circle, var(--fg-soft) 2px, transparent 2.5px);
+  background-size: 46px 6px;
+  --speed: 19s;
+}
+
+.row[data-row='near'] {
+  top: 76%;
+  height: 10px;
+  background-image: radial-gradient(circle, var(--fg) 3.5px, transparent 4px);
+  background-size: 130px 10px;
+  --speed: 8s;
+}
+
+.passenger {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 11px;
+  height: 11px;
+  margin: -5.5px 0 0 -5.5px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 5px var(--bg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .row {
+    animation: pass var(--speed) linear infinite;
+  }
+}
+
+@keyframes pass {
+  to {
+    translate: -50% 0;
+  }
+}
+
+/* ——— Clock: twenty seconds ——————————————————————————————————————————— */
+.clock {
+  --r: 2.4rem;
+  position: relative;
+  display: block;
+  width: calc(var(--r) * 2 + 1rem);
+  aspect-ratio: 1;
+}
+
+.clock[data-size='reader'] {
+  --r: 3.2rem;
+}
+
+.tick,
+.hand {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+}
+
+.tick {
+  width: 5px;
+  height: 5px;
+  margin: -2.5px 0 0 -2.5px;
+  background: var(--fg-mute);
+  transform: rotate(calc(var(--k) * 18deg)) translateY(calc(-1 * var(--r)));
+}
+
+.hand {
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  background: var(--accent);
+  transform: rotate(0deg) translateY(calc(-1 * var(--r)));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hand {
+    animation: second 20s steps(20) infinite;
+  }
+}
+
+@keyframes second {
+  to {
+    transform: rotate(360deg) translateY(calc(-1 * var(--r)));
+  }
+}

@@ -1,116 +1,83 @@
 import { useRef } from 'react';
-import { contentPractice } from '../../content/reels';
-import { pianoIntro } from '../../content/piano';
-import { artIntro, artworks } from '../../content/artwork';
+import { artworks } from '../../content/artwork';
+import { pianoNote } from '../../content/piano';
+import { collection } from '../../content/writing';
 import { PageHero } from '../../components/ui/PageHero';
 import { Section } from '../../components/ui/Section';
 import { NextDoor } from '../../components/layout/NextDoor';
 import { MotionScope } from '../../components/ui/MotionScope';
 import { useSectionThemes } from '../../lib/useSectionThemes';
 import { useDocumentMeta } from '../../lib/useDocumentMeta';
-import { ReelGallery } from './ReelGallery';
-import { PianoRoom } from './PianoRoom';
-import { Exhibition } from './Exhibition';
-import { WritingList } from './WritingList';
+import { ReelExhibit } from './ReelExhibit';
+import { Sketchbook } from './Sketchbook';
+import { ListeningRoom } from './ListeningRoom';
+import { BetweenMoments } from './BetweenMoments';
 import s from './Creative.module.css';
 
 /*
-  Creative & Digital Media: four rooms on one page, each in its own
-  atmosphere. The header follows whichever room is under it.
+  Creative & Digital Media: four rooms, each in its own atmosphere.
+  Screen for the reels, a dark gallery wall for drawings, manuscript paper for
+  the piano, plain paper for the essays. The header follows the room beneath it.
 */
+const ROOMS = [
+  { id: 'content', n: '01', label: 'Digital media' },
+  { id: 'drawing', n: '02', label: 'The Sketchbook' },
+  { id: 'piano', n: '03', label: 'The Listening Room' },
+  { id: 'writing', n: '04', label: collection.title },
+];
+
 export default function CreativePage() {
   const ref = useRef<HTMLElement>(null);
   useSectionThemes(ref, 'screen');
   useDocumentMeta('/creative');
-  const hasDrawings = artworks.some((a) => a.image.src);
 
   return (
     <MotionScope>
       <main ref={ref} className={s.page}>
         <div data-theme="screen" className={s.screenRoom}>
-          <PageHero
-            number="05"
-            chapterId="media"
-            kicker="Creative & Digital Media"
-            title="The other half of the work."
-            lede={
-              <p>
-                Short-form video, the piano, drawing and writing. Different instruments for the same habit: noticing what
-                people need and making something that meets them there.
-              </p>
-            }
-            meta={[
-              { k: 'Content', v: `${contentPractice.handle} on Instagram` },
-              { k: 'Piano', v: 'Credit Valley Hospital · RCM Level 10' },
-              { k: 'Drawing', v: 'A small exhibition' },
-              { k: 'Writing', v: 'Essays and reflections' },
-            ]}
-          />
-  
-          <Section
-            id="content"
-            index="01"
-            label={`Digital content · ${contentPractice.kind}`}
-            title="Stories in nine by sixteen."
-            intro={
-              <p>
-                {contentPractice.intro}{' '}
-                <a className="link" href={contentPractice.href} target="_blank" rel="noreferrer">
-                  {contentPractice.handle}
-                </a>
-              </p>
-            }
-          >
-            <div className="wrap">
-              <ReelGallery />
-              <aside className={s.also}>
-                <p className="t-label mute">{contentPractice.alsoTitle}</p>
-                <p>{contentPractice.also}</p>
-              </aside>
-            </div>
+          <PageHero number="05" chapterId="media" kicker="Creative & Digital Media" title="Seen, heard, written.">
+            <nav aria-label="Rooms">
+              <ul role="list" className={s.rooms}>
+                {ROOMS.filter((r) => r.id !== 'drawing' || artworks.length > 0).map((r) => (
+                  <li key={r.id}>
+                    <a href={`#${r.id}`}>
+                      <b>{r.n}</b>
+                      {r.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </PageHero>
+
+          <Section id="content" index="01" label="Digital media" title="Stories in nine by sixteen.">
+            <ReelExhibit />
           </Section>
         </div>
-  
+
+        {artworks.length > 0 && (
+          <Section id="drawing" index="02" label="Drawing" title="The Sketchbook" theme="umber" className={s.room}>
+            <Sketchbook />
+          </Section>
+        )}
+
         <Section
           id="piano"
-          index="02"
+          index="03"
           label="Piano"
-          title={pianoIntro.headline}
-          theme="umber"
-          intro={
-            <>
-              {pianoIntro.body.map((p) => (
-                <p key={p.slice(0, 24)}>{p}</p>
-              ))}
-            </>
-          }
+          title="The Listening Room"
+          theme="archive"
+          intro={<p>{pianoNote}</p>}
           className={s.room}
         >
-          <PianoRoom />
+          <ListeningRoom />
         </Section>
-  
+
         <div data-theme="paper">
-          <Section
-            id="drawing"
-            index="03"
-            label={artIntro.headline}
-            title="A small exhibition."
-            intro={
-              <p>
-                {hasDrawings
-                  ? artIntro.body
-                  : 'The drawings will hang here. Each marked frame shows where a work will go.'}
-              </p>
-            }
-            className={s.room}
-          >
-            <Exhibition />
+          <Section id="writing" index="04" label="Writing" title={collection.title} className={s.room}>
+            <BetweenMoments />
           </Section>
-  
-          <Section id="writing" index="04" label="Writing" title="Essays and reflections." className={s.room}>
-            <WritingList />
-          </Section>
-  
+
           <NextDoor number="07" title="Contact" to="/contact" />
         </div>
       </main>
