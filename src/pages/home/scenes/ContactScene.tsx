@@ -15,7 +15,6 @@ export function ContactScene() {
     { k: 'Email', v: profile.email, href: mailto(), external: false },
     { k: 'LinkedIn', v: 'in/yoninaw', href: profile.links.linkedin.href, external: true },
     { k: 'GitHub', v: 'yoninaW4917', href: profile.links.github.href, external: true },
-    { k: 'Instagram', v: '@yoninawu.exe', href: profile.links.instagram.href, external: true },
     { k: 'Résumé', v: resume.external ? 'PDF' : 'On request', href: resume.href, external: resume.external },
   ];
   return (

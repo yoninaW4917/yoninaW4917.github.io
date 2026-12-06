@@ -19,7 +19,6 @@ export default function ContactPage() {
     { k: 'Email', v: profile.email, href: mailto(), external: false, note: 'The quickest way to reach me' },
     { k: 'LinkedIn', v: 'in/yoninaw', href: profile.links.linkedin.href, external: true, note: null },
     { k: 'GitHub', v: 'yoninaW4917', href: profile.links.github.href, external: true, note: null },
-    { k: 'Instagram', v: '@yoninawu.exe', href: profile.links.instagram.href, external: true, note: null },
     {
       k: 'Résumé',
       v: resume.external ? 'Download the PDF' : 'On request',

@@ -46,7 +46,6 @@ export const profile = {
   links: {
     linkedin: { label: 'LinkedIn', href: 'https://www.linkedin.com/in/yoninaw' },
     github: { label: 'GitHub', href: 'https://github.com/yoninaW4917' },
-    instagram: { label: 'Instagram', href: 'https://www.instagram.com/yoninawu.exe/' },
   } satisfies Record<string, ExternalLink>,
 } as const;
 
