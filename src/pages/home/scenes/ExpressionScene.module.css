@@ -1,0 +1,159 @@
+.scene {
+  grid-template-rows: auto 1fr;
+  row-gap: var(--space-6);
+}
+
+.text {
+  grid-column: 1 / span 6;
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+}
+
+.headline {
+  font-size: clamp(2.1rem, 1.3rem + 2.9vw, 4.1rem);
+  max-width: 14ch;
+}
+
+.body {
+  color: var(--fg-soft);
+  max-width: 42ch;
+}
+
+.staff {
+  grid-column: 1 / -1;
+  position: relative;
+  align-self: center;
+  height: clamp(7rem, 16svh, 10rem);
+  margin-bottom: var(--space-8);
+}
+
+.lines {
+  position: absolute;
+  inset: 0;
+}
+
+.line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--line-strong);
+}
+
+.bar,
+.barEnd {
+  position: absolute;
+  top: 0;
+  height: calc(100% + 1px);
+  width: 1px;
+  background: var(--line-strong);
+  transform-origin: 50% 0;
+}
+
+.bar {
+  left: 0;
+  box-shadow: 4px 0 0 var(--line-strong);
+}
+
+.barEnd {
+  right: 0;
+  width: 3px;
+  background: var(--fg-soft);
+  box-shadow: -6px 0 0 -1px var(--line-strong);
+}
+
+.notes {
+  position: absolute;
+  inset: 0;
+}
+
+.note {
+  position: absolute;
+  left: calc(var(--x) * 1%);
+  top: calc(100% - var(--pitch) * 12.5%);
+  width: 0;
+  height: 0;
+}
+
+.head {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 22px;
+  height: 22px;
+  transform: translate(-50%, -50%) rotate(-20deg) scaleY(0.78);
+  border-radius: 50%;
+  background: var(--fg);
+}
+
+.stem {
+  position: absolute;
+  left: 9px;
+  bottom: 0;
+  width: 1.5px;
+  height: 4.6rem;
+  background: var(--fg);
+}
+
+.noteLink {
+  position: absolute;
+  left: 1.5rem;
+  top: 0.4rem;
+  display: grid;
+  gap: 0.1rem;
+  width: max-content;
+  max-width: 14rem;
+  padding: 0.3rem 0.4rem;
+  margin: -0.3rem -0.4rem;
+}
+
+.noteLabel {
+  font-family: var(--font-serif);
+  font-size: var(--step-2);
+  font-style: italic;
+  line-height: 1.1;
+  transition: color var(--dur-1);
+}
+
+.noteSub {
+  font-size: var(--step--1);
+  color: var(--fg-soft);
+}
+
+.noteLink:hover .noteLabel,
+.noteLink:focus-visible .noteLabel {
+  color: var(--accent-text);
+}
+
+@media (max-width: 900px) {
+  .text {
+    grid-column: 1 / -1;
+  }
+
+  .noteSub {
+    display: none;
+  }
+
+  .noteLabel {
+    font-size: var(--step-1);
+  }
+}
+
+@media (max-width: 600px) {
+  .body {
+    font-size: var(--step--1);
+  }
+
+  .stem {
+    height: 3.2rem;
+  }
+
+  .noteLink {
+    left: 1rem;
+  }
+
+  .note {
+    left: calc(var(--x) * 0.82%);
+  }
+}

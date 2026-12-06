@@ -1,0 +1,161 @@
+/*
+  Chapter mechanics.
+
+  Without choreography (no JS, or prefers-reduced-motion) every chapter is a
+  plain full-viewport section in normal flow.
+
+  With choreography each chapter becomes a pinned scene:
+    lead  — the scroll during which this chapter is revealed over the last one
+            (iris/wipe reveals pin the stage first; cover reveals slide it in)
+    100   — the stage itself
+    hold  — scroll during which the scene evolves while pinned
+    tail  — scroll during which the next chapter is revealed on top of it
+  Section i overlaps section i-1 by (tail(i-1) + lead(i)), so the reveal of
+  one room and the stillness of the previous one happen at the same time.
+*/
+
+.chapters {
+  position: relative;
+}
+
+.chapter {
+  position: relative;
+  min-height: 100svh;
+}
+
+.marker {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+  /* Chapters are full-bleed rooms under a transparent header: cancel the
+     page's header scroll padding so a jump lands on the room's first pixel. */
+  scroll-margin-top: calc(-1 * var(--header-h));
+}
+
+.stage {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  overflow: hidden;
+}
+
+.inner {
+  position: relative;
+  flex: 1;
+  display: flex;
+  min-height: 100svh;
+  transform-origin: 50% 40%;
+}
+
+/* ——— Choreographed ——————————————————————————————————————————————— */
+.chapters[data-choreo] .chapter {
+  min-height: 0;
+  height: calc(var(--u) * (var(--lead) + 100 + var(--hold) + var(--tail)));
+  margin-top: calc(var(--u) * -1 * (var(--prev-tail) + var(--lead)));
+  pointer-events: none;
+}
+
+/* A chapter's anchor is its settled frame: after its reveal, not at the
+   start of the overlap. In plain flow it stays at the top of the section. */
+.chapters[data-choreo] .marker {
+  top: calc(var(--u) * var(--lead));
+}
+
+.chapters[data-choreo] .stage {
+  position: sticky;
+  top: 0;
+  height: 100lvh;
+  min-height: 0;
+  pointer-events: auto;
+  will-change: clip-path;
+}
+
+.chapters[data-choreo] .inner {
+  min-height: 0;
+  height: 100svh;
+  will-change: transform, opacity;
+}
+
+/* Scene datums are measured, not shown: the travelling datum stands in. */
+.chapters[data-choreo] [data-datum-anchor] {
+  opacity: 0;
+}
+
+/* The wipe edge: a drafting line that rides the robotics reveal */
+.wipeEdge {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  background: var(--signal);
+  z-index: 5;
+  display: none;
+}
+
+.chapters[data-choreo] .wipeEdge {
+  display: block;
+}
+
+/* ——— The travelling datum ———————————————————————————————————————— */
+.datum {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 80;
+  width: 100px;
+  height: 100px;
+  margin: -50px 0 0 -50px;
+  border-radius: 50%;
+  background: var(--signal);
+  pointer-events: none;
+  transform: translate3d(-200px, -200px, 0) scale(0.1);
+  will-change: transform;
+  view-transition-name: datum;
+}
+
+/* ——— Shared scene vocabulary ————————————————————————————————————— */
+.scene {
+  position: relative;
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--space-5);
+  padding: calc(var(--header-h) + var(--space-4)) var(--gutter) var(--space-6);
+}
+
+@media (min-width: 901px) and (min-height: 561px) {
+  .scene {
+    padding-right: calc(var(--gutter) + 7rem);
+  }
+}
+
+@media (max-width: 900px), (max-height: 560px) {
+  .scene {
+    padding-bottom: calc(var(--space-6) + 1.5rem);
+  }
+}
+
+.kicker {
+  display: flex;
+  gap: 0.9em;
+  align-items: baseline;
+  color: var(--fg-soft);
+}
+
+.kicker b {
+  font-weight: 400;
+  color: var(--accent-text);
+}
+
+.cta {
+  margin-top: var(--space-5);
+  align-self: start;
+}
+
+.cta :global(.arrow) {
+  color: var(--accent-text);
+}

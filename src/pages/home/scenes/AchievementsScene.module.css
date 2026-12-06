@@ -1,0 +1,227 @@
+.scene {
+  grid-template-rows: auto 1fr;
+  row-gap: var(--space-5);
+}
+
+.text {
+  grid-column: 1 / span 6;
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+}
+
+.headline {
+  font-size: clamp(2.1rem, 1.3rem + 2.9vw, 4.1rem);
+}
+
+.body {
+  color: var(--fg-soft);
+  max-width: 40ch;
+}
+
+/* ——— The band ——————————————————————————————————————————————————— */
+.band {
+  grid-column: 1 / -1;
+  position: relative;
+  margin-inline: calc(var(--gutter) * -1);
+  overflow-x: auto;
+  overflow-y: hidden;
+  min-height: 21rem;
+  align-self: stretch;
+  scrollbar-width: thin;
+}
+
+.track {
+  position: relative;
+  width: max(2400px, 330vw);
+  height: 100%;
+  min-height: 21rem;
+  margin-inline: var(--gutter);
+}
+
+.axis {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: var(--line-strong);
+}
+
+.yearTick {
+  position: absolute;
+  top: 50%;
+  height: 50%;
+  border-left: 1px solid var(--line);
+  padding-left: 0.5rem;
+  display: flex;
+  align-items: flex-end;
+  color: var(--fg-mute);
+}
+
+.mark {
+  position: absolute;
+  top: 50%;
+  width: 0;
+}
+
+.dot {
+  position: absolute;
+  left: -5px;
+  top: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1.5px solid var(--fg);
+  transition:
+    background-color var(--dur-2),
+    transform var(--dur-2) var(--ease-out);
+}
+
+.stem {
+  position: absolute;
+  left: 0;
+  width: 1px;
+  background: var(--line-strong);
+  height: calc(1.6rem + var(--level) * 3.3rem);
+}
+
+.mark[data-side='above'] .stem {
+  bottom: 6px;
+}
+
+.mark[data-side='below'] .stem {
+  top: 6px;
+}
+
+.markLabel {
+  position: absolute;
+  left: -1px;
+  display: grid;
+  gap: 0.1rem;
+  width: max-content;
+  max-width: 15rem;
+  padding-left: 0.6rem;
+  border-left: 1px solid var(--line-strong);
+  background: var(--bg);
+  z-index: 1;
+  transition: color var(--dur-2);
+}
+
+.mark[data-side='above'] .markLabel {
+  bottom: calc(1.6rem + var(--level) * 3.3rem + 6px);
+}
+
+.mark[data-side='below'] .markLabel {
+  top: calc(1.6rem + var(--level) * 3.3rem + 6px);
+}
+
+.markDate {
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-mute);
+}
+
+.markTitle {
+  font-family: var(--font-serif);
+  font-size: var(--step-0);
+  line-height: 1.2;
+}
+
+.mark[data-read] .dot {
+  background: var(--fg);
+  transform: scale(1.35);
+}
+
+.mark[data-read] .markDate {
+  color: var(--accent-text);
+}
+
+/* ——— Reading head (choreographed only) ——————————————————————————— */
+.head {
+  position: absolute;
+  left: 34%;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  z-index: 2;
+  display: none;
+  pointer-events: none;
+}
+
+.headLine {
+  position: absolute;
+  top: 8%;
+  bottom: 8%;
+  left: 0;
+  width: 1px;
+  background: color-mix(in srgb, var(--accent) 70%, transparent);
+}
+
+.headDatum {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.year {
+  position: absolute;
+  right: 1.25rem;
+  top: 2%;
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--fg-soft);
+}
+
+:global([data-choreo]) .band {
+  overflow: hidden;
+}
+
+:global([data-choreo]) .head {
+  display: block;
+}
+
+@media (max-width: 900px) {
+  .text {
+    grid-column: 1 / -1;
+  }
+
+  .body {
+    display: none;
+  }
+
+  .track {
+    width: max(2900px, 740vw);
+  }
+
+  .head {
+    left: 32%;
+  }
+
+  .year {
+    font-size: 2.5rem;
+    right: 0.9rem;
+  }
+
+  .markLabel {
+    max-width: 9.5rem;
+  }
+
+  .markTitle {
+    font-size: var(--step--1);
+  }
+}
+
+@media (max-height: 760px) and (min-width: 901px) {
+  .body {
+    display: none;
+  }
+}

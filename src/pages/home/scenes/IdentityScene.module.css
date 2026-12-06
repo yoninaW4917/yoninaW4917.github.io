@@ -1,0 +1,211 @@
+.scene {
+  grid-template-rows: auto 1fr auto auto;
+  row-gap: var(--space-5);
+}
+
+.top {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  color: var(--fg-soft);
+}
+
+.name {
+  grid-column: 1 / -1;
+  align-self: end;
+  font-family: var(--font-serif);
+  font-weight: 330;
+  font-size: clamp(3.6rem, 0.6rem + 13.2vw, 15rem);
+  line-height: 0.86;
+  letter-spacing: -0.04em;
+  font-variation-settings: 'opsz' 72;
+  margin-left: -0.05em;
+  white-space: nowrap;
+}
+
+.mask {
+  display: inline-block;
+  overflow: clip;
+  overflow-clip-margin: 0.3em 0.4em;
+  padding-bottom: 0.08em;
+  vertical-align: bottom;
+}
+
+.word {
+  display: inline-block;
+}
+
+.stop {
+  margin-left: 0.04em;
+}
+
+.body {
+  grid-column: 7 / span 6;
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+}
+
+.statement {
+  font-size: var(--step-2);
+  line-height: 1.3;
+  max-width: 30ch;
+}
+
+/*
+  Each item carries a leading separator. The list is pulled left by one
+  separator's width and that strip is clipped, so the dot that would start
+  a wrapped line is hidden and no line ends on a dangling "·".
+*/
+.creds {
+  --sep: 1.3em;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0;
+  margin-left: calc(-1 * var(--sep));
+  clip-path: inset(0 0 0 var(--sep));
+  font-size: var(--step--1);
+  color: var(--fg-soft);
+  max-width: calc(36rem + var(--sep));
+}
+
+.creds li::before {
+  content: '·';
+  content: '·' / '';
+  display: inline-block;
+  width: var(--sep);
+  text-align: center;
+  color: var(--fg-mute);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.contents {
+  grid-column: 1 / -1;
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: var(--space-5);
+  align-items: start;
+  padding-top: var(--space-3);
+}
+
+.contentsRule {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: var(--line-strong);
+}
+
+.contentsLabel {
+  padding-top: 0.2rem;
+}
+
+.contentsList {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.entry {
+  display: grid;
+  gap: 0.25rem;
+  text-align: left;
+  width: 100%;
+  padding-block: 0.2rem 0.4rem;
+  font-size: var(--step--1);
+  line-height: 1.3;
+}
+
+.entryNum {
+  color: var(--fg-mute);
+  transition: color var(--dur-1);
+}
+
+.entryName {
+  transition: transform var(--dur-2) var(--ease-out);
+}
+
+.entry:hover .entryNum,
+.entry:focus-visible .entryNum {
+  color: var(--accent-text);
+}
+
+.entry:hover .entryName,
+.entry:focus-visible .entryName {
+  transform: translateX(0.2rem);
+}
+
+@media (max-width: 1100px) {
+  .body {
+    grid-column: 5 / -1;
+  }
+}
+
+@media (max-width: 900px) {
+  .body {
+    grid-column: 1 / -1;
+  }
+
+  .contentsList {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .scene {
+    grid-template-rows: auto auto auto auto;
+    align-content: space-between;
+    row-gap: var(--space-4);
+  }
+
+  .place {
+    display: none;
+  }
+
+  .name {
+    align-self: start;
+    margin-top: 8svh;
+    font-size: clamp(3.2rem, 0.5rem + 16.4vw, 6rem);
+  }
+
+  .statement {
+    font-size: var(--step-1);
+  }
+
+  .creds {
+    font-size: var(--step--2);
+    line-height: 1.5;
+  }
+
+  .contents {
+    grid-template-columns: 1fr;
+    row-gap: var(--space-2);
+    margin-bottom: var(--space-6);
+  }
+
+  .contentsList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-1) var(--space-3);
+  }
+
+  .entry {
+    padding-block: 0.15rem;
+  }
+}
+
+/* Short phones: keep the first screen to name, statement and contents */
+@media (max-width: 600px) and (max-height: 740px) {
+  .creds {
+    display: none;
+  }
+}

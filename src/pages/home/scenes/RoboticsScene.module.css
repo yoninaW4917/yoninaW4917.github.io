@@ -1,0 +1,370 @@
+.scene {
+  align-items: center;
+  /* faint drafting grid */
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: -1px -1px;
+}
+
+.scene::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 30% 40%, transparent 0%, var(--bg) 78%);
+  pointer-events: none;
+}
+
+.text,
+.drawing {
+  position: relative;
+}
+
+.text {
+  grid-column: 1 / span 4;
+  display: grid;
+  gap: var(--space-5);
+  align-content: center;
+}
+
+.headline {
+  font-size: clamp(2rem, 1.3rem + 2.5vw, 3.7rem);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4) var(--space-5);
+  border-top: 1px solid var(--line-strong);
+  padding-top: var(--space-4);
+}
+
+.stats dd {
+  margin: 0;
+  font-size: var(--step--1);
+  line-height: 1.35;
+  display: grid;
+}
+
+.statValue {
+  font-family: var(--font-serif);
+  font-size: var(--step-3);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.3rem;
+}
+
+.statNote {
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fg-mute);
+  margin-top: 0.15rem;
+}
+
+/* ——— The drawing ———————————————————————————————————————————————— */
+.drawing {
+  grid-column: 6 / span 7;
+}
+
+.frame {
+  position: relative;
+  border: 1px solid var(--line-strong);
+  outline: 1px solid var(--line);
+  outline-offset: 6px;
+  padding: 2.6rem 1.6rem 1.4rem 2.4rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.zonesX,
+.zonesY {
+  position: absolute;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--fg-mute);
+}
+
+.zonesX {
+  top: 0.35rem;
+  left: 2.4rem;
+  right: 1.6rem;
+  justify-content: space-between;
+}
+
+.zonesY {
+  flex-direction: column;
+  left: 0.55rem;
+  top: 2.6rem;
+  bottom: 1.4rem;
+  justify-content: space-around;
+}
+
+.datumRef {
+  position: absolute;
+  left: 2.4rem;
+  top: 2.6rem;
+  width: 0;
+  height: 0;
+}
+
+.crossH,
+.crossV {
+  position: absolute;
+  background: var(--accent);
+  opacity: 0.55;
+}
+
+.crossH {
+  left: -26px;
+  width: 52px;
+  height: 1px;
+  top: 0;
+}
+
+.crossV {
+  top: -26px;
+  height: 52px;
+  width: 1px;
+  left: 0;
+}
+
+.datum {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%);
+}
+
+.datumTag {
+  position: absolute;
+  left: 14px;
+  top: -24px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  width: 1.15rem;
+  height: 1.15rem;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--accent);
+  color: var(--accent-text);
+}
+
+.diagram {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.center {
+  stroke: var(--fg-mute);
+  stroke-width: 1;
+  stroke-dasharray: 0.04 0.012 0.006 0.012;
+}
+
+.box {
+  fill: var(--bg);
+  stroke: var(--fg);
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+}
+
+.boxCode,
+.boxSub,
+.dimText,
+.loopText {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  fill: var(--fg-mute);
+}
+
+.boxName {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.06em;
+  fill: var(--fg);
+}
+
+.boxSub {
+  letter-spacing: 0.02em;
+  fill: var(--fg-soft);
+}
+
+.connector,
+.loop {
+  fill: none;
+  stroke: var(--fg);
+  stroke-width: 1.2;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.loop {
+  stroke: var(--accent);
+}
+
+.arrowHead {
+  fill: var(--fg);
+}
+
+.loopText {
+  fill: var(--accent-text);
+}
+
+.dim,
+.dimTick {
+  stroke: var(--fg-mute);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.list {
+  display: none;
+}
+
+.titleBlock {
+  justify-self: end;
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  border: 1px solid var(--line-strong);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.titleBlock div {
+  padding: 0.35rem 0.6rem;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.titleBlock dt {
+  color: var(--fg-mute);
+  font-size: 0.6rem;
+}
+
+.titleBlock dd {
+  margin: 0;
+  white-space: nowrap;
+}
+
+@media (max-width: 1100px) {
+  .text {
+    grid-column: 1 / span 5;
+  }
+
+  .drawing {
+    grid-column: 6 / -1;
+  }
+
+  .titleBlock {
+    grid-template-columns: repeat(2, auto);
+  }
+}
+
+@media (max-width: 900px) {
+  .scene {
+    align-content: center;
+    row-gap: var(--space-5);
+  }
+
+  .text,
+  .drawing {
+    grid-column: 1 / -1;
+  }
+
+  .stats {
+    grid-template-columns: repeat(4, auto);
+    gap: var(--space-3);
+  }
+
+  .statValue {
+    font-size: var(--step-2);
+  }
+
+  .statNote {
+    display: none;
+  }
+
+  .diagram,
+  .zonesY,
+  .titleBlock {
+    display: none;
+  }
+
+  .frame {
+    padding: 2.6rem 1rem 1rem;
+  }
+
+  .zonesX {
+    display: none;
+  }
+
+  .datumRef {
+    left: 1.2rem;
+    top: 1.3rem;
+  }
+
+  .crossH {
+    left: -14px;
+    width: 28px;
+  }
+
+  .crossV {
+    top: -14px;
+    height: 28px;
+  }
+
+  .datumTag {
+    left: 18px;
+    top: -9px;
+  }
+
+  .list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+    list-style: none;
+    padding: 0;
+  }
+
+  .list li {
+    display: grid;
+    gap: 0.1rem;
+    padding: 0.5rem;
+    border: 1px solid var(--line-strong);
+  }
+
+  .listName {
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    text-transform: uppercase;
+  }
+
+  .listSub {
+    font-size: var(--step--2);
+    color: var(--fg-soft);
+  }
+}
+
+@media (max-width: 600px) {
+  .stats {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .stats dd {
+    font-size: var(--step--2);
+  }
+
+  .list {
+    grid-template-columns: 1fr 1fr;
+  }
+}

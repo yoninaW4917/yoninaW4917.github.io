@@ -1,0 +1,87 @@
+import { Link } from 'react-router';
+import { chapterById } from '../../../content/chapters';
+import { pianoIntro } from '../../../content/piano';
+import { Datum } from '../../../components/ui/Datum';
+import type { HoldBuilder } from '../choreography';
+import home from '../Home.module.css';
+import s from './ExpressionScene.module.css';
+
+/*
+  06 — Piano, drawing, writing. The datum becomes a note head. While pinned,
+  the five lines of a staff are drawn across the room and three notes are set
+  on it, one for each practice.
+*/
+const NOTES = [
+  { id: 'piano', label: 'Piano', sub: 'Credit Valley Hospital · RCM Level 10', to: '/creative#piano', pitch: 2, x: 30 },
+  { id: 'drawing', label: 'Drawing', sub: 'A small exhibition', to: '/creative#drawing', pitch: 5, x: 55 },
+  { id: 'writing', label: 'Writing', sub: 'Essays and reflections', to: '/creative#writing', pitch: 7, x: 80 },
+];
+
+export function ExpressionScene() {
+  const chapter = chapterById('expression');
+  return (
+    <div className={`${home.scene} ${s.scene}`}>
+      <div className={s.text}>
+        <p className={`${home.kicker} t-label`}>
+          <b>{chapter.number}</b>
+          <span>{chapter.title}</span>
+        </p>
+        <h2 id="expression-title" className={`${s.headline} t-headline`}>
+          {pianoIntro.headline}
+        </h2>
+        <p className={s.body}>
+          About five hours most weeks at the piano in Credit Valley Hospital’s main lobby, with the Music for Healing and Hope
+          programme. Alongside it: a sketchbook, and an archive of essays.
+        </p>
+        <Link to={chapter.route} viewTransition className={`${home.cta} arrow-link`}>
+          {chapter.routeLabel}
+          <span className="arrow" aria-hidden="true">
+            →
+          </span>
+        </Link>
+      </div>
+
+      <div className={s.staff}>
+        <div className={s.lines} aria-hidden="true">
+          {[0, 1, 2, 3, 4].map((l) => (
+            <span key={l} className={s.line} data-staff-line="" style={{ top: `${l * 25}%` }} />
+          ))}
+          <span className={s.bar} data-bar="" />
+          <span className={s.barEnd} data-bar="" />
+        </div>
+        <ol role="list" className={s.notes}>
+          {NOTES.map((n, i) => (
+            <li
+              key={n.id}
+              className={s.note}
+              data-note=""
+              style={{ ['--x' as string]: n.x, ['--pitch' as string]: n.pitch }}
+            >
+              {i === 0 ? (
+                <Datum anchor size="22px" className={s.head} />
+              ) : (
+                <span className={s.head} aria-hidden="true" />
+              )}
+              <span className={s.stem} aria-hidden="true" />
+              <Link to={n.to} viewTransition className={s.noteLink}>
+                <span className={s.noteLabel}>{n.label}</span>
+                <span className={s.noteSub}>{n.sub}</span>
+              </Link>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  );
+}
+
+export const expressionHold: HoldBuilder = ({ inner, timeline }) => {
+  const lines = inner.querySelectorAll('[data-staff-line]');
+  const bars = inner.querySelectorAll('[data-bar]');
+  const notes = inner.querySelectorAll('[data-note]');
+  timeline
+    .fromTo(lines, { scaleX: 0, transformOrigin: '0% 50%' }, { scaleX: 1, duration: 0.45, stagger: 0.05, ease: 'power2.out' }, 0)
+    .fromTo(bars, { scaleY: 0 }, { scaleY: 1, duration: 0.1 }, 0.05)
+    .fromTo(notes, { opacity: 0, y: -18 }, { opacity: 1, y: 0, duration: 0.14, stagger: 0.14, ease: 'power2.out' }, 0.4)
+    .to({}, { duration: 0.2 });
+};
