@@ -49,15 +49,15 @@ export const chapters: Chapter[] = [
     title: 'Digital Media',
     theme: 'screen',
     route: '/creative#content',
-    routeLabel: 'Watch the reels',
+    routeLabel: 'See the reels',
   },
   {
     id: 'expression',
     number: '06',
     name: 'Expression',
-    title: 'Piano, Drawing & Writing',
+    title: 'Drawing, Piano & Writing',
     theme: 'umber',
-    route: '/creative#piano',
+    route: '/creative#drawing',
     routeLabel: 'Enter the studio',
   },
   {

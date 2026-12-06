@@ -1,20 +1,24 @@
 import { Link } from 'react-router';
 import { chapterById } from '../../../content/chapters';
-import { pianoIntro } from '../../../content/piano';
+import { artworks } from '../../../content/artwork';
+import { tracks } from '../../../content/piano';
+import { collection, writing } from '../../../content/writing';
 import { Datum } from '../../../components/ui/Datum';
 import type { HoldBuilder } from '../choreography';
 import home from '../Home.module.css';
 import s from './ExpressionScene.module.css';
 
 /*
-  06 — Piano, drawing, writing. The datum becomes a note head. While pinned,
+  06 — Drawing, piano, writing. The datum becomes a note head. While pinned,
   the five lines of a staff are drawn across the room and three notes are set
-  on it, one for each practice.
+  on it, one for each room of the creative archive.
 */
+const surname = (name: string) => name.split(' ').at(-1);
+const essays = writing.filter((w) => w.collection === 'between-moments').length;
 const NOTES = [
-  { id: 'piano', label: 'Piano', sub: 'Credit Valley Hospital · RCM Level 10', to: '/creative#piano', pitch: 2, x: 30 },
-  { id: 'drawing', label: 'Drawing', sub: 'A small exhibition', to: '/creative#drawing', pitch: 5, x: 55 },
-  { id: 'writing', label: 'Writing', sub: 'Essays and reflections', to: '/creative#writing', pitch: 7, x: 80 },
+  { id: 'drawing', label: 'The Sketchbook', sub: `${artworks.length} drawings`, to: '/creative#drawing', pitch: 2, x: 30 },
+  { id: 'piano', label: 'The Listening Room', sub: tracks.map((t) => surname(t.composer)).join(' · '), to: '/creative#piano', pitch: 5, x: 55 },
+  { id: 'writing', label: collection.title, sub: `${essays} essays`, to: '/creative#writing', pitch: 7, x: 80 },
 ];
 
 export function ExpressionScene() {
@@ -27,12 +31,8 @@ export function ExpressionScene() {
           <span>{chapter.title}</span>
         </p>
         <h2 id="expression-title" className={`${s.headline} t-headline`}>
-          {pianoIntro.headline}
+          Drawn, played, written.
         </h2>
-        <p className={s.body}>
-          About five hours most weeks at the piano in Credit Valley Hospital’s main lobby, with the Music for Healing and Hope
-          programme. Alongside it: a sketchbook, and an archive of essays.
-        </p>
         <Link to={chapter.route} viewTransition className={`${home.cta} arrow-link`}>
           {chapter.routeLabel}
           <span className="arrow" aria-hidden="true">
