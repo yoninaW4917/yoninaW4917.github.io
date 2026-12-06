@@ -1,0 +1,7 @@
+.datum {
+  display: inline-block;
+  flex: none;
+  border-radius: 50%;
+  background: var(--signal);
+  vertical-align: baseline;
+}

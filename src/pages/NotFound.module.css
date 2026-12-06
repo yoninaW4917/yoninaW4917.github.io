@@ -1,0 +1,26 @@
+.page {
+  min-height: 100svh;
+  display: grid;
+  align-content: center;
+  gap: var(--space-5);
+  padding-top: var(--header-h);
+  padding-bottom: var(--space-8);
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-weight: 330;
+  font-size: var(--step-5);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+
+.lede {
+  max-width: 34ch;
+}
+
+.list {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}

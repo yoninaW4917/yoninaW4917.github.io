@@ -1,0 +1,34 @@
+.root {
+  display: inline;
+}
+
+.mask {
+  display: inline-block;
+  overflow: clip;
+  overflow-clip-margin: 0.12em;
+  vertical-align: top;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+
+.word {
+  display: inline-block;
+  transform: translateY(105%);
+  transition: transform 1000ms var(--ease-out) calc(var(--i) * 55ms);
+}
+
+.root[data-shown] .word {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word {
+    transform: none;
+  }
+}
+
+@media (scripting: none) {
+  .word {
+    transform: none;
+  }
+}
