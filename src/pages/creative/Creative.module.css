@@ -1,0 +1,693 @@
+.page {
+  min-height: 100svh;
+}
+
+.screenRoom {
+  padding-bottom: var(--space-9);
+}
+
+.room {
+  padding-bottom: var(--space-9);
+}
+
+.accent {
+  color: var(--accent-text);
+}
+
+.close {
+  display: inline-flex;
+  gap: 0.5em;
+  align-items: baseline;
+  padding: 0.35rem 0.1rem;
+}
+
+.close span {
+  font-family: var(--font-sans);
+  font-size: 1.4em;
+  line-height: 0;
+}
+
+.close:hover {
+  color: var(--accent-text);
+}
+
+.subhead {
+  margin: var(--space-8) 0 var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line);
+  color: var(--fg-soft);
+}
+
+/* ——— Reels ——————————————————————————————————————————————————————— */
+.reels {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-5) var(--space-4);
+}
+
+.reel {
+  display: grid;
+  gap: var(--space-2);
+  width: 100%;
+  text-align: left;
+}
+
+.reelPoster,
+.reelScreen {
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  border-radius: 14px;
+  border: 1px solid var(--line-strong);
+  transition:
+    border-color var(--dur-2),
+    transform var(--dur-2) var(--ease-out);
+}
+
+.reelPoster {
+  object-fit: cover;
+}
+
+.reelScreen {
+  position: relative;
+  display: grid;
+  place-items: center;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 3px, rgb(255 255 255 / 0.018) 3px 4px),
+    radial-gradient(80% 60% at 50% 30%, rgb(255 255 255 / 0.05), transparent 70%),
+    #131315;
+}
+
+.reelPlay {
+  position: relative;
+  width: 2.8rem;
+  height: 2.8rem;
+  border: 1px solid var(--fg-mute);
+  border-radius: 50%;
+  transition:
+    border-color var(--dur-2),
+    background-color var(--dur-2);
+}
+
+.reelPlay::after {
+  content: '';
+  position: absolute;
+  left: 54%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-style: solid;
+  border-width: 0.42rem 0 0.42rem 0.7rem;
+  border-color: transparent transparent transparent var(--fg-soft);
+}
+
+.reel:hover .reelScreen,
+.reel:hover .reelPoster,
+.reel:focus-visible .reelScreen,
+.reel:focus-visible .reelPoster {
+  border-color: var(--accent);
+  transform: translateY(-4px);
+}
+
+.reel:hover .reelPlay,
+.reel:focus-visible .reelPlay {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.reel:hover .reelPlay::after,
+.reel:focus-visible .reelPlay::after {
+  border-left-color: #fff;
+}
+
+.reelMeta {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fg-soft);
+}
+
+.reelDate {
+  color: var(--fg-mute);
+}
+
+.note {
+  margin-top: var(--space-4);
+}
+
+.also {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 44rem;
+  margin-top: var(--space-8);
+  padding: var(--space-5) 0 0;
+  border-top: 1px solid var(--line-strong);
+  color: var(--fg-soft);
+}
+
+/* ——— Reel viewer ————————————————————————————————————————————————— */
+.viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--gutter);
+  background: color-mix(in srgb, var(--screen) 96%, transparent);
+  color: var(--fg);
+}
+
+.viewerBar,
+.viewerFoot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.viewerStage {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: 0;
+}
+
+.embed {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 26rem, calc((100svh - 9rem) * 0.56));
+  height: 100%;
+  max-height: 46rem;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.embed iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #555;
+}
+
+.step {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  font-size: 1.1rem;
+  transition:
+    border-color var(--dur-1),
+    background-color var(--dur-1);
+}
+
+.step:hover,
+.step:focus-visible {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+/* ——— Piano ———————————————————————————————————————————————————————— */
+.staff {
+  position: relative;
+  height: 15rem;
+  margin: var(--space-6) 0 var(--space-9);
+}
+
+.staffLines span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--line-strong);
+}
+
+.staffLines::before,
+.staffLines::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--line-strong);
+}
+
+.staffLines::before {
+  left: 0;
+}
+
+.staffLines::after {
+  right: 0;
+  width: 3px;
+  background: var(--fg-soft);
+}
+
+.staffLines {
+  position: absolute;
+  inset: 0;
+}
+
+.moments {
+  position: absolute;
+  inset: 0;
+  list-style: none;
+  padding: 0;
+}
+
+.moment {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.head {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 24px;
+  height: 24px;
+  transform: translate(-50%, -50%) rotate(-20deg) scaleY(0.78);
+  border-radius: 50%;
+  background: var(--fg);
+}
+
+.moment:first-child .head {
+  background: var(--accent);
+}
+
+.stem {
+  position: absolute;
+  left: 10px;
+  bottom: 0;
+  width: 1.5px;
+  height: 4.4rem;
+  background: var(--fg);
+}
+
+.momentText {
+  position: absolute;
+  left: 1.4rem;
+  top: 0.6rem;
+  display: grid;
+  gap: 0.15rem;
+  width: max-content;
+  max-width: 15rem;
+  padding: 0.25rem 0.4rem;
+  background: color-mix(in srgb, var(--bg) 85%, transparent);
+}
+
+.momentDate {
+  color: var(--accent-text);
+}
+
+.momentTitle {
+  font-family: var(--font-serif);
+  font-size: var(--step-1);
+  font-style: italic;
+  line-height: 1.15;
+}
+
+.momentDetail {
+  font-size: var(--step--1);
+  color: var(--fg-soft);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .moment {
+    opacity: 0;
+    translate: 0 -12px;
+    transition:
+      opacity var(--dur-3) var(--ease-out) calc(300ms + var(--i) * 160ms),
+      translate var(--dur-3) var(--ease-out) calc(300ms + var(--i) * 160ms);
+  }
+
+  .staff[data-in] .moment {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  .staffLines span {
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform 1.2s var(--ease-out);
+  }
+
+  .staff[data-in] .staffLines span {
+    transform: none;
+  }
+}
+
+/* The staff fades in as a whole elsewhere; here the parts do the work */
+.staff[data-reveal] {
+  opacity: 1;
+  transform: none;
+}
+
+.recordings {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.recording {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.media {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+
+.audio {
+  width: 100%;
+}
+
+.recordingCaption {
+  font-size: var(--step--1);
+}
+
+.recordingTitle {
+  font-family: var(--font-serif);
+  font-size: var(--step-0);
+}
+
+/* ——— Drawing ————————————————————————————————————————————————————— */
+.plates {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-7) var(--space-5);
+  align-items: end;
+}
+
+.plate:nth-child(5n + 1) {
+  grid-column: 1 / span 5;
+}
+
+.plate:nth-child(5n + 2) {
+  grid-column: 7 / span 4;
+}
+
+.plate:nth-child(5n + 3) {
+  grid-column: 2 / span 3;
+}
+
+.plate:nth-child(5n + 4) {
+  grid-column: 6 / span 3;
+}
+
+.plate:nth-child(5n + 5) {
+  grid-column: 10 / span 3;
+}
+
+.plate figure {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.plateButton {
+  display: block;
+  width: 100%;
+  cursor: zoom-in;
+}
+
+.plateImg {
+  width: 100%;
+  height: auto;
+  box-shadow: 0 30px 60px -40px rgb(0 0 0 / 0.5);
+}
+
+.plateCaption {
+  display: grid;
+  gap: 0.15rem;
+}
+
+/* ——— Lightbox ———————————————————————————————————————————————————— */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  place-items: center;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--gutter);
+  color: var(--paper);
+}
+
+.lightboxBackdrop {
+  position: absolute;
+  inset: 0;
+  background: rgb(14 12 10 / 0.94);
+}
+
+.lightboxImg {
+  position: relative;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.lightboxBar {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-4);
+  width: 100%;
+}
+
+.lightboxCaption {
+  display: grid;
+  gap: 0.2rem;
+  font-family: var(--font-serif);
+}
+
+.lightboxNav {
+  display: flex;
+  gap: var(--space-6);
+}
+
+/* ——— Writing ————————————————————————————————————————————————————— */
+.writing {
+  list-style: none;
+  padding: 0;
+  border-top: 1px solid var(--fg);
+}
+
+.writingItem {
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.writingCard {
+  display: grid;
+  grid-template-columns: minmax(10rem, 3fr) minmax(0, 9fr);
+  grid-template-areas:
+    'meta title'
+    'meta standfirst'
+    'meta read';
+  column-gap: var(--space-5);
+  row-gap: var(--space-2);
+  padding-block: var(--space-6);
+}
+
+.writingCard[data-placeholder] {
+  grid-template-areas:
+    'flag title'
+    'meta standfirst';
+  color: var(--fg-mute);
+}
+
+.writingCard[data-placeholder] :global(.placeholder-flag) {
+  grid-area: flag;
+}
+
+.writingMeta {
+  grid-area: meta;
+  display: grid;
+  align-content: start;
+  gap: 0.25rem;
+  color: var(--fg-soft);
+}
+
+.writingTitle {
+  grid-area: title;
+  font-family: var(--font-serif);
+  font-weight: 360;
+  font-size: var(--step-3);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  transition: color var(--dur-1);
+}
+
+.writingStandfirst {
+  grid-area: standfirst;
+  max-width: 44rem;
+  color: var(--fg-soft);
+}
+
+.writingRead {
+  grid-area: read;
+  margin-top: var(--space-2);
+}
+
+a.writingCard:hover .writingTitle,
+a.writingCard:focus-visible .writingTitle {
+  font-style: italic;
+}
+
+@media (max-width: 1100px) {
+  .reels {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .reels {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .recordings {
+    grid-template-columns: 1fr;
+  }
+
+  .plates {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5) var(--space-4);
+  }
+
+  .plates .plate {
+    grid-column: auto;
+  }
+
+  .plates .plate:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .writingCard,
+  .writingCard[data-placeholder] {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      'meta'
+      'title'
+      'standfirst'
+      'read';
+  }
+
+  .writingCard[data-placeholder] {
+    grid-template-areas:
+      'flag'
+      'meta'
+      'title'
+      'standfirst';
+  }
+
+  .writingMeta {
+    grid-auto-flow: column;
+    justify-content: start;
+    gap: var(--space-4);
+  }
+
+  .staff {
+    height: 13rem;
+  }
+
+  .momentText {
+    max-width: 9rem;
+  }
+
+  .momentDetail {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .reels {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .viewerStage {
+    gap: var(--space-2);
+  }
+
+  .step {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  .viewerFoot p {
+    display: none;
+  }
+
+  /* On phones the milestones read as a list under a short staff */
+  .staff {
+    height: auto;
+    margin-bottom: var(--space-7);
+  }
+
+  .staffLines {
+    position: relative;
+    height: 4.5rem;
+    margin-bottom: var(--space-5);
+  }
+
+  .moments {
+    position: static;
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .moment {
+    position: static;
+    display: grid;
+    grid-template-columns: 1.5rem 1fr;
+    width: auto;
+    height: auto;
+  }
+
+  .head {
+    position: relative;
+    transform: rotate(-20deg) scaleY(0.78);
+    width: 18px;
+    height: 18px;
+    margin-top: 0.2rem;
+  }
+
+  .stem {
+    display: none;
+  }
+
+  .momentText {
+    position: static;
+    max-width: none;
+    padding: 0;
+    background: none;
+  }
+
+  .momentDetail {
+    display: block;
+  }
+
+  .momentTitle {
+    font-size: var(--step-0);
+  }
+}
