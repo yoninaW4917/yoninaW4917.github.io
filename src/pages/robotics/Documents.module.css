@@ -1,0 +1,200 @@
+.docs {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.doc {
+  display: grid;
+  grid-template-columns: minmax(12rem, 4fr) minmax(0, 8fr);
+  gap: var(--space-7);
+  align-items: start;
+}
+
+/* ——— Generated drawing sheet ————————————————————————————————————— */
+.sheet,
+.coverImg {
+  width: 100%;
+  aspect-ratio: 8.5 / 11;
+  border: 1px solid var(--line-strong);
+}
+
+.coverImg {
+  object-fit: cover;
+}
+
+.sheet {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto auto 1fr auto;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  background:
+    linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 1.25rem 1.25rem,
+    linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 1.25rem 1.25rem,
+    var(--surface);
+  outline: 1px solid var(--line-strong);
+  outline-offset: -0.6rem;
+}
+
+.sheetCode {
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: 0.08em;
+  color: var(--accent-text);
+}
+
+.sheetTitle {
+  font-family: var(--font-mono);
+  font-size: var(--step-0);
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.sheetRule {
+  height: 1px;
+  background: var(--fg-soft);
+}
+
+.sheetPages {
+  align-self: end;
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: var(--step-5);
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+}
+
+.sheetPages small {
+  margin-left: 0.15em;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  letter-spacing: 0.06em;
+  color: var(--fg-soft);
+}
+
+.sheetBlock {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: space-between;
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--line-strong);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fg-soft);
+}
+
+/* ——— Text ———————————————————————————————————————————————————————— */
+.body {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 46rem;
+}
+
+.code {
+  color: var(--accent-text);
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-weight: 380;
+  font-size: var(--step-3);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  justify-content: start;
+  gap: var(--space-4) var(--space-6);
+  padding-block: var(--space-4);
+  border-block: 1px solid var(--line);
+}
+
+.facts dt {
+  margin-bottom: var(--space-1);
+}
+
+.facts dd {
+  margin: 0;
+  font-size: var(--step--1);
+}
+
+.summary {
+  font-size: var(--step-0);
+  color: var(--fg-soft);
+}
+
+.contents {
+  border: 1px solid var(--line);
+}
+
+.contents summary {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  cursor: pointer;
+  list-style: none;
+}
+
+.contents summary::-webkit-details-marker {
+  display: none;
+}
+
+.contents summary span:first-child::before {
+  content: '+';
+  display: inline-block;
+  width: 1.2em;
+  color: var(--accent-text);
+}
+
+.contents[open] summary span:first-child::before {
+  content: '−';
+}
+
+.contents ol {
+  margin: 0;
+  padding: 0 var(--space-4) var(--space-4) calc(var(--space-4) + 1.4em);
+  display: grid;
+  gap: var(--space-2);
+  font-size: var(--step--1);
+}
+
+.reception {
+  display: grid;
+  gap: var(--space-1);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: var(--step-0);
+  color: var(--fg-soft);
+}
+
+.reception > span {
+  font-style: normal;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-6);
+}
+
+@media (max-width: 900px) {
+  .doc {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+
+  .sheet,
+  .coverImg {
+    max-width: 16rem;
+  }
+
+  .facts {
+    grid-template-columns: repeat(2, auto);
+  }
+}

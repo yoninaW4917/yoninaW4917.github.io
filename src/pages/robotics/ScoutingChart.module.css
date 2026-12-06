@@ -1,0 +1,49 @@
+.figure {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 52rem;
+}
+
+.svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.grid {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.axis {
+  stroke: var(--fg-soft);
+  stroke-width: 1;
+}
+
+.tick,
+.axisLabel,
+.pointLabel {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  fill: var(--fg-mute);
+}
+
+.axisLabel {
+  fill: var(--fg-soft);
+  text-transform: uppercase;
+}
+
+.point circle {
+  fill: var(--bg);
+  stroke: var(--fg);
+  stroke-width: 1.4;
+}
+
+.own circle {
+  fill: var(--accent);
+}
+
+.own .pointLabel {
+  fill: var(--accent-text);
+}

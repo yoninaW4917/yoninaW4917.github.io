@@ -1,0 +1,219 @@
+.workflow {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.line {
+  position: relative;
+  padding-top: 4.5rem;
+}
+
+/* The return path, drawn as a red dimension line above the stations */
+.loop {
+  position: absolute;
+  top: 1.6rem;
+  left: calc(100% / 7 * 1.5);
+  right: calc(100% / 7 * 1.5);
+  height: 2.9rem;
+  border: 1.5px solid var(--accent);
+  border-bottom: 0;
+  pointer-events: none;
+}
+
+.loop::after {
+  content: '';
+  position: absolute;
+  left: -6px;
+  bottom: -2px;
+  border-style: solid;
+  border-width: 8px 5.5px 0;
+  border-color: var(--accent) transparent transparent;
+}
+
+.loopLabel {
+  position: absolute;
+  top: -0.75rem;
+  left: 50%;
+  transform: translateX(-50%);
+  padding-inline: 0.6rem;
+  color: var(--accent-text);
+  background: var(--bg);
+}
+
+.stations {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.stations::before {
+  content: '';
+  position: absolute;
+  top: 7px;
+  left: calc(100% / 14);
+  right: calc(100% / 14);
+  height: 1px;
+  background: var(--fg-soft);
+}
+
+.station {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 0.45rem;
+  padding: 0 0.25rem var(--space-3);
+  text-align: center;
+  color: var(--fg-soft);
+  transition: color var(--dur-1);
+}
+
+.node {
+  width: 15px;
+  height: 15px;
+  border: 1.5px solid var(--fg);
+  background: var(--bg);
+  transform: rotate(45deg) scale(0.82);
+  transition:
+    background-color var(--dur-1),
+    transform var(--dur-2) var(--ease-out);
+}
+
+.station[data-done] .node {
+  background: var(--fg-soft);
+}
+
+.station[aria-selected='true'] {
+  color: var(--fg);
+}
+
+.station[aria-selected='true'] .node {
+  background: var(--accent);
+  border-color: var(--accent);
+  transform: rotate(45deg) scale(1.15);
+}
+
+.station:hover {
+  color: var(--fg);
+}
+
+.code {
+  margin-top: 0.4rem;
+  color: var(--fg-mute);
+}
+
+.station[aria-selected='true'] .code {
+  color: var(--accent-text);
+}
+
+.name {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+
+/* ——— Panel ——————————————————————————————————————————————————————— */
+.panel {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-7);
+  align-items: start;
+  padding: var(--space-6);
+  border: 1px solid var(--line-strong);
+  background:
+    linear-gradient(color-mix(in srgb, var(--line) 45%, transparent) 1px, transparent 1px) 0 0 / 100% 2rem,
+    var(--surface);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .panel {
+    animation: draft var(--dur-2) var(--ease-out);
+  }
+}
+
+@keyframes draft {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+.panelCode {
+  font-family: var(--font-mono);
+  font-size: clamp(3rem, 2rem + 4vw, 6rem);
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  color: var(--accent-text);
+}
+
+.panelBody {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 40rem;
+}
+
+.panelTitle {
+  font-family: var(--font-serif);
+  font-weight: 380;
+  font-size: var(--step-3);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+
+.panelText {
+  font-size: var(--step-1);
+  line-height: 1.5;
+  color: var(--fg-soft);
+}
+
+.panelNav {
+  display: flex;
+  gap: var(--space-6);
+  margin-top: var(--space-3);
+}
+
+@media (max-width: 900px) {
+  .line {
+    padding-top: 0;
+  }
+
+  .loop {
+    display: none;
+  }
+
+  .stations {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .stations::before {
+    top: 0.6rem;
+    bottom: 0.6rem;
+    left: 7px;
+    right: auto;
+    width: 1px;
+    height: auto;
+  }
+
+  .station {
+    grid-template-columns: 15px 2.5rem 1fr;
+    justify-items: start;
+    align-items: center;
+    gap: var(--space-3);
+    padding: 0.55rem 0;
+    text-align: left;
+  }
+
+  .code {
+    margin-top: 0;
+  }
+
+  .panel {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+    padding: var(--space-5);
+  }
+}
