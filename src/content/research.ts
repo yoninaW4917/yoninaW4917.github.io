@@ -9,6 +9,9 @@ import type { NetworkEdge, NetworkNode, Publication, Talk, TimelineEvent, Tool }
 export const researchIntro = {
   kicker: 'Health Research & Innovation',
   headline: 'Seventeen months between a first test and surgery.',
+  /** Shown under the headline: one sentence, the question */
+  lede: 'A family member’s wait inside Canada’s public system, and one question: how could people understand their symptoms sooner, and the system respond faster?',
+  /** Longer form, kept for reference and share text */
   motivation:
     'A family member’s wait inside Canada’s public system raised a question I kept returning to: how can people understand their symptoms sooner, and how could the system respond faster? I pursued it three ways: by building a tool, by researching how other countries do it, and by making the case in public.',
 };

@@ -145,8 +145,11 @@
 
 .flowWrap {
   grid-column: 1 / -1;
-  display: grid;
-  gap: var(--space-5);
+}
+
+.flowWrap .note {
+  margin-bottom: var(--space-5);
+  max-width: 40ch;
 }
 
 .flow {
@@ -251,15 +254,18 @@
 }
 
 .credits {
-  grid-column: 1 / span 6;
-  display: grid;
-  gap: var(--space-4);
-  justify-items: start;
+  grid-column: 1 / -1;
+}
+
+.organizing {
+  margin-top: var(--space-7);
+  max-width: 48rem;
 }
 
 .credits dl {
   display: grid;
   gap: var(--space-2);
+  margin-bottom: var(--space-4);
 }
 
 .credits dl div {

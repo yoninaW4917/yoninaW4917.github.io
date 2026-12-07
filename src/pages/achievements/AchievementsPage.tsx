@@ -4,6 +4,7 @@ import type { AchievementCategory } from '../../content/types';
 import { PageHero } from '../../components/ui/PageHero';
 import { Section } from '../../components/ui/Section';
 import { Reveal } from '../../components/ui/Reveal';
+import { Disclosure } from '../../components/ui/Disclosure';
 import { NextDoor } from '../../components/layout/NextDoor';
 import { MotionScope } from '../../components/ui/MotionScope';
 import { usePageTheme } from '../../lib/theme';
@@ -43,12 +44,7 @@ export default function AchievementsPage() {
           chapterId="achievements"
           kicker="Achievements & Beyond"
           title="Four years, kept as an archive."
-          lede={
-            <p>
-              Scholarships, mathematics and computing awards, robotics and debate results, and the teams and programmes I
-              started. Team results are marked as such and belong to the whole team.
-            </p>
-          }
+          lede={<p>Team results are marked and belong to the whole team.</p>}
           meta={[
             { k: 'Entries', v: achievements.length },
             { k: 'Span', v: '2022 – 2026' },
@@ -67,7 +63,12 @@ export default function AchievementsPage() {
                     {label(a.category)} · {formatSpan(a.date, a.until)}
                   </p>
                   <h3 className={s.storyTitle}>{a.title}</h3>
-                  <p className={s.storyText}>{a.narrative ?? a.summary}</p>
+                  <p className={s.storyText}>{a.summary}</p>
+                  {a.narrative && a.narrative !== a.summary && (
+                    <Disclosure label="The story">
+                      <p className="soft">{a.narrative}</p>
+                    </Disclosure>
+                  )}
                   {a.link && (
                     <a href={a.link.href} target="_blank" rel="noreferrer" className="arrow-link">
                       {a.link.label}
@@ -87,7 +88,6 @@ export default function AchievementsPage() {
           index="02"
           label="The archive"
           title="Everything, by year and by kind."
-          intro={<p>Filter by category, then read the chart left to right or the register top to bottom.</p>}
         >
           <div className="wrap">
             <div className={s.filters} role="group" aria-label="Filter by category">
