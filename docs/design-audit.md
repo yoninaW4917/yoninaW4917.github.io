@@ -1,5 +1,149 @@
 # Design audit
 
+Two reviews, newest first.
+
+- [The refinement, December 2026](#the-refinement-december-2026): less text,
+  real assets, the creative rooms. Written after the refinement was built
+  and tested.
+- [The launch review](#the-launch-review): the first build, from four points
+  of view. Kept as written, with items the refinement settled marked
+  _resolved_.
+
+---
+
+## The refinement, December 2026
+
+The brief was evolution, not redesign: say less, show more, and let real
+work carry the story without touching the palette, the datum, the type or
+the chapter architecture. This review asks whether that happened.
+
+Reviewed on the production build served the way GitHub Pages serves it, in
+Chromium (Edge) at desktop, tablet and 375 × 812, with and without
+`prefers-reduced-motion`.
+
+### Identity: preserved
+
+No colour token, typeface, theme or chapter transition changed. Every new
+element is built from what was already there: the reels sit on the `screen`
+ground, the Sketchbook on `umber`, the Listening Room on `archive`, Between
+Moments on `paper`. The datum takes on four new jobs (the playhead under the
+reels, the first dot of the sound field, the head of the reading-progress
+line, the disclosure toggle) and nothing new competes with it.
+
+_Risk worth watching:_ the datum is now on screen more often. On Research,
+three disclosures put three small vermilion dots on one page. They are small,
+and they are the only interactive vermilion on those screens, so they read
+as "this opens". If the site ever feels spotty, the disclosure toggle is the
+first use to retire (a plain plus sign would do).
+
+### Concision: much less to read
+
+Visible words per page, before and after:
+
+| Page           | Before | After |
+| -------------- | -----: | ----: |
+| `/creative`    |    586 |   270 |
+| `/research`    |    841 |   671 |
+| `/achievements`|   1112 |   966 |
+| `/robotics`    |    565 |   497 |
+
+Nothing was deleted. Process detail, credits, the organising story behind
+the talks and the narrative behind each featured achievement moved behind
+disclosures. The homepage Research, Achievements and Expression chapters lost
+their body paragraphs and now speak through their figures and a single
+headline.
+
+### Exploration and focal points
+
+Each room has one object to look at first.
+
+- **Homepage, Digital Media.** Three real covers in an overlapping fan. As the
+  chapter scrolls, the datum-playhead moves along the scrubber and the cover
+  under it comes forward; hovering or focusing any cover brings that one
+  forward instead. Each opens the original post.
+- **The reels room.** Four slots, a slight stagger, one shared-element viewer
+  with caption, date, a link to Instagram and previous/next.
+- **The Sketchbook.** The four drawings hung like a small wall under a pool
+  of light, graphite larger than digital, uncropped, with the sketchbook
+  photographs left as photographs. Each opens full screen from where it hangs.
+- **The Listening Room.** A five-line staff of dots that becomes the sound
+  field when a recording plays.
+- **Between Moments.** Two journal entries, each with a motif (dots drifting
+  past a train window; a twenty-second clock), a title and one line.
+
+### Transitions
+
+All page-level transitions are unchanged. The reel viewer and the Sketchbook
+use the same shared-element pattern as the publication shelf. Essay titles
+carry a view-transition name from the studio to the reader. With reduced
+motion, the motifs and the sound field hold still and the viewers open
+without travel.
+
+### Personal versus generic
+
+This is where the site gained most. The Creative page was the weakest room at
+launch: twelve untitled tiles, five empty plates, three "to come" recordings
+and two placeholder essays. It now shows only real things: three reels with
+their actual covers and captions, four drawings, two essays transcribed word
+for word. Nothing is invented: titles and dates appear only where the source
+gave them, and an unnamed portrait is "Untitled".
+
+### Discoverability
+
+- Disclosures say what is inside ("How the guidance is shaped · 4 steps",
+  "The story", "Behind the stage"), so a visitor can tell what they are
+  choosing to skip.
+- The homepage Expression chapter names the three rooms and links straight to
+  each. The studio opens with the same three names as a small contents line.
+- An essay ends with the next essay in the collection, then a way back.
+
+### Still open
+
+1. **The Listening Room has no recordings yet.** The whole player is built and
+   was tested with a temporary tone (play, pause, seek, time, volume, track
+   change, nothing fetched before play, the dots following the real analyser
+   data). Until a recording is added, the room shows the programme and
+   "Recordings forthcoming". It is honest, but it is now the one room without
+   its real material. One recording changes that.
+2. **No account-view total.** The focal number for Digital Media is wired in
+   and hidden until a verified figure is supplied. Until then the chapter
+   leads with its headline, which works, but the brief wanted the number.
+3. **Three reels, not four.** The fourth slot waits for a choice backed by
+   real Insights data.
+4. **On touch screens the fan has no preview state.** A tap on a cover opens
+   Instagram straight away. Scrolling still brings each cover forward in
+   turn, so every cover is seen; but a visitor cannot "pick one up" before
+   leaving. A first-tap-brings-forward, second-tap-opens pattern would fix
+   it, at the cost of an extra tap.
+5. **Digital drawings: the app.** Omi and Talia carry the date written on
+   them (2026.10.23). Say which app if you want it in the caption
+   ([CONTENT-CHECKLIST.md](../CONTENT-CHECKLIST.md) §3).
+6. **The volume control is hidden on phones.** Phones have hardware volume;
+   the slider was crowding the player. Check this feels right on a real
+   device.
+
+### Verified for the refinement
+
+| Check                                                                     | Result |
+| ------------------------------------------------------------------------- | ------ |
+| `npm run build`, 9 route entries, 404 and sitemap                         | Pass   |
+| Both essays and the studio return 200 with their own title and description | Pass  |
+| Removed placeholder essay paths return 404                                | Pass   |
+| No Instagram link on Contact, in its search description, in the footer or in structured data | Pass (description fixed during this review) |
+| Covers and drawings load from the site; WebP served; no metadata in files | Pass   |
+| Reel and drawing viewers: open in place, arrow keys, Escape, focus returns | Pass  |
+| Audio player with a temporary tone (deleted, never committed)             | Pass   |
+| No audio requested before play; one track at a time; no autoplay          | Pass   |
+| Sound field driven by analyser data (17 of 28 dots moving on a test tone) | Pass   |
+| Essay reader: every paragraph, progress line, next-essay link             | Pass   |
+| Reduced motion: motifs and dots still, chapter content present            | Pass   |
+| 375 × 812: fan centred, Sketchbook and reels as swipe rows, no overflow   | Pass   |
+| Real recordings, real phones, Safari, Firefox, a screen reader            | Not tested |
+
+---
+
+## The launch review
+
 A critical review of the finished site, made after implementation from four
 points of view. Each section says what works, what the audit changed, and
 what is still open. Open items are ordered by how much they matter.
@@ -40,7 +184,8 @@ without `prefers-reduced-motion`. December 2026.
 
 **Open**
 
-1. **The Creative page is mostly frames until media arrives.** Twelve
+1. _Resolved in the refinement: the page now shows only real work._
+   **The Creative page is mostly frames until media arrives.** Twelve
    untitled reel tiles, three "to come" recordings, five empty plates and two
    placeholder essays. They are designed, not broken, but this is the weakest
    room. Before sharing widely, prefer fewer real things over more empty
@@ -68,8 +213,8 @@ without `prefers-reduced-motion`. December 2026.
 - Motion respects reduced motion everywhere. GSAP tears its scenes down
   through `matchMedia`, Motion follows the user setting, CSS transitions
   collapse and view transitions are skipped.
-- Nothing autoplays. YouTube uses `youtube-nocookie` facades, and Instagram
-  embeds load only on request.
+- Nothing autoplays. YouTube uses `youtube-nocookie` facades. (Instagram
+  embeds were later replaced by local covers that link out.)
 - Contrast: every text/ground pair in all six themes, including panel
   surfaces, is at least 4.5:1.
 
@@ -170,7 +315,8 @@ without `prefers-reduced-motion`. December 2026.
    action says so, but nothing else does. A one-line hint in the Identity
    chapter ("Seven rooms. Scroll, or open any of them.") would make it
    explicit.
-3. **Placeholders are honest but visible.** See Creative director §1.
+3. _Resolved in the refinement._ **Placeholders are honest but visible.**
+   See Creative director §1.
 
 ---
 
@@ -189,4 +335,4 @@ without `prefers-reduced-motion`. December 2026.
 | Contrast, all themes and surfaces                                         | Pass (after fix) |
 | Real iOS / Android devices, Safari, Firefox                               | Not tested |
 | Screen reader pass (VoiceOver / NVDA)                                     | Not tested; structure, labels and live regions checked in the DOM |
-| Lightbox with real artwork                                                | Not testable until an image exists |
+| Lightbox with real artwork                                                | Not testable until an image exists (since tested: see the refinement) |
