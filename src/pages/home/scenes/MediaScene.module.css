@@ -196,6 +196,7 @@
 
   .frame {
     --w: calc(min(42svh, 26rem) * 9 / 16);
+    left: 50%;
   }
 }
 
