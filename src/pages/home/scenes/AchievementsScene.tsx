@@ -48,10 +48,6 @@ export function AchievementsScene() {
         <h2 id="achievements-title" className={`${s.headline} t-headline`}>
           Four years, read left to right.
         </h2>
-        <p className={s.body}>
-          Scholarships, mathematics and computing awards, robotics and debate results, and the teams I started, kept as an
-          archive rather than a list.
-        </p>
         <Link to={chapter.route} viewTransition className={`${home.cta} arrow-link`}>
           {chapter.routeLabel}
           <span className="arrow" aria-hidden="true">

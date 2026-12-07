@@ -37,10 +37,6 @@ export function ResearchScene() {
         <h2 id="research-title" className={`${s.headline} t-headline`}>
           {researchIntro.headline}
         </h2>
-        <p className={s.body}>
-          A family member’s wait inside Canada’s public system became the question behind this work: how could people understand
-          their symptoms sooner, and the system respond faster?
-        </p>
         <Link to={chapter.route} viewTransition className={`${home.cta} arrow-link`}>
           {chapter.routeLabel}
           <span className="arrow" aria-hidden="true">
