@@ -50,10 +50,13 @@ src/
   pages/
     home/               the seven-chapter homepage and its scroll choreography
       scenes/           one component per chapter
-    research/ achievements/ robotics/ creative/ contact/
+    research/ achievements/ robotics/ contact/
+    creative/           the reels, the Sketchbook, the Listening Room,
+                        Between Moments and the essay reader
   components/
     layout/             header, chapter index overlay, "next door" footer link
-    ui/                 Section, PageHero, Datum, Reveal, RevealLines, Placeholder
+    ui/                 Section, PageHero, Datum, Disclosure, Reveal, RevealLines,
+                        Placeholder
   lib/                  theme, motion, scroll, dialog and metadata helpers
   styles/
     tokens.css          colour, type, spacing and motion tokens; the six themes
@@ -77,10 +80,11 @@ Each file opens with a comment explaining its fields.
 | `research.ts`     | HealthHubUs, the AI tools, both papers, TEDx talks, research timeline      |
 | `achievements.ts` | The archive: every award, scholarship, competition and leadership role     |
 | `robotics.ts`     | FRC 5409 workflow, programming, the guide and handbook, team results, data |
-| `reels.ts`        | Instagram reels and the content-practice text                              |
-| `piano.ts`        | Piano milestones and recordings                                            |
-| `artwork.ts`      | Drawing plates                                                             |
-| `writing.ts`      | Essays; each gets a reading page at `/creative/writing/<slug>`             |
+| `reels.ts`        | The featured reels, their covers, and the account-view total               |
+| `piano.ts`        | The Listening Room programme (`tracks`) and the piano milestones           |
+| `artwork.ts`      | The Sketchbook: each drawing, its image, date and medium                   |
+| `writing.ts`      | Essays: title, date, excerpt, motif; each gets `/creative/writing/<slug>`  |
+| `essays/*.md`     | The full text of each essay, one Markdown file per slug                    |
 | `seo.ts`          | Page titles, descriptions and the site URL                                 |
 | `types.ts`        | The shape of every entry (TypeScript will flag a missing field)            |
 
@@ -90,18 +94,39 @@ Common edits:
   `id`, a `category` and a `date` (`'2026'`, `'2026-03'` or `'2026-03-14'`).
   `highlight: true` also puts it on the homepage timeline; keep that to about
   fourteen. `team: true` marks a team result, credited to the whole team.
-- **Add an essay.** Add an entry to `writing.ts` with a new `slug`. Put the
-  text in `body`, one string per paragraph; or leave `body` empty and set
-  `source` to link to where it was first published. Remove `placeholder: true`
-  when the piece is real: placeholders are listed but have no page.
-- **Give a reel a title and poster.** In `reels.ts`, set `title` and
-  `poster: { src: '/media/reels/<shortcode>.jpg', alt: '…' }`.
+- **Add an essay.** Save the text as `src/content/essays/<slug>.md`, with a
+  blank line between paragraphs, exactly as written. Then add an entry to
+  `writing.ts` with the same `slug`, a one-line `excerpt` taken from the text,
+  and `collection: 'between-moments'`. `motif` is optional: `'passing'` (rows
+  of dots drifting past, a train window) or `'clock'` (twenty ticks). The
+  studio page shows only the title and excerpt; the full text is on the
+  essay's own page, with a reading-progress line.
+- **Add a reel.** Save its cover as `public/media/reels/<shortcode>.webp`
+  (640 × 1136) and add an entry to `featuredReels` in `reels.ts`, keeping the
+  caption as posted. The homepage shows the first three; the studio shows up
+  to four. Each links to the original on Instagram.
+- **Show the account's total views.** In `reels.ts`, set
+  `accountViews.value` (the exact figure from Instagram Insights) and
+  `asOf` (`'2026-12'`). It appears as the focal number on the homepage
+  chapter and in the studio. Leave it `null` until you have the real figure;
+  never use the sum of the featured reels.
+- **Add a piano recording.** Save your own recording as
+  `public/media/piano/<file>.mp3` (names in `piano.ts`) and set that track's
+  `src`. The player appears as soon as one track has a file; until then the
+  room shows the programme as "Recordings forthcoming".
+- **Add a drawing.** Save `<id>.webp` and a 720 px-wide `<id>-sm.webp` in
+  `public/media/artwork/`, uncropped, and add an entry to `artworks` with its
+  real dimensions, a `date` (or `null`) and alt text describing what it shows.
+- **Fold detail away.** Wrap secondary text in
+  `<Disclosure label="…" hint="…">` (`src/components/ui/Disclosure.tsx`). It
+  is a native `<details>`: closed by default, open with a click or Enter, and
+  its content stays in the page for search engines.
 - **Change a page's search/share text.** Edit `seo.ts`. The build writes it
   into that page's static HTML, so link previews pick it up.
 
-Placeholders render as quiet, designed "to come" frames, never as broken links
-or dead buttons. Search the content folder for `null` and `placeholder` to find
-them all.
+Anything not yet supplied is hidden or shown as a quiet "forthcoming" line,
+never as an empty frame, a broken link or a dead control. Search the content
+folder for `null` to find every gap.
 
 ## Media, the résumé and robotics data
 
@@ -171,8 +196,9 @@ If the site ever moves to a project repository (served from
 **Concept.** The site is an exhibition in seven rooms. One element connects
 them: the _datum_, a vermilion point. It is the full stop after the name, the
 data point on the research map, the field reference in the robotics drawing,
-the playhead on the reel strip, the note on the staff, and the full stop after
-the closing line. On the homepage it travels from room to room as you scroll;
+the playhead under the reels, a note on the staff, the first dot of the
+Listening Room's sound field, the head of the reading-progress line, the
+toggle on every disclosure, and the full stop after the closing line. On the homepage it travels from room to room as you scroll;
 between pages it is carried across by a view transition.
 
 **Themes.** Each room has a ground, set with `data-theme` and defined in
@@ -194,25 +220,34 @@ durations, defined once in `tokens.css` and `src/lib/motion.ts`.
   the direction you were scrolling; it never takes the wheel from you. The
   chapter rail and the `Index` overlay jump straight to any room.
 - _Pages._ Ordinary scrolling. Sections reveal once as they enter; the
-  publication shelf, the achievement constellation and the artwork lightbox
-  use shared-element transitions so an object opens from where it sits.
+  publication shelf, the achievement constellation, the reel viewer and the
+  Sketchbook's full-screen view use shared-element transitions so an object
+  opens from where it sits.
 - _Reduced motion._ With "reduce motion" set in the operating system, scenes
   appear in their finished state, the settle and the datum's travel are off,
   reveals are instant and view transitions are skipped. Nothing is lost.
 
-**Media policy.** Nothing autoplays. Videos and Instagram embeds load only
-when the visitor asks; YouTube uses the privacy-enhanced `youtube-nocookie`
-domain.
+**Media policy.** Nothing autoplays. Reel covers and drawings are served from
+this site; nothing is embedded from Instagram. Talks load from the
+privacy-enhanced `youtube-nocookie` domain only when opened. Piano recordings
+use one shared player with `preload="none"`, so no audio is fetched until a
+visitor presses play, and only one track plays at a time. The Listening Room's
+dots move with the recording's real frequency data (Web Audio), and rest when
+paused or when reduced motion is set.
 
 ## Accessibility and privacy
 
 - Semantic landmarks, one `h1` per page, a skip link, visible focus styles,
   and keyboard support for every interactive figure (the research map, the
-  workflow stations, the constellation, the reel viewer, the lightbox).
+  workflow stations, the constellation, the reel viewer, the Sketchbook, the
+  audio player's play, seek, volume and programme controls).
 - Dialogs trap focus, close on Escape and return focus to what opened them.
 - Colour pairs meet WCAG AA; accent text uses a darker or brighter vermilion
   depending on the ground.
 - Charts and diagrams have text equivalents.
+- Instagram is shown as creative work only, never as a contact channel.
+- Images are re-encoded before they are added, which removes camera and
+  location metadata. Raw source files go in `intake/`, which Git ignores.
 - Only the public email address appears on the site. The phone number and the
   legal name on the résumé are deliberately left out, including from citations
   and metadata.
