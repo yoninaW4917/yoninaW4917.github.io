@@ -50,7 +50,7 @@ export const routeMeta: RouteMeta[] = [
   {
     path: '/contact',
     title: 'Contact — Yonina Wu',
-    description: 'Write to Yonina Wu, or find her on LinkedIn, GitHub and Instagram.',
+    description: 'Write to Yonina Wu, or find her on LinkedIn and GitHub.',
   },
 ];
 
