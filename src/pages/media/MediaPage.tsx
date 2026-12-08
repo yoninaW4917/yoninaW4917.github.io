@@ -1,4 +1,4 @@
-import { featuredReels } from '../../content/reels';
+import { contentPractice, featuredReels } from '../../content/reels';
 import { PageHero } from '../../components/ui/PageHero';
 import { Section } from '../../components/ui/Section';
 import { MotionScope } from '../../components/ui/MotionScope';
@@ -30,9 +30,9 @@ export default function MediaPage() {
           chapterId="media"
           kicker="UGC & Digital Media"
           title="Selected UGC work."
-          lede={<p>Short-form video from my time as a User-Generated Content (UGC) creator.</p>}
+          lede={<p>{contentPractice.summary}</p>}
           meta={[
-            { k: 'Format', v: 'Short-form video, 9:16' },
+            { k: 'Format', v: 'Short-form, vertical' },
             { k: 'Published on', v: 'Instagram' },
             ...(span ? [{ k: 'Selected work', v: span }] : []),
           ]}

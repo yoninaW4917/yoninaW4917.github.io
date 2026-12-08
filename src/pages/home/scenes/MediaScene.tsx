@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react';
+import type { CSSProperties, MouseEvent } from 'react';
 import { Link } from 'react-router';
 import { chapterById } from '../../../content/chapters';
 import { accountViews, contentPractice, featuredReels, reelUrl } from '../../../content/reels';
@@ -10,16 +10,27 @@ import home from '../Home.module.css';
 import s from './MediaScene.module.css';
 
 /*
-  05 — Digital media. Three real covers, fanned like cards in a hand. The
-  datum is the play-head: while the scene is pinned it runs along the
-  scrubber, and whichever cover it is passing comes to the front. Hover or
-  focus brings any cover forward; selecting it opens the post on Instagram.
-  Nothing plays here.
+  05 — UGC & Digital Media. Evidence of previous work as a User-Generated
+  Content creator: three real covers, fanned like cards in a hand. The datum
+  is the play-head: while the scene is pinned it runs along the scrubber, and
+  whichever cover it is passing comes to the front. Hover or focus brings any
+  cover forward; selecting it opens the post on Instagram. On a touch screen,
+  where there is no hover, the first tap brings a cover forward and the
+  second opens it. Nothing plays here.
 */
 const FRAMES = featuredReels.slice(0, 3);
 const pad = (n: number) => String(n).padStart(2, '0');
 const views = accountViews.value;
 const MIDDLE = Math.floor(FRAMES.length / 2);
+
+function tapToFront(e: MouseEvent<HTMLAnchorElement>) {
+  if (!window.matchMedia('(hover: none)').matches) return;
+  const frame = e.currentTarget.closest<HTMLElement>('[data-frame]');
+  if (!frame || frame.hasAttribute('data-front')) return;
+  e.preventDefault();
+  frame.parentElement?.querySelectorAll('[data-frame]').forEach((f) => f.toggleAttribute('data-front', f === frame));
+  e.currentTarget.focus({ preventScroll: true });
+}
 
 export function MediaScene() {
   const chapter = chapterById('media');
@@ -44,6 +55,7 @@ export function MediaScene() {
             Stories in nine by sixteen.
           </h2>
         )}
+        <p className={s.context}>{contentPractice.summary}</p>
         <Link to={chapter.route} {...enterProps(chapter.id)} className={`${home.cta} arrow-link`}>
           {chapter.routeLabel}
           <span className="arrow" aria-hidden="true">
@@ -67,6 +79,7 @@ export function MediaScene() {
                 target="_blank"
                 rel="noreferrer"
                 className={s.link}
+                onClick={tapToFront}
               >
                 <img
                   src={r.cover.src}
@@ -80,6 +93,7 @@ export function MediaScene() {
                 <span className={s.frameMeta} aria-hidden="true">
                   <span>{pad(i + 1)}</span>
                   <span>{formatDate(r.date, 'short')}</span>
+                  <span className={s.out}>↗</span>
                 </span>
                 <span className="visually-hidden">, opens on Instagram</span>
               </a>
@@ -114,6 +128,7 @@ function MediaFallback() {
         <h2 id="media-title" className={`${s.headline} t-headline`}>
           Stories in nine by sixteen.
         </h2>
+        <p className={s.context}>{contentPractice.summary}</p>
         <a className="arrow-link" href={contentPractice.href} target="_blank" rel="noreferrer">
           {contentPractice.handle}
           <span className="arrow" aria-hidden="true">

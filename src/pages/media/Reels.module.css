@@ -152,6 +152,25 @@
   line-height: var(--leading-snug);
 }
 
+.handle {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+
+.details {
+  display: grid;
+  gap: var(--space-2);
+  font-size: var(--step--1);
+}
+
+.details div {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+
 .viewerNav {
   display: flex;
   flex-wrap: wrap;

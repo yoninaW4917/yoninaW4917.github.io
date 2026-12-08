@@ -14,6 +14,14 @@
   max-width: 11ch;
 }
 
+/* Why these videos are here, in one line */
+.context {
+  max-width: 34ch;
+  color: var(--fg-soft);
+  font-size: var(--step-0);
+  line-height: 1.5;
+}
+
 /* ——— The account total: the room's focal number ——————————————————— */
 .stat {
   display: grid;
@@ -38,16 +46,19 @@
   grid-column: 7 / span 6;
   display: grid;
   gap: var(--space-6);
+  container-type: inline-size;
 }
 
+/* A cover's width: from the screen's height, but never so wide that the fan
+   spills out of its column into the text (tall, narrow windows). */
 .fan {
+  --w: min(calc(min(58svh, 34rem) * 9 / 16), 36cqi);
   position: relative;
-  height: min(58svh, 34rem);
+  height: calc(var(--w) * 16 / 9);
   perspective: 1400px;
 }
 
 .frame {
-  --w: calc(min(58svh, 34rem) * 9 / 16);
   --off: calc(var(--i) - (var(--n) - 1) / 2); /* −1, 0, 1 */
   position: absolute;
   top: 0;
@@ -123,6 +134,18 @@
   text-shadow: 0 1px 6px rgb(0 0 0 / 0.7);
 }
 
+/* Only the cover in front says where it leads */
+.out {
+  opacity: 0;
+  transition: opacity var(--dur-2);
+}
+
+.frame[data-front] .out,
+.link:hover .out,
+.link:focus-visible .out {
+  opacity: 1;
+}
+
 /* ——— Scrubber: the datum as play-head ————————————————————————————— */
 .scrubber {
   position: relative;
@@ -191,11 +214,10 @@
   }
 
   .fan {
-    height: min(42svh, 26rem);
+    --w: min(calc(min(42svh, 26rem) * 9 / 16), 36cqi);
   }
 
   .frame {
-    --w: calc(min(42svh, 26rem) * 9 / 16);
     left: 50%;
   }
 }
@@ -210,11 +232,10 @@
   }
 
   .fan {
-    height: min(40svh, 22rem);
+    --w: min(calc(min(40svh, 22rem) * 9 / 16), 44cqi);
   }
 
   .frame {
-    --w: calc(min(40svh, 22rem) * 9 / 16);
     /* Tighter on a phone: the side covers tuck further behind */
     transform: translateX(calc(var(--off) * var(--w) * 0.5)) translateZ(-90px) rotateY(calc(var(--off) * -12deg));
   }

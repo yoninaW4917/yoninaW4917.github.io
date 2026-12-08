@@ -144,6 +144,20 @@ export type Reel = {
   /** The on-screen caption, quoted as it appears on the cover */
   caption: string;
   cover: MediaAsset & { src: string };
+  /**
+   * Optional, verified context shown in the viewer. Leave a field out rather
+   * than guess: nothing here is displayed unless it is set.
+   */
+  context?: {
+    /** Brand or campaign, only if the work was made for one */
+    brand?: string;
+    /** What you did: concept, filming, editing… */
+    contribution?: string;
+    /** Views on this piece, from Instagram Insights */
+    views?: number;
+    /** When the views were read, YYYY-MM */
+    viewsAsOf?: string;
+  };
 };
 
 export type PianoMoment = {

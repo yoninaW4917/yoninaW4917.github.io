@@ -52,8 +52,35 @@ function Viewer({ index, onClose, onStep }: { index: number; onClose: () => void
           {pad(index + 1)} / {pad(items.length)} · {formatDate(r.date)}
         </p>
         <p className={s.viewerCaption}>{r.caption}</p>
+        <dl className={s.details}>
+          <div>
+            <dt className="t-label mute">Format</dt>
+            <dd>Instagram {r.kind === 'reel' ? 'reel' : 'post'}</dd>
+          </div>
+          {r.context?.brand && (
+            <div>
+              <dt className="t-label mute">Made for</dt>
+              <dd>{r.context.brand}</dd>
+            </div>
+          )}
+          {r.context?.contribution && (
+            <div>
+              <dt className="t-label mute">My part</dt>
+              <dd>{r.context.contribution}</dd>
+            </div>
+          )}
+          {r.context?.views !== undefined && (
+            <div>
+              <dt className="t-label mute">Views</dt>
+              <dd>
+                {r.context.views.toLocaleString('en-CA')}
+                {r.context.viewsAsOf && <span className="mute"> · {formatDate(r.context.viewsAsOf, 'short')}</span>}
+              </dd>
+            </div>
+          )}
+        </dl>
         <a href={reelUrl(r)} target="_blank" rel="noreferrer" className="arrow-link">
-          Watch on Instagram
+          {r.kind === 'reel' ? 'Watch on Instagram' : 'Open on Instagram'}
           <span className="arrow" data-dir="up-right" aria-hidden="true">
             ↗
           </span>
@@ -139,12 +166,15 @@ export function ReelExhibit() {
       )}
 
       <p className={s.foot}>
-        <a className="arrow-link" href={contentPractice.href} target="_blank" rel="noreferrer">
-          {contentPractice.handle}
-          <span className="arrow" data-dir="up-right" aria-hidden="true">
-            ↗
-          </span>
-        </a>
+        <span className={s.handle}>
+          <span className="t-label mute">Published as</span>
+          <a className="arrow-link" href={contentPractice.href} target="_blank" rel="noreferrer">
+            {contentPractice.handle}
+            <span className="arrow" data-dir="up-right" aria-hidden="true">
+              ↗
+            </span>
+          </a>
+        </span>
         <span className="soft">{contentPractice.also}</span>
       </p>
 

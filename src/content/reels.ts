@@ -1,9 +1,10 @@
 import type { Reel } from './types';
 
 /*
-  Digital content creation: Instagram @yoninawu.exe (UGC).
-  This handle belongs here, in the digital media exhibition, and nowhere in
-  the contact channels.
+  UGC & Digital Media: selected work from Yonina's time as a User-Generated
+  Content (UGC) creator, published on Instagram as @yoninawu.exe.
+  This is previous work, so the copy speaks in the past tense. The handle
+  belongs here, in the UGC exhibition, and nowhere in the contact channels.
 
   Covers are stored locally in /public/media/reels/<shortcode>.webp
   (9:16, 640×1136). Add a reel here only once its cover file exists, so the
@@ -14,6 +15,8 @@ import type { Reel } from './types';
 */
 
 export const contentPractice = {
+  /** The one line that says why these videos are on the site */
+  summary: 'Short-form video from my time as a User-Generated Content (UGC) creator.',
   handle: '@yoninawu.exe',
   href: 'https://www.instagram.com/yoninawu.exe/',
   also: 'Communications Lead, Polypass: pitch decks, product briefs and digital content.',
@@ -63,5 +66,9 @@ export const featuredReels: Reel[] = [
   /*
     Fourth reel: your choice. Add its cover as /public/media/reels/<shortcode>.webp
     and an entry like the ones above.
+
+    Optional, for any entry, and only with verified facts:
+      context: { brand: '…', contribution: 'Concept, filming and editing', views: 12345, viewsAsOf: '2026-12' }
+    The viewer shows only the fields that are set.
   */
 ];
