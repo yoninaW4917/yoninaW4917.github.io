@@ -5,7 +5,7 @@ import { PageHero } from '../../components/ui/PageHero';
 import { Section } from '../../components/ui/Section';
 import { Disclosure } from '../../components/ui/Disclosure';
 import { Reveal } from '../../components/ui/Reveal';
-import { NextDoor } from '../../components/layout/NextDoor';
+import { ExhibitionEnd } from '../../components/layout/ExhibitionEnd';
 import { MotionScope } from '../../components/ui/MotionScope';
 import { usePageTheme } from '../../lib/theme';
 import { useDocumentMeta } from '../../lib/useDocumentMeta';
@@ -185,7 +185,7 @@ export default function ResearchPage() {
           </div>
         </Section>
   
-        <NextDoor number="03" title="Achievements & Beyond" to="/achievements" />
+        <ExhibitionEnd chapter="research" />
       </main>
     </MotionScope>
   );

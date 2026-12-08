@@ -3,7 +3,8 @@ import { usePageTheme } from '../../lib/theme';
 import { useDocumentMeta } from '../../lib/useDocumentMeta';
 import { Datum } from '../../components/ui/Datum';
 import { RevealLines } from '../../components/ui/RevealLines';
-import { NextDoor } from '../../components/layout/NextDoor';
+import { ExhibitionEnd, ReturnLink } from '../../components/layout/ExhibitionEnd';
+import { useMarkVisited } from '../../lib/journey';
 import s from './ContactPage.module.css';
 
 /*
@@ -13,6 +14,7 @@ import s from './ContactPage.module.css';
 export default function ContactPage() {
   usePageTheme('paper');
   useDocumentMeta('/contact');
+  useMarkVisited('contact');
   const resume = resumeLink();
 
   const rows = [
@@ -31,6 +33,9 @@ export default function ContactPage() {
   return (
     <main data-theme="paper" className={s.page}>
       <div className={`${s.room} wrap`}>
+        <div className={s.top}>
+          <ReturnLink chapter="contact" />
+        </div>
         <p className={`${s.kicker} t-label`}>
           <b>07</b>
           <span style={{ viewTransitionName: 'kicker-contact' }}>Contact</span>
@@ -65,7 +70,7 @@ export default function ContactPage() {
         </p>
       </div>
 
-      <NextDoor number="01" title="Back to the beginning" to="/" />
+      <ExhibitionEnd chapter="contact" />
     </main>
   );
 }

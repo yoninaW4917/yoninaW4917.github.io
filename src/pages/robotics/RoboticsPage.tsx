@@ -2,7 +2,7 @@ import { programming, robotics, scoutingDataset, teamResults, titleBlock } from 
 import { PageHero } from '../../components/ui/PageHero';
 import { Section } from '../../components/ui/Section';
 import { Reveal } from '../../components/ui/Reveal';
-import { NextDoor } from '../../components/layout/NextDoor';
+import { ExhibitionEnd } from '../../components/layout/ExhibitionEnd';
 import { usePageTheme } from '../../lib/theme';
 import { useDocumentMeta } from '../../lib/useDocumentMeta';
 import { Workflow } from './Workflow';
@@ -99,7 +99,7 @@ export default function RoboticsPage() {
         </div>
       </Section>
 
-      <NextDoor number="05" title="UGC & Digital Media" to="/media" />
+      <ExhibitionEnd chapter="robotics" />
       <CursorReadout />
     </main>
   );

@@ -5,7 +5,7 @@ import { PageHero } from '../../components/ui/PageHero';
 import { Section } from '../../components/ui/Section';
 import { Reveal } from '../../components/ui/Reveal';
 import { Disclosure } from '../../components/ui/Disclosure';
-import { NextDoor } from '../../components/layout/NextDoor';
+import { ExhibitionEnd } from '../../components/layout/ExhibitionEnd';
 import { MotionScope } from '../../components/ui/MotionScope';
 import { usePageTheme } from '../../lib/theme';
 import { useDocumentMeta } from '../../lib/useDocumentMeta';
@@ -122,7 +122,7 @@ export default function AchievementsPage() {
           </div>
         </Section>
   
-        <NextDoor number="04" title="Robotics & Engineering" to="/robotics" />
+        <ExhibitionEnd chapter="achievements" />
       </main>
     </MotionScope>
   );

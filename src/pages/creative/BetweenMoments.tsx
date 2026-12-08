@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 import { writing } from '../../content/writing';
 import { formatDate } from '../../lib/format';
+import { downState } from '../../lib/journey';
 import { Motif } from './Motif';
 import s from './Moments.module.css';
 
@@ -18,7 +19,7 @@ export function BetweenMoments() {
       <ol className={s.essays}>
         {essays.map((w) => (
           <li key={w.slug} className={s.essay}>
-            <Link to={`/creative/writing/${w.slug}`} viewTransition className={s.card}>
+            <Link to={`/creative/writing/${w.slug}`} state={downState('studio')} viewTransition className={s.card}>
               <span className={s.motif}>{w.motif && <Motif kind={w.motif} />}</span>
               <span className={s.title} style={{ viewTransitionName: `essay-${w.slug}` }}>
                 {w.title}
@@ -42,7 +43,7 @@ export function BetweenMoments() {
         <ul role="list" className={s.archive} aria-label="Other writing">
           {archive.map((w) => (
             <li key={w.slug}>
-              <Link to={`/creative/writing/${w.slug}`} viewTransition className={s.archiveLink}>
+              <Link to={`/creative/writing/${w.slug}`} state={downState('studio')} viewTransition className={s.archiveLink}>
                 <span className="t-label mute">{w.kind}</span>
                 <span className={s.archiveTitle}>{w.title}</span>
                 {w.date && <span className="t-label mute">{formatDate(w.date, 'short')}</span>}

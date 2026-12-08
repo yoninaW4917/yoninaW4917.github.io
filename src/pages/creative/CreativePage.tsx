@@ -5,7 +5,7 @@ import { pianoNote } from '../../content/piano';
 import { collection } from '../../content/writing';
 import { PageHero } from '../../components/ui/PageHero';
 import { Section } from '../../components/ui/Section';
-import { NextDoor } from '../../components/layout/NextDoor';
+import { ExhibitionEnd } from '../../components/layout/ExhibitionEnd';
 import { MotionScope } from '../../components/ui/MotionScope';
 import { useSectionThemes } from '../../lib/useSectionThemes';
 import { useDocumentMeta } from '../../lib/useDocumentMeta';
@@ -81,7 +81,7 @@ export default function CreativePage() {
             <BetweenMoments />
           </Section>
 
-          <NextDoor number="07" title="Contact" to="/contact" />
+          <ExhibitionEnd chapter="expression" />
         </div>
       </main>
     </MotionScope>

@@ -1,9 +1,12 @@
 import type { Chapter } from './types';
 
 /*
-  The seven rooms of the homepage, in order. `route` is the dedicated page each
-  chapter opens onto. Reordering here reorders the rail and the index; the
-  homepage scenes themselves are composed in src/pages/home/scenes.
+  The seven chapters of the homepage (the tour), in order. `route` is the
+  exhibition each chapter opens onto: one per chapter, see
+  docs/interaction-architecture.md. For the five exhibitions, `routeLabel`
+  begins "Explore", so entering one reads the same everywhere. Reordering here
+  reorders the rail and the index; the homepage scenes themselves are composed
+  in src/pages/home/scenes.
 */
 export const chapters: Chapter[] = [
   {
@@ -22,7 +25,7 @@ export const chapters: Chapter[] = [
     title: 'Health Research & Innovation',
     theme: 'clinic',
     route: '/research',
-    routeLabel: 'Enter the exhibition',
+    routeLabel: 'Explore the research',
   },
   {
     id: 'achievements',
@@ -31,7 +34,7 @@ export const chapters: Chapter[] = [
     title: 'Achievements & Beyond',
     theme: 'archive',
     route: '/achievements',
-    routeLabel: 'Open the archive',
+    routeLabel: 'Explore every award',
   },
   {
     id: 'robotics',
@@ -40,7 +43,7 @@ export const chapters: Chapter[] = [
     title: 'Robotics & Engineering',
     theme: 'blueprint',
     route: '/robotics',
-    routeLabel: 'Read the documentation',
+    routeLabel: 'Explore the engineering',
   },
   {
     id: 'media',
@@ -49,7 +52,7 @@ export const chapters: Chapter[] = [
     title: 'UGC & Digital Media',
     theme: 'screen',
     route: '/media',
-    routeLabel: 'See the reels',
+    routeLabel: 'Explore the UGC work',
   },
   {
     id: 'expression',
@@ -58,7 +61,7 @@ export const chapters: Chapter[] = [
     title: 'Drawing, Piano & Writing',
     theme: 'umber',
     route: '/creative',
-    routeLabel: 'Enter the studio',
+    routeLabel: 'Explore the studio',
   },
   {
     id: 'contact',

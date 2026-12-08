@@ -4,6 +4,7 @@ import { artworks } from '../../../content/artwork';
 import { tracks } from '../../../content/piano';
 import { collection, writing } from '../../../content/writing';
 import { Datum } from '../../../components/ui/Datum';
+import { enterProps } from '../../../lib/journey';
 import type { HoldBuilder } from '../choreography';
 import home from '../Home.module.css';
 import s from './ExpressionScene.module.css';
@@ -33,7 +34,7 @@ export function ExpressionScene() {
         <h2 id="expression-title" className={`${s.headline} t-headline`}>
           Drawn, played, written.
         </h2>
-        <Link to={chapter.route} viewTransition className={`${home.cta} arrow-link`}>
+        <Link to={chapter.route} {...enterProps(chapter.id)} className={`${home.cta} arrow-link`}>
           {chapter.routeLabel}
           <span className="arrow" aria-hidden="true">
             →
@@ -63,7 +64,7 @@ export function ExpressionScene() {
                 <span className={s.head} aria-hidden="true" />
               )}
               <span className={s.stem} aria-hidden="true" />
-              <Link to={n.to} viewTransition className={s.noteLink}>
+              <Link to={n.to} {...enterProps('expression')} className={s.noteLink}>
                 <span className={s.noteLabel}>{n.label}</span>
                 <span className={s.noteSub}>{n.sub}</span>
               </Link>

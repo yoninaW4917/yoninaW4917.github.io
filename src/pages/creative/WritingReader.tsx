@@ -4,6 +4,7 @@ import { collection, writing } from '../../content/writing';
 import type { WritingEntry } from '../../content/types';
 import { usePageTheme } from '../../lib/theme';
 import { useDocumentMeta } from '../../lib/useDocumentMeta';
+import { useMarkVisited, useReturnTo } from '../../lib/journey';
 import { formatDate } from '../../lib/format';
 import { Datum } from '../../components/ui/Datum';
 import { RevealLines } from '../../components/ui/RevealLines';
@@ -73,6 +74,8 @@ function Reader({ entry }: { entry: WritingEntry }) {
     title: `${entry.title} — Yonina Wu`,
     description: entry.description,
   });
+  useMarkVisited('expression');
+  const up = useReturnTo('/creative#writing', 'studio');
   const bodyRef = useRef<HTMLDivElement>(null);
   const raw = textOf(entry.slug);
   const body = raw ? paragraphs(raw) : [];
@@ -85,7 +88,7 @@ function Reader({ entry }: { entry: WritingEntry }) {
     <main data-theme="paper" className={s.page}>
       {body.length > 0 && <Progress target={bodyRef} />}
       <article className={`${s.article} wrap`}>
-        <Link to="/creative#writing" viewTransition className={`${s.back} arrow-link`}>
+        <Link {...up} className={`${s.back} arrow-link`}>
           <span className="arrow" data-dir="left" aria-hidden="true">
             ←
           </span>
@@ -137,7 +140,7 @@ function Reader({ entry }: { entry: WritingEntry }) {
               <span className={s.nextTitle}>{next.title}</span>
             </Link>
           )}
-          <Link to="/creative#writing" viewTransition className="arrow-link">
+          <Link {...up} className="arrow-link">
             <span className="arrow" data-dir="left" aria-hidden="true">
               ←
             </span>

@@ -1,12 +1,14 @@
 import type { ReactNode } from 'react';
-import { Link } from 'react-router';
+import type { ChapterId } from '../../content/types';
+import { useMarkVisited } from '../../lib/journey';
+import { ReturnLink } from '../layout/ExhibitionEnd';
 import { Datum } from './Datum';
 import { RevealLines } from './RevealLines';
 import styles from './PageHero.module.css';
 
 type Props = {
   number: string;
-  chapterId: string;
+  chapterId: ChapterId;
   kicker: string;
   title: string;
   lede?: ReactNode;
@@ -18,17 +20,14 @@ type Props = {
   The opening of every dedicated page. The kicker and the datum share
   view-transition names with the homepage chapter they came from, so entering a
   room feels like stepping through its door rather than loading a new page.
+  The way back to the tour comes first, before anything else on the page.
 */
 export function PageHero({ number, chapterId, kicker, title, lede, meta, children }: Props) {
+  useMarkVisited(chapterId);
   return (
     <header className={`${styles.hero} wrap`}>
       <div className={styles.top}>
-        <Link to={`/#${chapterId}`} viewTransition className="arrow-link">
-          <span className="arrow" data-dir="left" aria-hidden="true">
-            ←
-          </span>
-          Chapter {number}
-        </Link>
+        <ReturnLink chapter={chapterId} />
       </div>
       <p className={`${styles.kicker} t-label`}>
         <Datum size="0.7rem" transitionName="datum" />

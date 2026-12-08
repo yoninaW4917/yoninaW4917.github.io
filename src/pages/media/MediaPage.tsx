@@ -2,7 +2,7 @@ import { featuredReels } from '../../content/reels';
 import { PageHero } from '../../components/ui/PageHero';
 import { Section } from '../../components/ui/Section';
 import { MotionScope } from '../../components/ui/MotionScope';
-import { NextDoor } from '../../components/layout/NextDoor';
+import { ExhibitionEnd } from '../../components/layout/ExhibitionEnd';
 import { usePageTheme } from '../../lib/theme';
 import { useDocumentMeta } from '../../lib/useDocumentMeta';
 import { formatSpan } from '../../lib/format';
@@ -42,7 +42,7 @@ export default function MediaPage() {
           <ReelExhibit />
         </Section>
 
-        <NextDoor number="06" title="Drawing, Piano & Writing" to="/creative" />
+        <ExhibitionEnd chapter="media" />
       </main>
     </MotionScope>
   );

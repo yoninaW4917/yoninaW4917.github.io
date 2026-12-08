@@ -4,6 +4,7 @@ import { chapterById } from '../../../content/chapters';
 import { accountViews, contentPractice, featuredReels, reelUrl } from '../../../content/reels';
 import { Datum } from '../../../components/ui/Datum';
 import { formatDate } from '../../../lib/format';
+import { enterProps } from '../../../lib/journey';
 import type { HoldBuilder } from '../choreography';
 import home from '../Home.module.css';
 import s from './MediaScene.module.css';
@@ -43,7 +44,7 @@ export function MediaScene() {
             Stories in nine by sixteen.
           </h2>
         )}
-        <Link to={chapter.route} viewTransition className={`${home.cta} arrow-link`}>
+        <Link to={chapter.route} {...enterProps(chapter.id)} className={`${home.cta} arrow-link`}>
           {chapter.routeLabel}
           <span className="arrow" aria-hidden="true">
             →
