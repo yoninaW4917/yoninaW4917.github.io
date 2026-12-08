@@ -3,7 +3,7 @@ import { chapters } from '../../content/chapters';
 import type { ChapterId } from '../../content/types';
 import { useTheme } from '../../lib/theme';
 import { useDocumentMeta } from '../../lib/useDocumentMeta';
-import { setActiveChapter } from '../../lib/journey';
+import { chapterInView, setActiveChapter } from '../../lib/journey';
 import { prefersReducedMotion } from '../../lib/motion';
 import { chapterMotion, leadOf, useChapterChoreography, type HoldBuilder } from './choreography';
 import { ChapterRail } from './ChapterRail';
@@ -65,8 +65,7 @@ export default function Home() {
   useLayoutEffect(() => {
     if (document.documentElement.dataset.nav !== 'return' || prefersReducedMotion()) return;
     const raf = requestAnimationFrame(() => {
-      const hit = document.elementFromPoint(innerWidth / 2, innerHeight / 2);
-      const stage = hit?.closest<HTMLElement>('[data-stage]');
+      const stage = chapterInView()?.querySelector<HTMLElement>('[data-stage]');
       stage?.animate(
         [
           { scale: '1.04', opacity: 0.4 },

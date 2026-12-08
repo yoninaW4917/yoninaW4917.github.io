@@ -1,14 +1,41 @@
-import { useCallback, useMemo, useState } from 'react';
-import { Outlet, ScrollRestoration } from 'react-router';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Outlet, ScrollRestoration, useLocation } from 'react-router';
 import { ThemeProvider } from '../../lib/theme';
 import { SiteHeader } from './SiteHeader';
 import { IndexOverlay } from './IndexOverlay';
 import { IndexControl } from './indexControl';
+import { chapterInView } from '../../lib/journey';
+
+/*
+  After a page change, put focus where the visitor now is, so keyboard and
+  screen-reader users start from the new page rather than from a link that no
+  longer exists: the page's content, or, back on the homepage, the chapter in
+  view (each chapter is labelled by its heading). Runs after the scroll
+  position has been restored, and never moves the page.
+*/
+function useFocusOnPageChange() {
+  const { pathname } = useLocation();
+  const first = useRef(true);
+  useEffect(() => {
+    if (first.current) {
+      first.current = false;
+      return;
+    }
+    let raf = requestAnimationFrame(() => {
+      raf = requestAnimationFrame(() => {
+        const chapter = pathname === '/' ? chapterInView() : null;
+        (chapter ?? document.getElementById('main'))?.focus({ preventScroll: true });
+      });
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [pathname]);
+}
 
 export function AppShell() {
   const [indexOpen, setIndexOpen] = useState(false);
   const closeIndex = useCallback(() => setIndexOpen(false), []);
   const control = useMemo(() => ({ open: () => setIndexOpen(true) }), []);
+  useFocusOnPageChange();
 
   return (
     <ThemeProvider>

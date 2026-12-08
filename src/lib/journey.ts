@@ -46,6 +46,20 @@ export function useActiveChapter() {
   );
 }
 
+/**
+  The homepage chapter at the middle of the screen, read from the chapters'
+  anchors rather than by hit-testing, so it is right even before the pinned
+  scenes have painted (just after the scroll position is restored).
+*/
+export function chapterInView(): HTMLElement | null {
+  let found: HTMLElement | null = null;
+  document.querySelectorAll<HTMLElement>('[data-chapter]').forEach((section) => {
+    const marker = document.getElementById(section.dataset.chapter!);
+    if (marker && marker.getBoundingClientRect().top <= innerHeight / 2) found = section;
+  });
+  return found;
+}
+
 /* ——— Exhibitions visited this session ——————————————————————————————— */
 const KEY = 'yw:visited';
 const visitedListeners = new Set<() => void>();

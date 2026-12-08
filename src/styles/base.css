@@ -93,6 +93,12 @@ ol[role='list'] {
   border-radius: 2px;
 }
 
+/* Containers that receive focus only so reading starts there (a chapter, a
+   page after navigation) are not controls, so they draw no ring. */
+[tabindex='-1']:focus-visible {
+  outline: none;
+}
+
 /* ——— Typographic primitives ———————————————————————————————————— */
 .t-display {
   font-family: var(--font-serif);
