@@ -232,7 +232,7 @@
   }
 
   .fan {
-    --w: min(calc(min(40svh, 22rem) * 9 / 16), 44cqi);
+    --w: min(calc(min(40svh, 22rem) * 9 / 16), 52cqi);
   }
 
   .frame {

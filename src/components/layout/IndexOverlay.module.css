@@ -221,12 +221,25 @@
     gap: var(--space-2);
   }
 
+  /* Phones: the tour link sits under the title instead of beside it */
   .row {
-    grid-template-columns: 1rem 1fr auto;
+    grid-template-columns: 1rem 1fr;
     column-gap: var(--space-2);
+    padding-bottom: var(--space-1);
+  }
+
+  .dot {
+    align-self: start;
+    margin-top: 0.85rem;
+  }
+
+  .title {
+    font-size: clamp(1.5rem, 1.1rem + 2.6vw, 1.9rem);
   }
 
   .tour {
-    padding-inline: 0;
+    grid-column: 2;
+    min-height: 40px;
+    padding-inline: calc(2rem + var(--space-2)) 0;
   }
 }
