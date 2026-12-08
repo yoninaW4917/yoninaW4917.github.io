@@ -60,12 +60,14 @@ Also worth a second look, since they are figures a reader may quote:
 Every slot below is invisible on the live site until its file exists, so none
 of this is urgent. Formats: [public/media/README.md](public/media/README.md).
 
-### Digital media
+### UGC & Digital Media
 
 | Item | File | Where to set it | Purpose |
 | ---- | ---- | --------------- | ------- |
 | [ ] **Account view total** (exact, from Instagram Insights → Account → Views, "all time" or the longest range offered) | none | `src/content/reels.ts` → `accountViews.value` and `asOf` (`'2026-12'`) | The large number on the homepage chapter and the exhibition. Hidden while `null`. Do not use the sum of the featured reels. |
 | [ ] **Fourth featured reel**: your pick | `public/media/reels/<shortcode>.webp`, 640 × 1136, WebP | `src/content/reels.ts` → add an entry to `featuredReels` | Completes the four-cover exhibition. The three you chose are in place. |
+| [ ] **Context for each reel** (optional): the brand or campaign it was made for, what you did (concept, filming, editing…), and its views with the month you read them | none | `src/content/reels.ts` → `context` on each entry | Shown in the reel viewer on `/media`, one line each, only for the fields you set. Leave out anything you cannot confirm. |
+| [ ] **When you made UGC**: the years, if you would like them shown | none | `src/pages/media/MediaPage.tsx` → the hero facts | The page currently shows only the dates of the selected pieces (Feb – May 2026). |
 
 The three covers already in place were taken from Instagram's public cover
 images for those posts (DVPo5lUjFCO, DWZCiUljSRx, DYSyGdkPsde). If you prefer a
@@ -170,7 +172,15 @@ and change anything that doesn't sound like you.
 - [ ] The Creative headlines: _"Drawn, played, written."_ (homepage chapter,
       `src/pages/home/scenes/ExpressionScene.tsx`) and _"Seen, heard, written."_
       (`src/pages/creative/CreativePage.tsx`)
+- [ ] The UGC line, on the homepage and `/media`: _"Short-form video from my
+      time as a User-Generated Content (UGC) creator."_ → `reels.ts`,
+      `contentPractice.summary`. It is in the past tense because this is
+      previous work.
 - [ ] The Polypass line under the reels → `reels.ts`, `contentPractice.also`
+- [ ] The short room intros: _"My own drawings: graphite in the sketchbook,
+      and digital."_, _"Personal reflections, in my own words."_
+      (`CreativePage.tsx`), _"My two sole-authored reviews…"_ (`ResearchPage.tsx`),
+      _"My writing for the team…"_ (`RoboticsPage.tsx`)
 - [ ] The Credit Valley Hospital line in the Listening Room → `piano.ts`, `pianoNote`
 - [ ] The alt text on the four drawings: it describes what each shows, in
       words a screen-reader user hears → `artwork.ts`, `image.alt`
@@ -194,7 +204,7 @@ and change anything that doesn't sound like you.
   citations.
 - The raw résumé is not in the repository.
 - @yoninawu.exe is presented as creative work, not as a way to reach you: it
-  appears only in the Digital Media chapter and room, never on Contact, in
+  appears only in the UGC & Digital Media chapter and on `/media`, never on Contact, in
   the footer or in the site's structured data.
 - Reel covers and drawings are served from this site, re-encoded so they
   carry no camera or location metadata. Nothing is embedded from Instagram;

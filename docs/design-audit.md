@@ -1,13 +1,97 @@
 # Design audit
 
-Two reviews, newest first.
+Three reviews, newest first.
 
+- [Navigation and intentionality, December 2026](#navigation-and-intentionality-december-2026):
+  the relationship between the homepage and the exhibitions, and whether every
+  interaction says what it does.
 - [The refinement, December 2026](#the-refinement-december-2026): less text,
   real assets, the creative rooms. Written after the refinement was built
   and tested.
 - [The launch review](#the-launch-review): the first build, from four points
   of view. Kept as written, with items the refinement settled marked
   _resolved_.
+
+---
+
+## Navigation and intentionality, December 2026
+
+The visual identity was right; the journey was not. A visitor could not tell
+whether the homepage was the experience or a lobby, the "← Chapter 04" link
+added a history entry (so Back bounced between the page and the homepage),
+every exhibition ended in a door to the next one set larger than anything
+else on the screen, and Digital Media and the studio shared one page, so
+"back to my chapter" had two answers. The architecture that resolves this is
+in [interaction-architecture.md](interaction-architecture.md); this section
+reviews the result.
+
+### What changed, and why
+
+| Problem | Decision |
+| ------- | -------- |
+| Homepage or lobby? | The homepage is **the tour**, complete on its own. Exhibitions are parallel rooms off it, one per chapter. The opening contents row says "Scroll, or jump to"; the last chapter offers "All exhibitions" beside "Back to the beginning". |
+| Two chapters, one page | UGC & Digital Media moved to `/media`. `/creative` is the studio. Old `/creative#content` links redirect. |
+| How do I get back? | "Return to the tour" opens and closes every exhibition. Entered from the homepage, it steps back in history to the exact scroll position; arrived from anywhere else, it goes to the chapter's start. Its note says which ("where you left off" / "on the homepage"). |
+| Compulsory next room | The ending ranks its actions: return (large), then the index and an optional "Next in the tour" (small). |
+| Where am I, where have I been? | The Index is a map: each chapter, its exhibition, a datum for "here", filled dots for exhibitions opened this visit, rings for the rest, with a legend and screen-reader text. The rail marks visited chapters too. |
+| Same action, different words | Every chapter entrance reads "Explore …". |
+| Transitions without meaning | Entering comes forward, returning falls back and the chapter resolves into place, moving between exhibitions passes sideways. Scrolling between chapters keeps its own reveals. |
+| Why are these reels here? | "Short-form video from my time as a User-Generated Content (UGC) creator", on the homepage and `/media`, in the past tense. |
+| Hover without a touch equivalent | On touch screens the first tap on a reel cover brings it forward, the second opens it. |
+| Focus lost on page change | Focus moves to the new page, or to the chapter returned to. |
+
+### Intentionality, element by element
+
+- **Chapter entrances.** One per chapter, same verb, same position. The
+  Expression chapter also links each of its three notes into the studio's
+  rooms; they are the chapter's content, so they stay.
+- **Exhibition heroes.** The way back comes first, then the kicker that
+  matches the chapter, then the title. Nothing above the fold competes with
+  the subject.
+- **Exhibition endings.** One primary action. "All exhibitions" uses three
+  dots, one of them the datum: the index in miniature.
+- **Section intros.** Each artefact now says whose it is in a few words:
+  my papers, my writing for the team, my drawings, my recordings, personal
+  reflections. Nothing longer was added.
+- **Media previews.** Reel covers say where they lead (↗) only when in front;
+  the viewer shows format and, when supplied, verified context.
+- **Contact.** The account handle appears only as "Published as" on `/media`.
+
+### Still open
+
+1. **The enter/return/across transitions were checked in Chromium only.**
+   A browser without view transitions simply changes page without them, so
+   nothing breaks, but Safari and Firefox were not tested.
+2. **The homepage is still long.** The tour is the primary experience by
+   design, but a first-time visitor on a phone scrolls a long way to reach
+   Contact. The Index and the opening contents row are the shortcuts; watch
+   whether people find them.
+3. **"Visited" is per tab and per session.** That is deliberate (nothing is
+   stored beyond the visit), but a returning visitor starts with every ring
+   empty.
+4. **Return after a refresh of the homepage itself.** If a visitor refreshes
+   the homepage, then enters and returns, the browser restores the position
+   it saved for that entry; this was correct in every test, but it is the
+   path most worth checking on real devices.
+5. **UGC context is thin by necessity.** No brand, contribution or view
+   figures are shown because none are verified. The fields are ready
+   ([CONTENT-CHECKLIST.md](../CONTENT-CHECKLIST.md) §3).
+
+### Journeys tested (production build, served like GitHub Pages)
+
+| Journey | Path | Result |
+| ------- | ---- | ------ |
+| A · First visit | `/` scrolled from Identity to Contact without leaving; the last chapter offers all exhibitions | Pass |
+| B · Researcher | Research chapter mid-hold → Explore → end → Return | Pass: same scroll position, focus on the chapter |
+| C · Recruiter | `/achievements` → Index → Robotics → Back | Pass: sideways transition, honest "on the homepage" note, Back returns |
+| D · Creative | `/creative` → an essay → "Back to the studio" | Pass: same position on the studio page |
+| E · Digital Media | Homepage chapter and `/media` | Pass: UGC named in full on both |
+| F · Direct entry | `/robotics` and `/creative#content` loaded fresh | Pass: return goes to the chapter; the old link redirects to `/media` |
+| G · Mobile (375 × 812, touch) | Index → "In the tour" → Explore → Return; tap a side cover | Pass: no overflow, cover comes forward on first tap |
+| Reduced motion | Jump, enter, return, open the Index | Pass: no return animation, position and focus restored |
+| Every route and essay returns 200 with its own title; unknown paths 404 | | Pass |
+| Browser console on desktop and mobile | | No errors |
+| Real devices, Safari, Firefox, a screen reader | | Not tested |
 
 ---
 

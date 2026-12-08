@@ -1,8 +1,8 @@
 # yoninaW4917.github.io
 
 The personal website of Yonina Wu, Engineering Science at the University of
-Toronto: research, robotics, achievements, digital media and creative work,
-presented as a chapter-based exhibition.
+Toronto: research, robotics, achievements, UGC and digital media, and creative
+work, presented as a chapter-based exhibition.
 
 Live at **https://yoninaw4917.github.io**
 
@@ -15,7 +15,9 @@ Live at **https://yoninaw4917.github.io**
 - [Accessibility and privacy](#accessibility-and-privacy)
 
 Everything still to supply or confirm is tracked in
-[CONTENT-CHECKLIST.md](CONTENT-CHECKLIST.md). A critical review of the finished
+[CONTENT-CHECKLIST.md](CONTENT-CHECKLIST.md). How visitors move between the
+homepage and the exhibitions, and why, is in
+[docs/interaction-architecture.md](docs/interaction-architecture.md). A critical review of the finished
 site, and what is still open, is in [docs/design-audit.md](docs/design-audit.md).
 
 ---
@@ -51,20 +53,25 @@ src/
     home/               the seven-chapter homepage and its scroll choreography
       scenes/           one component per chapter
     research/ achievements/ robotics/ contact/
-    creative/           the reels, the Sketchbook, the Listening Room,
+    media/              UGC & Digital Media: the reels and their viewer
+    creative/           the studio: the Sketchbook, the Listening Room,
                         Between Moments and the essay reader
   components/
-    layout/             header, chapter index overlay, "next door" footer link
+    layout/             header, the index (a map of the site), and the
+                        ending every exhibition shares (ExhibitionEnd)
     ui/                 Section, PageHero, Datum, Disclosure, Reveal, RevealLines,
                         Placeholder
-  lib/                  theme, motion, scroll, dialog and metadata helpers
+  lib/                  theme, motion, scroll, dialog and metadata helpers;
+                        journey.ts: return-to-the-tour, visited exhibitions
+                        and the direction of page transitions
   styles/
     tokens.css          colour, type, spacing and motion tokens; the six themes
     base.css            reset, typography utilities, reveal and reduced-motion rules
 .github/workflows/
   deploy.yml            build and publish to GitHub Pages
 docs/
-  design-audit.md       post-implementation review from four points of view
+  interaction-architecture.md   the tour, the exhibitions, and how to move
+  design-audit.md       reviews of each iteration
 ```
 
 ## Editing content
@@ -80,7 +87,7 @@ Each file opens with a comment explaining its fields.
 | `research.ts`     | HealthHubUs, the AI tools, both papers, TEDx talks, research timeline      |
 | `achievements.ts` | The archive: every award, scholarship, competition and leadership role     |
 | `robotics.ts`     | FRC 5409 workflow, programming, the guide and handbook, team results, data |
-| `reels.ts`        | The featured reels, their covers, and the account-view total               |
+| `reels.ts`        | The UGC line, the featured reels, their covers, the account-view total     |
 | `piano.ts`        | The Listening Room programme (`tracks`) and the piano milestones           |
 | `artwork.ts`      | The Sketchbook: each drawing, its image, date and medium                   |
 | `writing.ts`      | Essays: title, date, excerpt, motif; each gets `/creative/writing/<slug>`  |
@@ -103,8 +110,10 @@ Common edits:
   essay's own page, with a reading-progress line.
 - **Add a reel.** Save its cover as `public/media/reels/<shortcode>.webp`
   (640 × 1136) and add an entry to `featuredReels` in `reels.ts`, keeping the
-  caption as posted. The homepage shows the first three; the studio shows up
-  to four. Each links to the original on Instagram.
+  caption as posted. The homepage shows the first three; `/media` shows up
+  to four. Each links to the original on Instagram. An optional `context`
+  (brand, your contribution, views) appears in the viewer only when set; add
+  it only from verified sources.
 - **Show the account's total views.** In `reels.ts`, set
   `accountViews.value` (the exact figure from Instagram Insights) and
   `asOf` (`'2026-12'`). It appears as the focal number on the homepage
@@ -219,6 +228,10 @@ durations, defined once in `tokens.css` and `src/lib/motion.ts`.
   page settles gently onto the nearest chapter when you stop between two, in
   the direction you were scrolling; it never takes the wheel from you. The
   chapter rail and the `Index` overlay jump straight to any room.
+- _Between the homepage and an exhibition._ Transitions show direction:
+  entering comes forward, returning falls back while the chapter resolves into
+  place, and moving between exhibitions passes sideways
+  ([docs/interaction-architecture.md](docs/interaction-architecture.md)).
 - _Pages._ Ordinary scrolling. Sections reveal once as they enter; the
   publication shelf, the achievement constellation, the reel viewer and the
   Sketchbook's full-screen view use shared-element transitions so an object
