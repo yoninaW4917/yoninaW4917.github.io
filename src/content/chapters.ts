@@ -46,9 +46,9 @@ export const chapters: Chapter[] = [
     id: 'media',
     number: '05',
     name: 'Digital Media',
-    title: 'Digital Media',
+    title: 'UGC & Digital Media',
     theme: 'screen',
-    route: '/creative#content',
+    route: '/media',
     routeLabel: 'See the reels',
   },
   {
@@ -57,7 +57,7 @@ export const chapters: Chapter[] = [
     name: 'Expression',
     title: 'Drawing, Piano & Writing',
     theme: 'umber',
-    route: '/creative#drawing',
+    route: '/creative',
     routeLabel: 'Enter the studio',
   },
   {
@@ -79,6 +79,7 @@ export const pages = [
   { path: '/research', number: '02', label: 'Research & Innovation' },
   { path: '/achievements', number: '03', label: 'Achievements' },
   { path: '/robotics', number: '04', label: 'Robotics' },
-  { path: '/creative', number: '05', label: 'Creative & Digital Media' },
+  { path: '/media', number: '05', label: 'UGC & Digital Media' },
+  { path: '/creative', number: '06', label: 'Drawing, Piano & Writing' },
   { path: '/contact', number: '07', label: 'Contact' },
 ] as const;

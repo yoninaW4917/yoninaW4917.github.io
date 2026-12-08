@@ -42,10 +42,16 @@ export const routeMeta: RouteMeta[] = [
       'Scouting, strategy and programming for FIRST Robotics Competition Team 5409: the data system, the 37-page scouting guide, and the team handbook.',
   },
   {
-    path: '/creative',
-    title: 'Creative & Digital Media — Yonina Wu',
+    path: '/media',
+    title: 'UGC & Digital Media — Yonina Wu',
     description:
-      'Short-form video, therapeutic piano at Credit Valley Hospital, drawing and writing: the other half of the work.',
+      'Selected short-form video from Yonina Wu’s time as a User-Generated Content (UGC) creator.',
+  },
+  {
+    path: '/creative',
+    title: 'Drawing, Piano & Writing — Yonina Wu',
+    description:
+      'The Sketchbook, the Listening Room and Between Moments: Yonina Wu’s drawings, piano and personal essays.',
   },
   {
     path: '/contact',

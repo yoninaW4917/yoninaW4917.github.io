@@ -99,7 +99,7 @@ export default function RoboticsPage() {
         </div>
       </Section>
 
-      <NextDoor number="05" title="Creative & Digital Media" to="/creative" />
+      <NextDoor number="05" title="UGC & Digital Media" to="/media" />
       <CursorReadout />
     </main>
   );

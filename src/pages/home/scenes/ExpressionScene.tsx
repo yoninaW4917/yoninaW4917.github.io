@@ -28,7 +28,7 @@ export function ExpressionScene() {
       <div className={s.text}>
         <p className={`${home.kicker} t-label`}>
           <b>{chapter.number}</b>
-          <span>{chapter.title}</span>
+          <span style={{ viewTransitionName: 'kicker-expression' }}>{chapter.title}</span>
         </p>
         <h2 id="expression-title" className={`${s.headline} t-headline`}>
           Drawn, played, written.

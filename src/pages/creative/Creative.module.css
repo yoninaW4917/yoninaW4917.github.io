@@ -6,10 +6,6 @@
   padding-bottom: var(--space-9);
 }
 
-.screenRoom {
-  padding-bottom: var(--space-9);
-}
-
 /* ——— Rooms index in the hero ——————————————————————————————————————— */
 .rooms {
   display: flex;
