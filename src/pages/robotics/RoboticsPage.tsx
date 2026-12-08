@@ -67,7 +67,7 @@ export default function RoboticsPage() {
         index="03"
         label="Documentation"
         title="Written down so the next lead could start from page one."
-        intro={<p>Public on Chief Delphi, the FIRST forum. Views as of December 2026.</p>}
+        intro={<p>My writing for the team, public on Chief Delphi, the FIRST forum. Views as of December 2026.</p>}
       >
         <Documents />
       </Section>

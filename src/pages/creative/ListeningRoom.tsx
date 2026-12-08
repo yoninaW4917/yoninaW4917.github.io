@@ -171,7 +171,7 @@ function Player() {
   return (
     <div className={s.room}>
       <div className={s.sleeve}>
-        <p className={`${s.sleeveNum} t-label`}>{roman[index]}</p>
+        <p className={`${s.sleeveNum} t-label`}>{roman[index]} · My recording</p>
         <p className={`${s.composer} t-label`}>{current.composer}</p>
         <p className={s.work}>
           {current.title}
@@ -294,10 +294,10 @@ function Forthcoming() {
   return (
     <div className={s.room}>
       <div className={s.sleeve}>
-        <p className={`${s.composer} t-label`}>Programme</p>
+        <p className={`${s.composer} t-label`}>My programme</p>
         <p className={s.work}>Chopin, Rachmaninoff, Debussy</p>
         <DotField analyser={null} playing={false} />
-        <p className={`${s.forthcoming} t-label`}>Recordings forthcoming</p>
+        <p className={`${s.forthcoming} t-label`}>My recordings are forthcoming</p>
       </div>
       <ol className={s.programme} aria-label="Programme">
         {tracks.map((t, i) => (

@@ -59,7 +59,15 @@ export default function CreativePage() {
         </div>
 
         {artworks.length > 0 && (
-          <Section id="drawing" index="01" label="Drawing" title="The Sketchbook" theme="umber" className={s.room}>
+          <Section
+            id="drawing"
+            index="01"
+            label="Drawing"
+            title="The Sketchbook"
+            intro={<p>My own drawings: graphite in the sketchbook, and digital.</p>}
+            theme="umber"
+            className={s.room}
+          >
             <Sketchbook />
           </Section>
         )}
@@ -77,7 +85,14 @@ export default function CreativePage() {
         </Section>
 
         <div data-theme="paper">
-          <Section id="writing" index="03" label="Writing" title={collection.title} className={s.room}>
+          <Section
+            id="writing"
+            index="03"
+            label="Writing"
+            title={collection.title}
+            intro={<p>Personal reflections, in my own words.</p>}
+            className={s.room}
+          >
             <BetweenMoments />
           </Section>
 

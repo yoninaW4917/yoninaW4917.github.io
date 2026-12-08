@@ -165,7 +165,7 @@ export default function ResearchPage() {
           index="Act II"
           label="Investigate"
           title="Two papers on how a public system could work better."
-          intro={<p>Sole-authored reviews, National High School Journal of Science.</p>}
+          intro={<p>My two sole-authored reviews, published in the National High School Journal of Science.</p>}
         >
           <PublicationShelf />
         </Section>
