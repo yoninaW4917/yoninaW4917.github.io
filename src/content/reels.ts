@@ -62,15 +62,13 @@ export const featuredReels: Reel[] = [
     cover: cover('DVPo5lUjFCO', 'Yonina at a desk with a laptop, pen to her lips, under the caption “I’ll recognize it when i see it on the test”.'),
   },
   {
-    id: 'DWZCiUljSRx',
-    shortcode: 'DWZCiUljSRx',
+    id: 'DWaGf8ujCmi',
+    shortcode: 'DWaGf8ujCmi',
     kind: 'reel',
     date: '2026-03-27',
-    caption: 'Healthcare majors',
-    // Uses licensed music, so Instagram's embed shows "Watch on Instagram"
-    // instead of playing. Add /media/reels/DWZCiUljSRx.mp4 and set `video`.
-    embeds: false,
-    cover: cover('DWZCiUljSRx', 'Yonina pouring sparkling water from a green bottle into a glass, captioned “healthcare majors”.'),
+    caption: 'If you want to become THAT 4.0 student…',
+    embeds: true,
+    cover: cover('DWaGf8ujCmi', 'Yonina slicing strawberries on a cutting board, captioned “that never touches”.'),
   },
   {
     id: 'DYSyGdkPsde',

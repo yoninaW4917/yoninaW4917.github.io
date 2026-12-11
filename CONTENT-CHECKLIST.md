@@ -65,17 +65,16 @@ of this is urgent. Formats: [public/media/README.md](public/media/README.md).
 | Item | File | Where to set it | Purpose |
 | ---- | ---- | --------------- | ------- |
 | [ ] **Account view total** (exact, from Instagram Insights → Account → Views, "all time" or the longest range offered) | none | `src/content/reels.ts` → `accountViews.value` and `asOf` (`'2026-12'`) | The large number on the homepage chapter and the exhibition. Hidden while `null`. Do not use the sum of the featured reels. |
-| [ ] **Your own export of reel DWZCiUljSRx** (its licensed music does not play in Instagram embeds) | `public/media/reels/DWZCiUljSRx.mp4`, H.264, vertical, ≤ 15 MB | `src/content/reels.ts` → `video` on that entry | Lets it play on the site like the other two. Until then it shows its cover and "Watch on Instagram". Optional for the other reels. |
 | [ ] **Fourth featured reel**: your pick | `public/media/reels/<shortcode>.webp`, 640 × 1136, WebP | `src/content/reels.ts` → add an entry to `featuredReels` | Completes the four-cover exhibition. The three you chose are in place. |
 | [ ] **Context for each reel** (optional): the brand or campaign it was made for, what you did (concept, filming, editing…), and its views with the month you read them | none | `src/content/reels.ts` → `context` on each entry | Shown in the reel viewer on `/media`, one line each, only for the fields you set. Leave out anything you cannot confirm. |
 | [ ] **When you made UGC**: the years, if you would like them shown | none | `src/pages/media/MediaPage.tsx` → the hero facts | The page currently shows only the dates of the selected pieces (Feb – May 2026). |
 
 The three covers already in place were taken from Instagram's public cover
-images for those posts (DVPo5lUjFCO, DWZCiUljSRx, DYSyGdkPsde). If you prefer a
+images for those posts (DVPo5lUjFCO, DWaGf8ujCmi, DYSyGdkPsde). If you prefer a
 different still for any of them, replace the WebP with the same filename.
 
 Earlier reels no longer on the site (kept here so they are easy to bring back):
-DZlOia_P7UZ, DZWOpgNsIFD, DZBsMi8s2yv, DY_NlQ0s0yn, DYYX145MnaX, DYDbMUpPybK,
+DWZCiUljSRx, DZlOia_P7UZ, DZWOpgNsIFD, DZBsMi8s2yv, DY_NlQ0s0yn, DYYX145MnaX, DYDbMUpPybK,
 DX7oyZSv0LN, DXngOXYDOpq, DXeXdyIjlLe.
 
 ### The Listening Room: 3 recordings
