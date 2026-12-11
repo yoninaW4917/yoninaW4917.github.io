@@ -8,8 +8,9 @@ import s from './PublicationShelf.module.css';
 
 /*
   The two papers as objects on a shelf. Each cover is generated (no stock
-  imagery): a small diagram of the paper's argument. Selecting one opens it,
-  the cover itself growing into a reading panel.
+  imagery): a small diagram of the paper's argument. Each caption links
+  straight to the paper; selecting the cover opens a summary panel, the
+  cover itself growing into it.
 */
 
 const spring = { type: 'spring', stiffness: 260, damping: 32 } as const;
@@ -226,6 +227,12 @@ export function PublicationShelf() {
               <p className="t-label mute">
                 {p.journal} · {formatDate(p.published, 'short')}
               </p>
+              <a href={p.url} target="_blank" rel="noreferrer" className="arrow-link">
+                Read the paper
+                <span className="arrow" data-dir="up-right" aria-hidden="true">
+                  ↗
+                </span>
+              </a>
             </div>
           </li>
         ))}

@@ -35,54 +35,27 @@ export default function ResearchPage() {
           title={researchIntro.headline}
           lede={<p>{researchIntro.lede}</p>}
           meta={[
-            { k: 'Build', v: 'HealthHubUs, 2023 –' },
-            { k: 'Investigate', v: 'Two papers, NHSJS 2025' },
-            { k: 'Speak', v: 'Two TEDx talks' },
+            { k: 'Papers', v: 'Two, NHSJS 2025' },
+            { k: 'Platform', v: 'HealthHubUs, 2023 –' },
+            { k: 'Talks', v: 'Two, TEDx' },
             { k: 'Reach', v: '500+ sessions · 700+ views' },
           ]}
         />
   
         <Section
-          id="map"
-          index="00"
-          label="The map"
-          title="One question, followed three ways."
+          id="publications"
+          index="01"
+          label="Papers"
+          title="Two papers in the National High School Journal of Science"
+          intro={<p>Both sole-authored literature reviews on Canadian healthcare, published in 2025.</p>}
         >
-          <ResearchNetwork />
-        </Section>
-  
-        <Section id="origin" index="01" label="Origin" title="How the question started.">
-          <div className={`${s.originGrid} wrap`}>
-            <ol className={s.timeline}>
-              {researchTimeline.map((e, i) => (
-                <Reveal as="li" key={e.date + e.label} delay={i * 60} className={s.event}>
-                  <span className={s.eventDate}>{formatDate(e.date, 'short')}</span>
-                  <span className={s.eventMark} data-kind={e.kind} aria-hidden="true" />
-                  <span className={s.eventBody}>
-                    <span className={`${s.eventKind} t-label`}>{KIND[e.kind]}</span>
-                    <span className={s.eventLabel}>{e.label}</span>
-                    {e.detail && <span className="soft">{e.detail}</span>}
-                  </span>
-                </Reveal>
-              ))}
-            </ol>
-            <aside className={s.essay}>
-              <p className="t-label mute">Read the essay</p>
-              <p className={s.essayTitle}>Seventeen Months of Waiting</p>
-              <Link to="/creative/writing/seventeen-months-of-waiting" viewTransition className="arrow-link">
-                Read it
-                <span className="arrow" aria-hidden="true">
-                  →
-                </span>
-              </Link>
-            </aside>
-          </div>
+          <PublicationShelf />
         </Section>
   
         <Section
           id="build"
-          index="Act I"
-          label="Build"
+          index="02"
+          label="Platform"
           title={healthHubUs.name}
           intro={
             <>
@@ -173,28 +146,55 @@ export default function ResearchPage() {
         </Section>
   
         <Section
-          id="publications"
-          index="Act II"
-          label="Investigate"
-          title="Two papers on how a public system could work better."
-          intro={<p>My two sole-authored reviews, published in the National High School Journal of Science.</p>}
-        >
-          <PublicationShelf />
-        </Section>
-  
-        <Section
           id="talks"
-          index="Act III"
-          label="Speak"
-          title="Making the case in public."
+          index="03"
+          label="Talks"
+          title="Two TEDx talks on healthcare reform"
           intro={<p>{speaking.summary}</p>}
         >
           <Talks />
           <div className="wrap">
-            <Disclosure label="Behind the stage" className={s.organizing}>
+            <Disclosure label="Organising the TEDx events" className={s.organizing}>
               <p className="soft">{speaking.organizing}</p>
             </Disclosure>
           </div>
+        </Section>
+  
+        <Section id="origin" index="04" label="Origin" title="Where the work started">
+          <div className={`${s.originGrid} wrap`}>
+            <ol className={s.timeline}>
+              {researchTimeline.map((e, i) => (
+                <Reveal as="li" key={e.date + e.label} delay={i * 60} className={s.event}>
+                  <span className={s.eventDate}>{formatDate(e.date, 'short')}</span>
+                  <span className={s.eventMark} data-kind={e.kind} aria-hidden="true" />
+                  <span className={s.eventBody}>
+                    <span className={`${s.eventKind} t-label`}>{KIND[e.kind]}</span>
+                    <span className={s.eventLabel}>{e.label}</span>
+                    {e.detail && <span className="soft">{e.detail}</span>}
+                  </span>
+                </Reveal>
+              ))}
+            </ol>
+            <aside className={s.essay}>
+              <p className="t-label mute">Read the essay</p>
+              <p className={s.essayTitle}>Seventeen Months of Waiting</p>
+              <Link to="/creative/writing/seventeen-months-of-waiting" viewTransition className="arrow-link">
+                Read it
+                <span className="arrow" aria-hidden="true">
+                  →
+                </span>
+              </Link>
+            </aside>
+          </div>
+        </Section>
+  
+        <Section
+          id="map"
+          index="05"
+          label="Connections"
+          title="How the projects relate"
+        >
+          <ResearchNetwork />
         </Section>
   
         <ExhibitionEnd chapter="research" />

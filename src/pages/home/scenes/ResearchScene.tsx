@@ -8,14 +8,14 @@ import home from '../Home.module.css';
 import s from './ResearchScene.module.css';
 
 /*
-  02 — Research. The datum arrives as the origin of a network: one question,
-  pursued three ways. While the scene is pinned, each branch is drawn out to
-  the work it led to.
+  Research. The datum arrives as the origin of a network: a family member's
+  wait for surgery, and the three pieces of work that came out of it. While
+  the scene is pinned, each branch is drawn out to the work it led to.
 */
 const BRANCHES = [
-  { id: 'build', verb: 'Build', title: 'HealthHubUs', meta: 'Health platform · 2023 –', x: 452, y: 92, href: healthHubUs.site.href },
-  { id: 'investigate', verb: 'Investigate', title: 'Two papers', meta: 'NHSJS · 2025', x: 520, y: 250 },
-  { id: 'speak', verb: 'Speak', title: 'Two TEDx talks', meta: 'TEDxGarth Webb School', x: 452, y: 408 },
+  { id: 'papers', verb: 'Papers', title: 'Two published papers', meta: 'NHSJS · 2025', x: 452, y: 92 },
+  { id: 'platform', verb: 'Platform', title: 'HealthHubUs', meta: 'Founder · 2023 –', x: 520, y: 250, href: healthHubUs.site.href },
+  { id: 'talks', verb: 'Talks', title: 'Two TEDx talks', meta: 'TEDxGarth Webb School', x: 452, y: 408 },
 ] as { id: string; verb: string; title: string; meta: string; x: number; y: number; href?: string }[];
 const ORIGIN = { x: 70, y: 250 };
 const W = 640;
@@ -46,7 +46,7 @@ export function ResearchScene() {
         </Link>
       </div>
 
-      <figure className={s.figure} aria-label="One question pursued three ways: build, investigate, speak">
+      <figure className={s.figure} aria-label="From one origin, three pieces of work: two papers, HealthHubUs and two TEDx talks">
         <div className={s.canvas} style={{ aspectRatio: `${W} / ${H}` }}>
           <svg viewBox={`0 0 ${W} ${H}`} className={s.svg} aria-hidden="true">
             <circle cx={ORIGIN.x} cy={ORIGIN.y} r="34" className={s.halo} data-halo="" />
@@ -86,7 +86,7 @@ export function ResearchScene() {
             </div>
           ))}
           <p className={`${s.originLabel} t-label`} style={{ left: `${(ORIGIN.x / W) * 100}%`, top: `${(ORIGIN.y / H) * 100}%` }}>
-            One question
+            A 17-month wait
           </p>
         </div>
       </figure>

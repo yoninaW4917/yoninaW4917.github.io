@@ -7,10 +7,9 @@ import type { NetworkEdge, NetworkNode, Publication, Talk, TimelineEvent, Tool }
 */
 
 export const researchIntro = {
-  kicker: 'Health Research & Innovation',
-  headline: 'Seventeen months between a first test and surgery.',
-  /** Shown under the headline: one sentence, the question */
-  lede: 'A family member’s wait inside Canada’s public system, and one question: how could people understand their symptoms sooner, and the system respond faster?',
+  headline: 'A health platform, two papers and two TEDx talks',
+  /** Shown under the headline: where the work started */
+  lede: 'All three began with a family member’s seventeen-month wait for surgery in Canada’s public system.',
   /** Longer form, kept for reference and share text */
   motivation:
     'A family member’s wait inside Canada’s public system raised a question I kept returning to: how can people understand their symptoms sooner, and how could the system respond faster? I pursued it three ways: by building a tool, by researching how other countries do it, and by making the case in public.',
@@ -21,7 +20,7 @@ export const healthHubUs = {
   role: 'Founder & Developer',
   period: 'July 2023 – present',
   summary:
-    'A digital health platform for the uncertain moment before a diagnosis. It tracks symptoms and gives context-aware guidance that shows its reasoning, states its uncertainty, and hands off to a professional when it should.',
+    'A digital health platform for people trying to make sense of symptoms before a diagnosis. It tracks symptoms and gives guidance that explains its reasoning, states its uncertainty, and points to a professional when one is needed.',
   impact: [
     { value: '500+', label: 'user sessions' },
     { value: '2', label: 'LLM consultation tools' },
@@ -37,7 +36,7 @@ export const healthHubUs = {
     { name: 'Yonina Wu', role: 'Founder & Developer' },
     { name: 'Tony Yin', role: 'UI Designer' },
   ],
-  site: { label: 'Explore HealthHubUs', href: 'https://yoninawu.me/HealthHubUs/' },
+  site: { label: 'Open HealthHubUs', href: 'https://yoninawu.me/HealthHubUs/' },
   archive: { label: 'Archived HealthHubUs site', href: 'https://healthhubuscom.wixsite.com/healthhubus' },
 };
 
@@ -143,7 +142,7 @@ export const speaking = {
   summary:
     'Two TEDx talks on healthcare equity and reform, both published on the official TEDx Talks YouTube channel, with 700+ views between them.',
   organizing:
-    'Behind the stage, I secured the school’s official TEDx licence and co-led logistics, speaker coaching and event execution for two fully licensed TEDx events.',
+    'I secured the school’s official TEDx licence and co-led logistics, speaker coaching and the running of two licensed TEDx events.',
 };
 
 export const researchTimeline: TimelineEvent[] = [
