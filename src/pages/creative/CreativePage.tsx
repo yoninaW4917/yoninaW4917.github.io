@@ -2,7 +2,6 @@ import { useLayoutEffect, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import { artworks } from '../../content/artwork';
 import { pianoNote } from '../../content/piano';
-import { collection } from '../../content/writing';
 import { PageHero } from '../../components/ui/PageHero';
 import { Section } from '../../components/ui/Section';
 import { ExhibitionEnd } from '../../components/layout/ExhibitionEnd';
@@ -10,20 +9,21 @@ import { MotionScope } from '../../components/ui/MotionScope';
 import { useSectionThemes } from '../../lib/useSectionThemes';
 import { useDocumentMeta } from '../../lib/useDocumentMeta';
 import { Sketchbook } from './Sketchbook';
-import { ListeningRoom } from './ListeningRoom';
-import { BetweenMoments } from './BetweenMoments';
+import { ListeningRoom, hasRecordings } from './ListeningRoom';
+import { Essays } from './Essays';
 import s from './Creative.module.css';
 
 /*
-  06 — Drawing, Piano & Writing: the studio. Three rooms, each in its own
-  atmosphere: a dark gallery wall for drawings, manuscript paper for the
-  piano, plain paper for the essays. The header follows the room beneath it.
-  (The reels moved to their own exhibition, /media.)
+  Art, Piano & Writing: the studio. Three rooms, each in its own atmosphere:
+  a dark gallery wall for drawings, manuscript paper for the piano, plain
+  paper for the essays. Each shows the work itself as soon as it is reached.
+  The header follows the room beneath it. (The reels have their own
+  exhibition, /media.)
 */
 const ROOMS = [
-  { id: 'drawing', n: '01', label: 'The Sketchbook' },
-  { id: 'piano', n: '02', label: 'The Listening Room' },
-  { id: 'writing', n: '03', label: collection.title },
+  { id: 'drawing', n: '01', label: 'Sketchbook' },
+  { id: 'piano', n: '02', label: 'Piano' },
+  { id: 'writing', n: '03', label: 'Essays' },
 ];
 
 export default function CreativePage() {
@@ -42,7 +42,7 @@ export default function CreativePage() {
     <MotionScope>
       <main ref={ref} className={s.page}>
         <div data-theme="umber">
-          <PageHero chapterId="expression" title="Seen, heard, written.">
+          <PageHero chapterId="expression" title="Drawings, piano and essays">
             <nav aria-label="Rooms">
               <ul role="list" className={s.rooms}>
                 {ROOMS.filter((r) => r.id !== 'drawing' || artworks.length > 0).map((r) => (
@@ -62,9 +62,9 @@ export default function CreativePage() {
           <Section
             id="drawing"
             index="01"
-            label="Drawing"
-            title="The Sketchbook"
-            intro={<p>My own drawings: graphite in the sketchbook, and digital.</p>}
+            label="Art"
+            title="Sketchbook"
+            intro={<p>Graphite drawings from my sketchbook, and digital sketches.</p>}
             theme="umber"
             className={s.room}
           >
@@ -76,7 +76,7 @@ export default function CreativePage() {
           id="piano"
           index="02"
           label="Piano"
-          title="The Listening Room"
+          title={hasRecordings ? 'Recordings' : 'Milestones and repertoire'}
           theme="archive"
           intro={<p>{pianoNote}</p>}
           className={s.room}
@@ -89,11 +89,10 @@ export default function CreativePage() {
             id="writing"
             index="03"
             label="Writing"
-            title={collection.title}
-            intro={<p>Personal reflections, in my own words.</p>}
+            title="Essays"
             className={s.room}
           >
-            <BetweenMoments />
+            <Essays />
           </Section>
 
           <ExhibitionEnd chapter="expression" />
