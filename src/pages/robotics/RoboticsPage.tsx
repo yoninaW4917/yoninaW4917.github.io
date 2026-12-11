@@ -19,7 +19,6 @@ export default function RoboticsPage() {
     <main data-theme="blueprint" className={s.page}>
       <div className={s.grid} aria-hidden="true" />
       <PageHero
-        number="04"
         chapterId="robotics"
         kicker={`Robotics & Engineering · ${robotics.team}`}
         title={robotics.headline}

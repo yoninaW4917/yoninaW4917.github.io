@@ -42,7 +42,7 @@ export default function CreativePage() {
     <MotionScope>
       <main ref={ref} className={s.page}>
         <div data-theme="umber">
-          <PageHero number="06" chapterId="expression" kicker="Drawing, Piano & Writing" title="Seen, heard, written.">
+          <PageHero chapterId="expression" title="Seen, heard, written.">
             <nav aria-label="Rooms">
               <ul role="list" className={s.rooms}>
                 {ROOMS.filter((r) => r.id !== 'drawing' || artworks.length > 0).map((r) => (

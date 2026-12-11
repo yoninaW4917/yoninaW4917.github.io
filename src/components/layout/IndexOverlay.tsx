@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { Link, useLocation } from 'react-router';
-import { chapters } from '../../content/chapters';
-import type { Chapter } from '../../content/types';
+import { chapterAt, chapters } from '../../content/chapters';
 import { markNav, useActiveChapter, useVisited, type JourneyState } from '../../lib/journey';
 import { goToChapter } from '../../pages/home/choreography';
 import { mailto, profile, resumeLink } from '../../content/profile';
@@ -22,8 +21,6 @@ type Props = { open: boolean; onClose: () => void };
 type DotState = 'here' | 'visited' | 'unvisited' | 'tour';
 const STATUS: Record<DotState, string> = { here: ', you are here', visited: ', visited', unvisited: '', tour: '' };
 
-const exhibitionAt = (pathname: string): Chapter | undefined =>
-  chapters.find((c) => c.route !== '/' && pathname.startsWith(c.route));
 export function IndexOverlay({ open, onClose }: Props) {
   const panelRef = useRef<HTMLDivElement>(null);
   const [origin, setOrigin] = useState('calc(100% - 3rem) 2rem');
@@ -31,7 +28,7 @@ export function IndexOverlay({ open, onClose }: Props) {
   const activeChapter = useActiveChapter();
   const visited = useVisited();
   const onHome = pathname === '/';
-  const current = onHome ? null : exhibitionAt(pathname);
+  const current = onHome ? null : chapterAt(pathname);
 
   // Close on navigation
   useEffect(() => {

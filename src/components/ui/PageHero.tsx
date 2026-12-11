@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { chapterById } from '../../content/chapters';
 import type { ChapterId } from '../../content/types';
 import { useMarkVisited } from '../../lib/journey';
 import { ReturnLink } from '../layout/ExhibitionEnd';
@@ -7,9 +8,9 @@ import { RevealLines } from './RevealLines';
 import styles from './PageHero.module.css';
 
 type Props = {
-  number: string;
   chapterId: ChapterId;
-  kicker: string;
+  /** Defaults to the chapter's title; the number always comes from the chapter */
+  kicker?: string;
   title: string;
   lede?: ReactNode;
   meta?: { k: string; v: ReactNode }[];
@@ -22,8 +23,9 @@ type Props = {
   room feels like stepping through its door rather than loading a new page.
   The way back to the tour comes first, before anything else on the page.
 */
-export function PageHero({ number, chapterId, kicker, title, lede, meta, children }: Props) {
+export function PageHero({ chapterId, kicker, title, lede, meta, children }: Props) {
   useMarkVisited(chapterId);
+  const chapter = chapterById(chapterId);
   return (
     <header className={`${styles.hero} wrap`}>
       <div className={styles.top}>
@@ -32,7 +34,7 @@ export function PageHero({ number, chapterId, kicker, title, lede, meta, childre
       <p className={`${styles.kicker} t-label`}>
         <Datum size="0.7rem" transitionName="datum" />
         <span style={{ viewTransitionName: `kicker-${chapterId}` }}>
-          {number} — {kicker}
+          {chapter.number} — {kicker ?? chapter.title}
         </span>
       </p>
       <h1 className={`${styles.title} t-headline`}>

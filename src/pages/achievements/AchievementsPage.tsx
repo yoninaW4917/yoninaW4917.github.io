@@ -40,9 +40,8 @@ export default function AchievementsPage() {
     <MotionScope>
       <main data-theme="archive" className={s.page}>
         <PageHero
-          number="03"
           chapterId="achievements"
-          kicker="Achievements & Beyond"
+          
           title="Four years, kept as an archive."
           lede={<p>Team results are marked and belong to the whole team.</p>}
           meta={[

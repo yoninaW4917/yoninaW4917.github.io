@@ -1,71 +1,69 @@
 import type { Chapter } from './types';
 
 /*
-  The seven chapters of the homepage (the tour), in order. `route` is the
-  exhibition each chapter opens onto: one per chapter, see
-  docs/interaction-architecture.md. For the five exhibitions, `routeLabel`
-  begins "Explore", so entering one reads the same everywhere. Reordering here
-  reorders the rail and the index; the homepage scenes themselves are composed
-  in src/pages/home/scenes.
+  The seven chapters of the homepage (the tour), in order of importance.
+  `route` is the exhibition each chapter opens onto: one per chapter, see
+  docs/interaction-architecture.md.
+
+  This list is the single source of the order. Chapter numbers, the rail, the
+  index, the header crumb, every exhibition's kicker and "Next in the tour"
+  are all derived from it, so reordering here reorders the whole site. The
+  homepage scenes themselves are composed in src/pages/home/scenes, and each
+  chapter's entrance (cover, iris or wipe) is set in choreography.ts.
 */
-export const chapters: Chapter[] = [
+type ChapterDef = Omit<Chapter, 'number'>;
+
+const order: ChapterDef[] = [
   {
     id: 'identity',
-    number: '01',
-    name: 'Identity',
-    title: 'Identity',
+    name: 'About',
+    title: 'About',
     theme: 'paper',
     route: '/',
     routeLabel: 'Home',
   },
   {
-    id: 'research',
-    number: '02',
-    name: 'Research',
-    title: 'Health Research & Innovation',
-    theme: 'clinic',
-    route: '/research',
-    routeLabel: 'Explore the research',
-  },
-  {
     id: 'achievements',
-    number: '03',
     name: 'Achievements',
-    title: 'Achievements & Beyond',
+    title: 'Achievements & Extracurriculars',
     theme: 'archive',
     route: '/achievements',
-    routeLabel: 'Explore every award',
+    routeLabel: 'See all achievements',
+  },
+  {
+    id: 'research',
+    name: 'Research',
+    title: 'Biomedical Research & Health Innovation',
+    theme: 'clinic',
+    route: '/research',
+    routeLabel: 'See the research',
   },
   {
     id: 'robotics',
-    number: '04',
     name: 'Robotics',
     title: 'Robotics & Engineering',
     theme: 'blueprint',
     route: '/robotics',
-    routeLabel: 'Explore the engineering',
+    routeLabel: 'See the robotics work',
   },
   {
     id: 'media',
-    number: '05',
-    name: 'Digital Media',
+    name: 'UGC & Digital Media',
     title: 'UGC & Digital Media',
     theme: 'screen',
     route: '/media',
-    routeLabel: 'Explore the UGC work',
+    routeLabel: 'Watch the videos',
   },
   {
     id: 'expression',
-    number: '06',
-    name: 'Expression',
-    title: 'Drawing, Piano & Writing',
+    name: 'Art, Piano & Writing',
+    title: 'Art, Piano & Writing',
     theme: 'umber',
     route: '/creative',
-    routeLabel: 'Explore the studio',
+    routeLabel: 'See the art, piano and writing',
   },
   {
     id: 'contact',
-    number: '07',
     name: 'Contact',
     title: 'Contact',
     theme: 'paper',
@@ -74,15 +72,12 @@ export const chapters: Chapter[] = [
   },
 ];
 
+export const chapters: Chapter[] = order.map((c, i) => ({ ...c, number: String(i + 1).padStart(2, '0') }));
+
 export const chapterById = (id: Chapter['id']) => chapters.find((c) => c.id === id)!;
 
-/** Pages in the site index (the overlay menu and next-page doors). */
-export const pages = [
-  { path: '/', number: '01', label: 'Home' },
-  { path: '/research', number: '02', label: 'Research & Innovation' },
-  { path: '/achievements', number: '03', label: 'Achievements' },
-  { path: '/robotics', number: '04', label: 'Robotics' },
-  { path: '/media', number: '05', label: 'UGC & Digital Media' },
-  { path: '/creative', number: '06', label: 'Drawing, Piano & Writing' },
-  { path: '/contact', number: '07', label: 'Contact' },
-] as const;
+/** The chapter whose exhibition lives at this path, if any. */
+export const chapterAt = (pathname: string) => chapters.find((c) => c.route !== '/' && pathname.startsWith(c.route));
+
+/** "/ 07" in the chapter counter */
+export const chapterCount = String(chapters.length).padStart(2, '0');

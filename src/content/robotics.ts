@@ -1,3 +1,4 @@
+import { chapterById, chapterCount } from './chapters';
 /*
   Robotics — FIRST Robotics Competition Team 5409, the Chargers (Oakville, ON).
   Sources: résumé (2026); Chief Delphi threads 504731 and 506838 (read Dec 2026).
@@ -28,7 +29,7 @@ export const titleBlock = [
   { k: 'Drawn by', v: 'Y. Wu' },
   { k: 'Role', v: 'Strategy Lead · Programming Co-Lead' },
   { k: 'Seasons', v: '2022 – 2026' },
-  { k: 'Sheet', v: '04 / 07' },
+  { k: 'Sheet', v: `${chapterById('robotics').number} / ${chapterCount}` },
 ];
 
 /*

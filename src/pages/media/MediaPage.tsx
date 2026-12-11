@@ -26,9 +26,8 @@ export default function MediaPage() {
     <MotionScope>
       <main data-theme="screen" className={s.page}>
         <PageHero
-          number="05"
           chapterId="media"
-          kicker="UGC & Digital Media"
+          
           title="Selected UGC work."
           lede={<p>{contentPractice.summary}</p>}
           meta={[

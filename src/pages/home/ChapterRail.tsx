@@ -1,4 +1,4 @@
-import { chapters } from '../../content/chapters';
+import { chapterCount, chapters } from '../../content/chapters';
 import { goToChapter } from './choreography';
 import { useVisited } from '../../lib/journey';
 import styles from './ChapterRail.module.css';
@@ -38,7 +38,7 @@ export function ChapterRail({ active }: { active: number }) {
       </nav>
       <p className={styles.counter} data-theme={current.theme} aria-live="polite">
         <span className={styles.counterNum}>{current.number}</span>
-        <span className={styles.counterOf}>/ 07</span>
+        <span className={styles.counterOf}>/ {chapterCount}</span>
         <span className={styles.counterName}>{current.name}</span>
       </p>
     </>

@@ -31,9 +31,7 @@ export default function ResearchPage() {
     <MotionScope>
       <main data-theme="clinic" className={s.page}>
         <PageHero
-          number="02"
           chapterId="research"
-          kicker={researchIntro.kicker}
           title={researchIntro.headline}
           lede={<p>{researchIntro.lede}</p>}
           meta={[

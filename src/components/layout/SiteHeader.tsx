@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router';
 import { useTheme } from '../../lib/theme';
-import { pages } from '../../content/chapters';
+import { chapterAt } from '../../content/chapters';
 import styles from './SiteHeader.module.css';
 
 type Props = { indexOpen: boolean; onToggleIndex: () => void };
@@ -11,7 +11,7 @@ export function SiteHeader({ indexOpen, onToggleIndex }: Props) {
   const { pathname } = useLocation();
   const [scrolled, setScrolled] = useState(false);
   const isHome = pathname === '/';
-  const current = pages.find((p) => p.path !== '/' && pathname.startsWith(p.path));
+  const current = chapterAt(pathname);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -36,7 +36,7 @@ export function SiteHeader({ indexOpen, onToggleIndex }: Props) {
           <p className={`${styles.crumb} t-label`}>
             <span className="visually-hidden">You are in exhibition </span>
             <span className={styles.crumbNum}>{current.number}</span>
-            <span>{current.label}</span>
+            <span>{current.name}</span>
           </p>
         )}
 
