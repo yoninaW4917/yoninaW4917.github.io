@@ -1,12 +1,15 @@
 import { chapterById } from '../../../content/chapters';
 import { mailto, profile, resumeLink } from '../../../content/profile';
 import { Datum } from '../../../components/ui/Datum';
-import type { HoldBuilder } from '../choreography';
+import { IndexButton } from '../../../components/layout/ExhibitionEnd';
+import { goToChapter, type HoldBuilder } from '../choreography';
 import home from '../Home.module.css';
 import s from './ContactScene.module.css';
 
 /*
   07 — Contact. The datum comes to rest where it began: as a full stop.
+  The end of the tour offers its two ways on: start again, or open any
+  exhibition from the index.
 */
 export function ContactScene() {
   const chapter = chapterById('contact');
@@ -15,7 +18,6 @@ export function ContactScene() {
     { k: 'Email', v: profile.email, href: mailto(), external: false },
     { k: 'LinkedIn', v: 'in/yoninaw', href: profile.links.linkedin.href, external: true },
     { k: 'GitHub', v: 'yoninaW4917', href: profile.links.github.href, external: true },
-    { k: 'Instagram', v: '@yoninawu.exe', href: profile.links.instagram.href, external: true },
     { k: 'Résumé', v: resume.external ? 'PDF' : 'On request', href: resume.href, external: resume.external },
   ];
   return (
@@ -45,12 +47,15 @@ export function ContactScene() {
         <p className="t-label mute">
           © {new Date().getFullYear()} {profile.name} · {profile.location}
         </p>
-        <button type="button" className="arrow-link" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-          Back to the beginning
-          <span className="arrow" aria-hidden="true">
-            ↑
-          </span>
-        </button>
+        <div className={s.ways}>
+          <IndexButton />
+          <button type="button" className="arrow-link" onClick={() => goToChapter('identity')}>
+            Back to the beginning
+            <span className="arrow" aria-hidden="true">
+              ↑
+            </span>
+          </button>
+        </div>
       </div>
     </div>
   );

@@ -64,6 +64,19 @@
   transform: none;
 }
 
+.seen {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0;
+  transition: opacity var(--dur-2);
+}
+
+.tick[data-visited] .seen {
+  opacity: 0.6;
+}
+
 .tick[aria-current] .line {
   width: 36px;
   opacity: 1;

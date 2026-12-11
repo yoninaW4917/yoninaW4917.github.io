@@ -3,8 +3,9 @@ import { healthHubUs, researchIntro, researchTimeline, speaking, tools } from '.
 import type { TimelineEvent } from '../../content/types';
 import { PageHero } from '../../components/ui/PageHero';
 import { Section } from '../../components/ui/Section';
+import { Disclosure } from '../../components/ui/Disclosure';
 import { Reveal } from '../../components/ui/Reveal';
-import { NextDoor } from '../../components/layout/NextDoor';
+import { ExhibitionEnd } from '../../components/layout/ExhibitionEnd';
 import { MotionScope } from '../../components/ui/MotionScope';
 import { Datum } from '../../components/ui/Datum';
 import { usePageTheme } from '../../lib/theme';
@@ -34,7 +35,7 @@ export default function ResearchPage() {
           chapterId="research"
           kicker={researchIntro.kicker}
           title={researchIntro.headline}
-          lede={<p>{researchIntro.motivation}</p>}
+          lede={<p>{researchIntro.lede}</p>}
           meta={[
             { k: 'Build', v: 'HealthHubUs, 2023 –' },
             { k: 'Investigate', v: 'Two papers, NHSJS 2025' },
@@ -48,7 +49,6 @@ export default function ResearchPage() {
           index="00"
           label="The map"
           title="One question, followed three ways."
-          intro={<p>Each piece of work below grew out of another. The lines say how.</p>}
         >
           <ResearchNetwork />
         </Section>
@@ -71,7 +71,6 @@ export default function ResearchPage() {
             <aside className={s.essay}>
               <p className="t-label mute">Read the essay</p>
               <p className={s.essayTitle}>Seventeen Months of Waiting</p>
-              <p className="soft">The family story in full, and what might have shortened the wait.</p>
               <Link to="/creative/writing/seventeen-months-of-waiting" viewTransition className="arrow-link">
                 Read it
                 <span className="arrow" aria-hidden="true">
@@ -119,10 +118,8 @@ export default function ResearchPage() {
                 </dd>
               </div>
             </dl>
-            <p className={`${s.note} soft`}>{healthHubUs.impactNote}</p>
-  
-            <div className={s.flowWrap}>
-              <p className="t-label mute">How the guidance is shaped</p>
+            <Disclosure label="How the guidance is shaped" hint={`${healthHubUs.flow.length} steps`} className={s.flowWrap}>
+              <p className={`${s.note} soft`}>{healthHubUs.impactNote}</p>
               <ol className={s.flow}>
                 {healthHubUs.flow.map((f, i) => (
                   <Reveal as="li" key={f.step} delay={i * 90} className={s.step}>
@@ -132,8 +129,8 @@ export default function ResearchPage() {
                   </Reveal>
                 ))}
               </ol>
-            </div>
-  
+            </Disclosure>
+
             <div id="tools" className={s.tools}>
               <p className="t-label mute">Two consultation tools</p>
               <ul role="list" className={s.toolList}>
@@ -158,8 +155,7 @@ export default function ResearchPage() {
               </p>
             </div>
   
-            <div className={s.credits}>
-              <p className="t-label mute">Credits</p>
+            <Disclosure label="Credits" className={s.credits}>
               <dl>
                 {healthHubUs.credits.map((c) => (
                   <div key={c.name}>
@@ -174,7 +170,7 @@ export default function ResearchPage() {
                   ↗
                 </span>
               </a>
-            </div>
+            </Disclosure>
           </div>
         </Section>
   
@@ -183,12 +179,7 @@ export default function ResearchPage() {
           index="Act II"
           label="Investigate"
           title="Two papers on how a public system could work better."
-          intro={
-            <p>
-              Both are sole-authored reviews in the National High School Journal of Science. Open either one for a summary, its
-              structure, and a citation.
-            </p>
-          }
+          intro={<p>My two sole-authored reviews, published in the National High School Journal of Science.</p>}
         >
           <PublicationShelf />
         </Section>
@@ -198,17 +189,17 @@ export default function ResearchPage() {
           index="Act III"
           label="Speak"
           title="Making the case in public."
-          intro={
-            <>
-              <p>{speaking.summary}</p>
-              <p>{speaking.organizing}</p>
-            </>
-          }
+          intro={<p>{speaking.summary}</p>}
         >
           <Talks />
+          <div className="wrap">
+            <Disclosure label="Behind the stage" className={s.organizing}>
+              <p className="soft">{speaking.organizing}</p>
+            </Disclosure>
+          </div>
         </Section>
   
-        <NextDoor number="03" title="Achievements & Beyond" to="/achievements" />
+        <ExhibitionEnd chapter="research" />
       </main>
     </MotionScope>
   );

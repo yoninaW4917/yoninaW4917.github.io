@@ -107,6 +107,7 @@
 }
 
 .contentsLabel {
+  max-width: 15ch;
   padding-top: 0.2rem;
 }
 

@@ -1,9 +1,12 @@
 import type { Chapter } from './types';
 
 /*
-  The seven rooms of the homepage, in order. `route` is the dedicated page each
-  chapter opens onto. Reordering here reorders the rail and the index; the
-  homepage scenes themselves are composed in src/pages/home/scenes.
+  The seven chapters of the homepage (the tour), in order. `route` is the
+  exhibition each chapter opens onto: one per chapter, see
+  docs/interaction-architecture.md. For the five exhibitions, `routeLabel`
+  begins "Explore", so entering one reads the same everywhere. Reordering here
+  reorders the rail and the index; the homepage scenes themselves are composed
+  in src/pages/home/scenes.
 */
 export const chapters: Chapter[] = [
   {
@@ -22,7 +25,7 @@ export const chapters: Chapter[] = [
     title: 'Health Research & Innovation',
     theme: 'clinic',
     route: '/research',
-    routeLabel: 'Enter the exhibition',
+    routeLabel: 'Explore the research',
   },
   {
     id: 'achievements',
@@ -31,7 +34,7 @@ export const chapters: Chapter[] = [
     title: 'Achievements & Beyond',
     theme: 'archive',
     route: '/achievements',
-    routeLabel: 'Open the archive',
+    routeLabel: 'Explore every award',
   },
   {
     id: 'robotics',
@@ -40,25 +43,25 @@ export const chapters: Chapter[] = [
     title: 'Robotics & Engineering',
     theme: 'blueprint',
     route: '/robotics',
-    routeLabel: 'Read the documentation',
+    routeLabel: 'Explore the engineering',
   },
   {
     id: 'media',
     number: '05',
     name: 'Digital Media',
-    title: 'Digital Media',
+    title: 'UGC & Digital Media',
     theme: 'screen',
-    route: '/creative#content',
-    routeLabel: 'Watch the reels',
+    route: '/media',
+    routeLabel: 'Explore the UGC work',
   },
   {
     id: 'expression',
     number: '06',
     name: 'Expression',
-    title: 'Piano, Drawing & Writing',
+    title: 'Drawing, Piano & Writing',
     theme: 'umber',
-    route: '/creative#piano',
-    routeLabel: 'Enter the studio',
+    route: '/creative',
+    routeLabel: 'Explore the studio',
   },
   {
     id: 'contact',
@@ -79,6 +82,7 @@ export const pages = [
   { path: '/research', number: '02', label: 'Research & Innovation' },
   { path: '/achievements', number: '03', label: 'Achievements' },
   { path: '/robotics', number: '04', label: 'Robotics' },
-  { path: '/creative', number: '05', label: 'Creative & Digital Media' },
+  { path: '/media', number: '05', label: 'UGC & Digital Media' },
+  { path: '/creative', number: '06', label: 'Drawing, Piano & Writing' },
   { path: '/contact', number: '07', label: 'Contact' },
 ] as const;

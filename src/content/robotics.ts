@@ -13,6 +13,9 @@ export const robotics = {
   period: '2022 – 2026',
   periodNote: 'Four seasons, two roles',
   headline: 'The scouting system behind the strategy.',
+  /** Shown under the headline */
+  lede: 'Four seasons on FRC Team 5409: scouting and strategy lead, programming co-lead.',
+  /** Longer form, kept for reference */
   intro:
     'For four seasons I held two roles on FRC Team 5409: leading scouting and strategy, and co-leading programming. I founded the scouting division, designed how it collected and analysed match data, and wrote it all down so the next leads, and other teams, could pick it up.',
   blueAlliance: { label: 'Team 5409 on The Blue Alliance', href: 'https://www.thebluealliance.com/team/5409/history' },

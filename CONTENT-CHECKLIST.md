@@ -35,7 +35,7 @@ Also worth a second look, since they are figures a reader may quote:
 
 - [ ] Piano hours: "about five hours most weeks" and "more than seventy hours
       a year" (Credit Valley Hospital). Five hours most weeks implies well over
-      seventy; confirm both numbers. → `src/content/piano.ts`, `pianoIntro`, and
+      seventy; confirm both numbers. → `src/content/piano.ts`, `pianoNote`, and
       `achievements.ts`, the Credit Valley entry
 - [ ] HealthHubUs impact: **500+ user sessions** and **700+ TEDx views**
       (`src/content/research.ts`, `healthHubUs.impact` and `speaking.summary`).
@@ -57,44 +57,54 @@ Also worth a second look, since they are figures a reader may quote:
 
 ## 3. Media to add
 
-Formats and sizes: [public/media/README.md](public/media/README.md).
+Every slot below is invisible on the live site until its file exists, so none
+of this is urgent. Formats: [public/media/README.md](public/media/README.md).
 
-### Digital media: 12 reels
+### UGC & Digital Media
 
-The reel grid shows each reel as a numbered tile with its date. Each needs:
+| Item | File | Where to set it | Purpose |
+| ---- | ---- | --------------- | ------- |
+| [ ] **Account view total** (exact, from Instagram Insights → Account → Views, "all time" or the longest range offered) | none | `src/content/reels.ts` → `accountViews.value` and `asOf` (`'2026-12'`) | The large number on the homepage chapter and the exhibition. Hidden while `null`. Do not use the sum of the featured reels. |
+| [ ] **Fourth featured reel**: your pick | `public/media/reels/<shortcode>.webp`, 640 × 1136, WebP | `src/content/reels.ts` → add an entry to `featuredReels` | Completes the four-cover exhibition. The three you chose are in place. |
+| [ ] **Context for each reel** (optional): the brand or campaign it was made for, what you did (concept, filming, editing…), and its views with the month you read them | none | `src/content/reels.ts` → `context` on each entry | Shown in the reel viewer on `/media`, one line each, only for the fields you set. Leave out anything you cannot confirm. |
+| [ ] **When you made UGC**: the years, if you would like them shown | none | `src/pages/media/MediaPage.tsx` → the hero facts | The page currently shows only the dates of the selected pieces (Feb – May 2026). |
 
-- [ ] a still frame, `public/media/reels/<shortcode>.jpg` (9:16)
-- [ ] a short title
-- [ ] alt text describing the frame
+The three covers already in place were taken from Instagram's public cover
+images for those posts (DVPo5lUjFCO, DWZCiUljSRx, DYSyGdkPsde). If you prefer a
+different still for any of them, replace the WebP with the same filename.
 
-→ `src/content/reels.ts`. Shortcodes: DZlOia_P7UZ, DZWOpgNsIFD, DZBsMi8s2yv,
-DY_NlQ0s0yn, DYYX145MnaX, DYSyGdkPsde, DYDbMUpPybK, DX7oyZSv0LN, DXngOXYDOpq,
-DXeXdyIjlLe, DWZCiUljSRx, DVPo5lUjFCO.
+Earlier reels no longer on the site (kept here so they are easy to bring back):
+DZlOia_P7UZ, DZWOpgNsIFD, DZBsMi8s2yv, DY_NlQ0s0yn, DYYX145MnaX, DYDbMUpPybK,
+DX7oyZSv0LN, DXngOXYDOpq, DXeXdyIjlLe.
 
-Optionally, choose fewer: six strong reels read better than twelve untitled
-ones. Remove the rest from the list.
+### The Listening Room: 3 recordings
 
-### Piano: 3 recordings
+Until at least one file exists, the room lists the programme and says
+"Recordings forthcoming". No player controls are shown.
 
-Currently "Audio recording to come" / "Performance video to come".
+| Item | File | Where to set it |
+| ---- | ---- | --------------- |
+| [ ] Chopin, Ballade No. 1 in G minor, Op. 23 | `public/media/piano/chopin-ballade-no-1.mp3` | `src/content/piano.ts` → that track's `src` |
+| [ ] Rachmaninoff, Prelude in C-sharp minor, Op. 3 No. 2 | `public/media/piano/rachmaninoff-prelude-c-sharp-minor.mp3` | same |
+| [ ] Debussy, Clair de lune (Suite bergamasque) | `public/media/piano/debussy-clair-de-lune.mp3` | same |
 
-- [ ] Recording I: file, piece title, composer, where/when it was played
-- [ ] Recording II: same
-- [ ] Performance video: file (or a YouTube link), title, context
+MP3 at 192–256 kbps (or AAC `.m4a`), under 15 MB each, your own performance
+only. Each `src` line is already written as a comment beside `null`: replace
+`null` with the path. Nothing downloads until a visitor presses play.
 
-→ `public/media/piano/`, then `src/content/piano.ts`, `recordings`.
-Audio as `.mp3`/`.m4a`; video as H.264 `.mp4`. Nothing autoplays.
+### The Sketchbook: confirm what is written on the works
 
-### Drawing: 5 plates
+All four drawings are on the site, optimised and with metadata removed.
 
-The exhibition shows five empty, labelled frames.
-
-- [ ] For each work: image, title, year, medium, size (optional), one-line note
-      and alt text
-
-→ `public/media/artwork/`, then `src/content/artwork.ts`. Plates become
-clickable (with a full-screen lightbox) once an image is set. Remove unused
-plates rather than leaving empty frames.
+- [ ] **Levi Ackerman**: the date reads **2025.06.21**. The last digit of the
+      year is hand-written and slightly ambiguous; confirm it is 2025.
+      → `src/content/artwork.ts`, id `levi-ackerman`, `date`
+- [ ] **The bandaged portrait** carries no title or date, so it is shown as
+      **Untitled**, with no date. Give it a title or a date if it has one.
+      → id `untitled-portrait`
+- [ ] **Omi** and **Talia**: both dated 2026.10.23 on the drawing; medium shown
+      as "Digital". Name the app if you would like it shown.
+- [ ] Alt text for all four describes what is drawn. Read it once.
 
 ### Robotics documents
 
@@ -115,15 +125,26 @@ plates rather than leaving empty frames.
       from one event. Format: README → "Robotics data". Until then the
       section is hidden.
 
-## 4. Writing
+## 4. Writing: Between Moments
 
-- [ ] **"Seventeen Months of Waiting"** links out to HealthHubUs. To host the
-      full text here instead, paste it into `body` (one string per paragraph).
-- [ ] **Two placeholder pieces** ("A reflection", "A short piece of fiction")
-      are listed as "to come" and have no page. Replace them with real pieces,
-      or delete both entries.
+- [x] **Somewhere between.** and **20 Seconds** are transcribed from your
+      screenshots into `src/content/essays/`. Every word, capital and line
+      break was checked against the originals. Nothing was unreadable; the
+      passage hidden behind the Notes toolbar in the first screenshot ("Any
+      one of these decisions might have been enough.") was recovered from the
+      second.
+- [ ] **Somewhere between.** is dated **17 October 2026**: the Instagram story
+      showed "October 17" with no year, which Instagram does for the current
+      year. Confirm. → `src/content/writing.ts`
+- [ ] **20 Seconds** has no date. Add one if you want it shown.
+- [ ] The excerpt on each preview is a line quoted from the essay. Swap it for
+      another line if you prefer. → `writing.ts`, `excerpt`
+- [ ] **Seventeen Months of Waiting** links out to HealthHubUs. To host the
+      text here, save it as `src/content/essays/seventeen-months-of-waiting.md`.
 
-→ `src/content/writing.ts`. Remove `placeholder: true` once a piece is real.
+To add an essay later: one Markdown file in `src/content/essays/` plus one entry
+in `src/content/writing.ts`. The reader, the static page and the sitemap
+follow automatically.
 
 ## 5. Résumé
 
@@ -140,16 +161,31 @@ and change anything that doesn't sound like you.
 - [ ] The homepage statement: _"I build tools for decisions made with
       incomplete information…"_ → `profile.ts`, `statement`
 - [ ] The six homepage credentials → `profile.ts`, `credentials`
-- [ ] Research motivation and HealthHubUs description → `research.ts`
+- [ ] The short page ledes, one line each:
+      Research → `research.ts`, `researchIntro.lede`;
+      Robotics (_"Four seasons on FRC Team 5409…"_) → `robotics.ts`, `robotics.lede`;
+      Achievements (_"Team results are marked…"_) → `src/pages/achievements/AchievementsPage.tsx`
+- [ ] HealthHubUs description → `research.ts`
 - [ ] The disclaimer under the AI tools (_"…They are not a diagnosis."_)
       → `src/pages/research/ResearchPage.tsx`
-- [ ] Robotics intro and the seven workflow-station descriptions → `robotics.ts`
-- [ ] The Creative page lede (_"Different instruments for the same habit…"_)
-      → `src/pages/creative/CreativePage.tsx`
-- [ ] The content-practice and Polypass paragraphs → `reels.ts`
-- [ ] Piano introduction (Credit Valley Hospital) → `piano.ts`
+- [ ] The seven scouting-cycle station descriptions → `robotics.ts`, `workflow`
+- [ ] The Creative headlines: _"Drawn, played, written."_ (homepage chapter,
+      `src/pages/home/scenes/ExpressionScene.tsx`) and _"Seen, heard, written."_
+      (`src/pages/creative/CreativePage.tsx`)
+- [ ] The UGC line, on the homepage and `/media`: _"Short-form video from my
+      time as a User-Generated Content (UGC) creator."_ → `reels.ts`,
+      `contentPractice.summary`. It is in the past tense because this is
+      previous work.
+- [ ] The Polypass line under the reels → `reels.ts`, `contentPractice.also`
+- [ ] The short room intros: _"My own drawings: graphite in the sketchbook,
+      and digital."_, _"Personal reflections, in my own words."_
+      (`CreativePage.tsx`), _"My two sole-authored reviews…"_ (`ResearchPage.tsx`),
+      _"My writing for the team…"_ (`RoboticsPage.tsx`)
+- [ ] The Credit Valley Hospital line in the Listening Room → `piano.ts`, `pianoNote`
+- [ ] The alt text on the four drawings: it describes what each shows, in
+      words a screen-reader user hears → `artwork.ts`, `image.alt`
 - [ ] Narratives on the featured achievements (debate team, robotics, NCWIT,
-      hospital piano) → `achievements.ts`, `narrative`
+      hospital piano), now behind "The story" → `achievements.ts`, `narrative`
 - [ ] The Contact lede → `src/pages/contact/ContactPage.tsx`
 
 ## 7. Optional, later
@@ -167,4 +203,13 @@ and change anything that doesn't sound like you.
   on the résumé do not appear anywhere on the site, its metadata or its
   citations.
 - The raw résumé is not in the repository.
-- Instagram and YouTube load nothing until a visitor opens a reel or a talk.
+- @yoninawu.exe is presented as creative work, not as a way to reach you: it
+  appears only in the UGC & Digital Media chapter and on `/media`, never on Contact, in
+  the footer or in the site's structured data.
+- Reel covers and drawings are served from this site, re-encoded so they
+  carry no camera or location metadata. Nothing is embedded from Instagram;
+  each reel opens on Instagram only when a visitor follows its link.
+- YouTube loads nothing until a visitor opens a talk. Piano recordings load
+  only when a visitor presses play.
+- The raw screenshots and photographs you supplied live in `intake/`, which
+  is ignored by Git and never published.

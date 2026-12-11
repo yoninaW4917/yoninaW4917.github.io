@@ -1,0 +1,236 @@
+/*
+  The wall. Photographs of graphite drawings (9:16, desk and sketchbook in
+  frame) hang larger; digital sketches hang smaller, like prints. Offsets give
+  the hang a rhythm instead of a grid.
+*/
+.wall {
+  padding-inline: var(--gutter);
+  overflow-x: clip;
+  overflow-clip-margin: 0;
+  padding-block: var(--space-6);
+}
+
+.hang {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: clamp(1.25rem, 3.5vw, 4rem);
+  max-width: 96rem;
+  margin-inline: auto;
+}
+
+.work {
+  position: relative;
+  flex: 0 1 auto;
+}
+
+.work[data-medium='graphite'] {
+  width: 27%;
+}
+
+.work[data-medium='digital'] {
+  width: 21%;
+}
+
+.work:nth-child(4n + 2) {
+  margin-top: 5rem;
+}
+
+.work:nth-child(4n + 3) {
+  margin-top: 1.5rem;
+}
+
+.work:nth-child(4n + 4) {
+  margin-top: 7rem;
+}
+
+/* A pool of light on the wall above each work */
+.work::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -14%;
+  width: 170%;
+  aspect-ratio: 1;
+  translate: -50% 0;
+  background: radial-gradient(closest-side, rgb(255 236 210 / 0.11), rgb(255 236 210 / 0.035) 55%, transparent 72%);
+  pointer-events: none;
+  transition: opacity var(--dur-3) var(--ease-out);
+  opacity: 0.75;
+}
+
+.work:hover::before,
+.work:focus-within::before {
+  opacity: 1;
+}
+
+.work figure {
+  position: relative;
+  display: grid;
+  gap: var(--space-4);
+}
+
+.frame {
+  display: block;
+  width: 100%;
+  cursor: zoom-in;
+  transition: transform var(--dur-3) var(--ease-out);
+}
+
+.frame:hover {
+  transform: translateY(-0.35rem);
+}
+
+.frame:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 6px;
+}
+
+.img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--ratio);
+  box-shadow:
+    0 2px 4px rgb(0 0 0 / 0.35),
+    0 40px 60px -30px rgb(0 0 0 / 0.75);
+}
+
+.work[data-medium='digital'] .img {
+  background: #fff;
+}
+
+.caption {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: var(--step-1);
+  font-style: italic;
+  line-height: 1.15;
+}
+
+/* ——— Full-screen view ——————————————————————————————————————————————— */
+.viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--gutter);
+  color: var(--umber-ink);
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgb(14 11 9 / 0.96);
+}
+
+.stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+}
+
+.full {
+  max-width: 100%;
+  max-height: calc(100svh - 8rem);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.full[data-medium='digital'] {
+  background: #fff;
+}
+
+.bar {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-3) var(--space-5);
+}
+
+.barCaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  align-items: baseline;
+}
+
+.barTitle {
+  font-family: var(--font-serif);
+  font-size: var(--step-2);
+  font-style: italic;
+}
+
+.nav {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frame:hover {
+    transform: none;
+  }
+}
+
+/* Tablet: two columns, offset */
+@media (max-width: 900px) {
+  .hang {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6) var(--space-5);
+    align-items: start;
+  }
+
+  .work[data-medium] {
+    width: auto;
+  }
+
+  .work:nth-child(n) {
+    margin-top: 0;
+  }
+
+  .work:nth-child(even) {
+    margin-top: 4rem;
+  }
+}
+
+/* Phone: a sketchbook you leaf through sideways */
+@media (max-width: 600px) {
+  .wall {
+    padding-inline: 0;
+  }
+
+  .hang {
+    display: flex;
+    gap: var(--space-5);
+    padding: var(--space-6) var(--gutter) var(--space-4);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+
+  .work[data-medium] {
+    flex: 0 0 72vw;
+    scroll-snap-align: center;
+  }
+
+  .work:nth-child(even) {
+    margin-top: 0;
+  }
+
+  .barTitle {
+    font-size: var(--step-1);
+  }
+}

@@ -2,6 +2,7 @@ import { Link } from 'react-router';
 import { chapterById } from '../../../content/chapters';
 import { healthHubUs, researchIntro } from '../../../content/research';
 import { Datum } from '../../../components/ui/Datum';
+import { enterProps } from '../../../lib/journey';
 import type { HoldBuilder } from '../choreography';
 import home from '../Home.module.css';
 import s from './ResearchScene.module.css';
@@ -37,11 +38,7 @@ export function ResearchScene() {
         <h2 id="research-title" className={`${s.headline} t-headline`}>
           {researchIntro.headline}
         </h2>
-        <p className={s.body}>
-          A family member’s wait inside Canada’s public system became the question behind this work: how could people understand
-          their symptoms sooner, and the system respond faster?
-        </p>
-        <Link to={chapter.route} viewTransition className={`${home.cta} arrow-link`}>
+        <Link to={chapter.route} {...enterProps(chapter.id)} className={`${home.cta} arrow-link`}>
           {chapter.routeLabel}
           <span className="arrow" aria-hidden="true">
             →

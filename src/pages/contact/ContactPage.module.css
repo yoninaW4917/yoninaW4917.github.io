@@ -7,11 +7,16 @@
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: var(--space-5);
   row-gap: var(--space-5);
-  padding-top: calc(var(--header-h) + var(--space-7));
+  padding-top: calc(var(--header-h) + var(--space-5));
 }
 
 .room > * {
   grid-column: 1 / -1;
+}
+
+.top {
+  margin-bottom: var(--space-5);
+  color: var(--fg-soft);
 }
 
 .kicker {

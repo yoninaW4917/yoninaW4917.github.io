@@ -27,8 +27,115 @@
   padding: calc(var(--header-h) + var(--space-6)) var(--gutter) var(--space-6);
 }
 
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-3) var(--space-6);
+}
+
 .kicker {
   color: var(--fg-mute);
+}
+
+/* The legend uses the same dots as the rows */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  color: var(--fg-mute);
+}
+
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+}
+
+.legend span::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+}
+
+.legend [data-state='here']::before {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.legend [data-state='visited']::before {
+  background: currentColor;
+}
+
+/* ——— Rows: dot · exhibition · chapter on the tour ———————————————— */
+.row {
+  display: grid;
+  grid-template-columns: 1.25rem 1fr auto;
+  align-items: center;
+  column-gap: var(--space-3);
+  border-bottom: 1px solid var(--line);
+}
+
+.dot {
+  justify-self: center;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1px solid var(--fg-mute);
+  transition:
+    transform var(--dur-2) var(--ease-out),
+    background-color var(--dur-2);
+}
+
+.dot[data-state='visited'] {
+  border-color: var(--fg-soft);
+  background: var(--fg-soft);
+}
+
+.dot[data-state='tour'] {
+  border-style: dashed;
+}
+
+.dot[data-state='here'] {
+  width: 14px;
+  height: 14px;
+  border-color: var(--accent);
+  background: var(--accent);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.row:has(.item:hover, .item:focus-visible) .dot {
+  transform: scale(1.35);
+}
+
+.tour {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: var(--space-2);
+  color: var(--fg-mute);
+  white-space: nowrap;
+  transition: color var(--dur-1);
+}
+
+.tour::before {
+  content: '←';
+  margin-right: 0.55em;
+  font-family: var(--font-sans);
+  transition: transform var(--dur-2) var(--ease-out);
+}
+
+.tour:hover,
+.tour:focus-visible {
+  color: var(--fg);
+}
+
+.tour:hover::before,
+.tour:focus-visible::before {
+  transform: translateX(-0.25em);
 }
 
 .list {
@@ -43,7 +150,6 @@
   align-items: baseline;
   gap: var(--space-4);
   padding-block: 0.2em;
-  border-bottom: 1px solid var(--line);
 }
 
 .list li {
@@ -111,7 +217,29 @@
 
 @media (max-width: 720px) {
   .item {
-    grid-template-columns: 2.5rem 1fr;
-    gap: var(--space-3);
+    grid-template-columns: 2rem 1fr;
+    gap: var(--space-2);
+  }
+
+  /* Phones: the tour link sits under the title instead of beside it */
+  .row {
+    grid-template-columns: 1rem 1fr;
+    column-gap: var(--space-2);
+    padding-bottom: var(--space-1);
+  }
+
+  .dot {
+    align-self: start;
+    margin-top: 0.85rem;
+  }
+
+  .title {
+    font-size: clamp(1.5rem, 1.1rem + 2.6vw, 1.9rem);
+  }
+
+  .tour {
+    grid-column: 2;
+    min-height: 40px;
+    padding-inline: calc(2rem + var(--space-2)) 0;
   }
 }

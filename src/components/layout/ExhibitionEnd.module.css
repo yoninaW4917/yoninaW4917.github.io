@@ -1,0 +1,133 @@
+.footer {
+  margin-top: var(--space-9);
+  border-top: 1px solid var(--line);
+}
+
+.end {
+  display: grid;
+  gap: var(--space-5);
+  padding-block: var(--space-8);
+}
+
+.kicker {
+  color: var(--fg-mute);
+}
+
+/* ——— Primary: back to the tour ———————————————————————————————————— */
+.primary {
+  display: grid;
+  gap: var(--space-2);
+  justify-self: start;
+}
+
+.primaryTitle {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35em;
+  font-family: var(--font-serif);
+  font-size: var(--step-4);
+  font-weight: 340;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.arrow {
+  font-family: var(--font-sans);
+  font-weight: 200;
+  font-size: 0.6em;
+  color: var(--accent-text);
+  transition: transform var(--dur-3) var(--ease-out);
+}
+
+.primary:hover .arrow,
+.primary:focus-visible .arrow {
+  transform: translateX(-0.35em);
+}
+
+.primary:hover .primaryTitle,
+.primary:focus-visible .primaryTitle {
+  font-style: italic;
+}
+
+.primaryNote {
+  color: var(--fg-soft);
+}
+
+/* ——— Secondary: the index, and a suggestion ——————————————————————— */
+.secondary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-4) var(--space-6);
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line);
+  color: var(--fg-soft);
+}
+
+.indexButton {
+  align-items: center;
+  min-height: 44px;
+}
+
+/* Three dots, one of them the datum: the index in miniature */
+.dots {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+}
+
+.dots span:first-child {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.next {
+  min-height: 44px;
+  align-items: center;
+  text-align: right;
+}
+
+.next:hover,
+.next:focus-visible,
+.indexButton:hover,
+.indexButton:focus-visible {
+  color: var(--fg);
+}
+
+/* ——— Colophon ———————————————————————————————————————————————————— */
+.colophon {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-4);
+  padding-block: var(--space-5) var(--space-6);
+  border-top: 1px solid var(--line);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  font-size: var(--step--1);
+  color: var(--fg-soft);
+}
+
+@media (max-width: 600px) {
+  .secondary {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .next {
+    text-align: left;
+  }
+}

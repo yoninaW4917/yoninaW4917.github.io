@@ -1,19 +1,22 @@
 # Media
 
 Everything in this folder is served as-is from `/media/...`. Each folder has a
-matching entry in `src/content/`; a file appears on the site only after its
-path is set there. Until then the site shows a designed placeholder.
+matching file in `src/content/`. A file appears on the site only once it has an
+entry there, and nothing is ever shown as an empty frame or a dead player.
 
-| Folder      | What goes here                                                                 | Set the path in                    |
-| ----------- | ------------------------------------------------------------------------------ | ---------------------------------- |
-| `reels/`    | One still frame per reel, `<shortcode>.jpg`, 9:16 (about 720 × 1280), ≤ 150 KB | `src/content/reels.ts` → `poster`  |
-| `piano/`    | Recordings: `.mp3` / `.m4a` audio or `.mp4` video (H.264), ≤ 20 MB each        | `src/content/piano.ts` → `recordings` |
-| `artwork/`  | Drawings, about 2400 px on the long edge, `.webp` or `.jpg`, ≤ 600 KB          | `src/content/artwork.ts` → `image` |
-| `scouting/` | Scouting guide and handbook covers (`.jpg`) and PDF exports                    | `src/content/robotics.ts` → `documents` |
+| Folder      | What goes here | Filename | Entry in |
+| ----------- | -------------- | -------- | -------- |
+| `reels/`    | Reel cover, 9:16, 640 × 1136, WebP, ≤ 80 KB | `<shortcode>.webp` (the code in the Instagram URL) | `src/content/reels.ts` → `featuredReels` |
+| `artwork/`  | A drawing: full size (≈ 1440 px long side for photographs, native size for digital work) and a 720 px-wide copy | `<id>.webp` and `<id>-sm.webp` | `src/content/artwork.ts` → `artworks` |
+| `piano/`    | Your own recording, MP3 192–256 kbps or AAC `.m4a`, ≤ 15 MB | `chopin-ballade-no-1.mp3`, `rachmaninoff-prelude-c-sharp-minor.mp3`, `debussy-clair-de-lune.mp3` | `src/content/piano.ts` → `tracks[].src` |
+| `scouting/` | Scouting guide and handbook covers (`.jpg`) and PDF exports | lowercase-with-hyphens | `src/content/robotics.ts` → `documents` |
 
 Guidelines
 
-- Name files in lowercase with hyphens: `nocturne-2025.mp3`, not `Nocturne (final).mp3`.
-- Strip location data (EXIF GPS) from photos before adding them.
-- Always write `alt` text for images: what the work shows, not "image of".
-- Large video is better hosted on YouTube and linked; GitHub Pages has a 1 GB site limit.
+- Lowercase names with hyphens: `debussy-clair-de-lune.mp3`, not `Clair de lune (final).mp3`.
+- Strip location data before adding photos. Re-encoding to WebP through any
+  editor or `cwebp` without `-metadata` drops EXIF and GPS.
+- Always write `alt` text: what the work shows, not "image of".
+- Audio is fetched only when a visitor presses play (`preload="none"`), so
+  file size affects listeners, not page load. Keep each file under 15 MB.
+- GitHub Pages has a 1 GB site limit. Long video belongs on YouTube.

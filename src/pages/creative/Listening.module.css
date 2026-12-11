@@ -1,0 +1,322 @@
+/*
+  The Listening Room: a record sleeve beside a printed programme. Warm paper,
+  hairlines, one red dot. The controls are drawn from the same parts as the
+  staff: lines and note heads.
+*/
+.room {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: start;
+}
+
+/* ——— Sleeve ——————————————————————————————————————————————————————— */
+.sleeve {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: var(--space-3);
+  aspect-ratio: 1;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  background: var(--surface);
+  box-shadow:
+    0 1px 0 var(--line),
+    0 40px 60px -45px rgb(21 18 14 / 0.55);
+}
+
+.sleeveNum {
+  position: absolute;
+  top: clamp(1.25rem, 3vw, 2.5rem);
+  right: clamp(1.25rem, 3vw, 2.5rem);
+  color: var(--fg-mute);
+}
+
+.composer {
+  color: var(--accent-text);
+}
+
+.work {
+  font-family: var(--font-serif);
+  font-size: var(--step-3);
+  line-height: var(--leading-snug);
+  max-width: 16ch;
+  text-wrap: balance;
+}
+
+.from {
+  display: block;
+  margin-top: 0.3em;
+  font-size: 0.55em;
+  font-style: italic;
+  color: var(--fg-soft);
+}
+
+/* ——— The staff and its dots ————————————————————————————————————————— */
+.field {
+  position: relative;
+  align-self: center;
+  height: clamp(4.5rem, 9vw, 7rem);
+  margin: var(--space-4) 0;
+}
+
+.line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--line-strong);
+}
+
+.dot {
+  --a: 0;
+  position: absolute;
+  top: calc(var(--y) * 100%);
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--fg);
+  transform: translate(-50%, -50%) translateY(calc(var(--a) * -2.6rem)) scale(calc(0.75 + var(--a) * 1.6));
+  transition: transform 120ms linear;
+}
+
+/* The lowest band is the datum */
+.dot[data-first] {
+  background: var(--accent);
+}
+
+.forthcoming {
+  align-self: end;
+  color: var(--fg-soft);
+}
+
+/* ——— Controls ————————————————————————————————————————————————————— */
+.controls {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.play {
+  position: relative;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--fg);
+  color: var(--bg);
+  transition: background var(--dur-1);
+}
+
+.play:hover,
+.play:focus-visible {
+  background: var(--accent);
+}
+
+.play:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Play: a triangle. Pause: two bars. */
+.play span {
+  position: absolute;
+  left: 54%;
+  top: 50%;
+  translate: -50% -50%;
+  border-style: solid;
+  border-width: 0.5rem 0 0.5rem 0.8rem;
+  border-color: transparent transparent transparent currentColor;
+}
+
+.play[data-playing] span {
+  left: 50%;
+  width: 0.75rem;
+  height: 0.9rem;
+  border: 0;
+  border-left: 0.25rem solid currentColor;
+  border-right: 0.25rem solid currentColor;
+}
+
+.time {
+  color: var(--fg-soft);
+  font-variant-numeric: tabular-nums;
+  min-width: 3.2em;
+}
+
+.time:last-of-type {
+  text-align: right;
+}
+
+/* A range input drawn as a staff line with a note head for a thumb */
+.seek,
+.volume input {
+  --p: 0;
+  appearance: none;
+  width: 100%;
+  height: 1.5rem;
+  background: linear-gradient(var(--accent), var(--accent)) 0 50% / calc(var(--p) * 100%) 1px no-repeat,
+    linear-gradient(var(--line-strong), var(--line-strong)) 0 50% / 100% 1px no-repeat;
+  cursor: pointer;
+}
+
+.seek:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.seek::-webkit-slider-thumb,
+.volume input::-webkit-slider-thumb {
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 0;
+}
+
+.seek::-moz-range-thumb,
+.volume input::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 0;
+}
+
+.seek:focus-visible,
+.volume input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.volume {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 6.5rem;
+}
+
+.volIcon {
+  color: var(--fg-mute);
+}
+
+.error {
+  color: var(--accent-text);
+}
+
+/* ——— Programme ———————————————————————————————————————————————————— */
+.programme {
+  list-style: none;
+  padding: 0;
+  border-top: 1px solid var(--line-strong);
+}
+
+.programme li {
+  border-bottom: 1px solid var(--line);
+}
+
+.track {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+  gap: var(--space-3);
+  align-items: baseline;
+  width: 100%;
+  padding: var(--space-5) 0;
+  text-align: left;
+  transition: color var(--dur-1);
+}
+
+button.track:hover .entryTitle,
+button.track:focus-visible .entryTitle,
+.track[aria-current] .entryTitle {
+  color: var(--accent-text);
+}
+
+button.track:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.num {
+  color: var(--fg-mute);
+}
+
+.entry {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.entryComposer {
+  color: var(--fg-soft);
+}
+
+.entryTitle {
+  font-family: var(--font-serif);
+  font-size: var(--step-2);
+  line-height: var(--leading-snug);
+  transition: color var(--dur-1);
+}
+
+.entryTitle .from {
+  font-size: 0.6em;
+}
+
+.track[data-pending] .entryTitle {
+  color: var(--fg-soft);
+}
+
+.soon {
+  grid-column: 2;
+  color: var(--fg-mute);
+}
+
+/* The current track's datum, breathing while it plays */
+.now {
+  align-self: center;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .now {
+    animation: breathe 1.6s var(--ease-in-out) infinite alternate;
+  }
+}
+
+@keyframes breathe {
+  to {
+    scale: 1.6;
+  }
+}
+
+@media (max-width: 900px) {
+  .room {
+    grid-template-columns: 1fr;
+  }
+
+  .sleeve {
+    aspect-ratio: auto;
+    min-height: 22rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .controls {
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
+  }
+
+  .volume {
+    display: none;
+  }
+
+  .work {
+    font-size: var(--step-2);
+  }
+
+  .entryTitle {
+    font-size: var(--step-1);
+  }
+}

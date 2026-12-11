@@ -2,7 +2,7 @@ import { programming, robotics, scoutingDataset, teamResults, titleBlock } from 
 import { PageHero } from '../../components/ui/PageHero';
 import { Section } from '../../components/ui/Section';
 import { Reveal } from '../../components/ui/Reveal';
-import { NextDoor } from '../../components/layout/NextDoor';
+import { ExhibitionEnd } from '../../components/layout/ExhibitionEnd';
 import { usePageTheme } from '../../lib/theme';
 import { useDocumentMeta } from '../../lib/useDocumentMeta';
 import { Workflow } from './Workflow';
@@ -23,7 +23,7 @@ export default function RoboticsPage() {
         chapterId="robotics"
         kicker={`Robotics & Engineering · ${robotics.team}`}
         title={robotics.headline}
-        lede={<p>{robotics.intro}</p>}
+        lede={<p>{robotics.lede}</p>}
       >
         <dl className={s.titleBlock}>
           {titleBlock.map((row) => (
@@ -40,7 +40,6 @@ export default function RoboticsPage() {
         index="01"
         label="The scouting cycle"
         title="From the stands to the alliance pick."
-        intro={<p>Seven stages, repeated every match. Step through them below.</p>}
       >
         <Workflow />
       </Section>
@@ -68,12 +67,7 @@ export default function RoboticsPage() {
         index="03"
         label="Documentation"
         title="Written down so the next lead could start from page one."
-        intro={
-          <p>
-            Both documents are public on Chief Delphi, the FIRST community forum. View counts are the forum’s own, as of
-            December 2026.
-          </p>
-        }
+        intro={<p>My writing for the team, public on Chief Delphi, the FIRST forum. Views as of December 2026.</p>}
       >
         <Documents />
       </Section>
@@ -92,9 +86,8 @@ export default function RoboticsPage() {
           <div className={s.credit}>
             <p className="t-label mute">Acknowledgement</p>
             <p>
-              These are team results. The scouting division was five trained scouts working every match, and the system
-              only mattered because the drive team, programmers and mentors of FRC Team {robotics.team.replace(/\D/g, '')}{' '}
-              {robotics.teamName} acted on it.
+              Five trained scouts worked every match; the drive team, programmers and mentors of FRC Team{' '}
+              {robotics.team.replace(/\D/g, '')} {robotics.teamName} acted on it.
             </p>
             <a href={robotics.blueAlliance.href} target="_blank" rel="noreferrer" className="arrow-link">
               {robotics.blueAlliance.label}
@@ -106,7 +99,7 @@ export default function RoboticsPage() {
         </div>
       </Section>
 
-      <NextDoor number="05" title="Creative & Digital Media" to="/creative" />
+      <ExhibitionEnd chapter="robotics" />
       <CursorReadout />
     </main>
   );

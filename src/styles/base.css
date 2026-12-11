@@ -93,6 +93,12 @@ ol[role='list'] {
   border-radius: 2px;
 }
 
+/* Containers that receive focus only so reading starts there (a chapter, a
+   page after navigation) are not controls, so they draw no ring. */
+[tabindex='-1']:focus-visible {
+  outline: none;
+}
+
 /* ——— Typographic primitives ———————————————————————————————————— */
 .t-display {
   font-family: var(--font-serif);
@@ -296,6 +302,79 @@ ol[role='list'] {
   to {
     opacity: 1;
     clip-path: inset(0 0 0 0);
+  }
+}
+
+/*
+  Direction. src/lib/journey.ts labels each deliberate page change, so the
+  motion says which way the visitor moved (docs/interaction-architecture.md):
+  enter   deeper: the chapter recedes past you, the exhibition comes forward
+  return  back out: the exhibition falls away; the homepage resolves its
+          chapter back into place (Home.tsx)
+  across  same depth, another room: a short sideways pass
+*/
+:root[data-nav='enter']::view-transition-old(root) {
+  animation: vt-pass 380ms cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+:root[data-nav='enter']::view-transition-new(root) {
+  animation: vt-approach 620ms cubic-bezier(0.16, 1, 0.3, 1) 60ms both;
+}
+
+:root[data-nav='return']::view-transition-old(root) {
+  animation: vt-fall-away 360ms cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+:root[data-nav='return']::view-transition-new(root) {
+  animation: vt-fade 360ms ease-out both;
+}
+
+:root[data-nav='across']::view-transition-old(root) {
+  animation: vt-aside-out 340ms cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+:root[data-nav='across']::view-transition-new(root) {
+  animation: vt-aside-in 520ms cubic-bezier(0.16, 1, 0.3, 1) 40ms both;
+}
+
+@keyframes vt-pass {
+  to {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes vt-approach {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(2vh);
+  }
+}
+
+@keyframes vt-fall-away {
+  to {
+    opacity: 0;
+    transform: scale(0.96) translateY(2vh);
+  }
+}
+
+@keyframes vt-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes vt-aside-out {
+  to {
+    opacity: 0;
+    transform: translateX(-3vw);
+  }
+}
+
+@keyframes vt-aside-in {
+  from {
+    opacity: 0;
+    transform: translateX(3vw);
   }
 }
 

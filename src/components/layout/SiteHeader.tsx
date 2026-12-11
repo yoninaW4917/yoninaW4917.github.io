@@ -33,7 +33,8 @@ export function SiteHeader({ indexOpen, onToggleIndex }: Props) {
         </Link>
 
         {current && (
-          <p className={`${styles.crumb} t-label`} aria-hidden="true">
+          <p className={`${styles.crumb} t-label`}>
+            <span className="visually-hidden">You are in exhibition </span>
             <span className={styles.crumbNum}>{current.number}</span>
             <span>{current.label}</span>
           </p>

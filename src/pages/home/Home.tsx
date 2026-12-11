@@ -1,8 +1,10 @@
-import { useCallback, useRef, useState, type CSSProperties } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { chapters } from '../../content/chapters';
 import type { ChapterId } from '../../content/types';
 import { useTheme } from '../../lib/theme';
 import { useDocumentMeta } from '../../lib/useDocumentMeta';
+import { chapterInView, setActiveChapter } from '../../lib/journey';
+import { prefersReducedMotion } from '../../lib/motion';
 import { chapterMotion, leadOf, useChapterChoreography, type HoldBuilder } from './choreography';
 import { ChapterRail } from './ChapterRail';
 import { IdentityScene, identityIntro } from './scenes/IdentityScene';
@@ -51,9 +53,29 @@ export default function Home() {
       if (i < 0) return;
       setActive(i);
       setTheme(chapters[i].theme);
+      setActiveChapter(chapters[i].id);
     },
     [setTheme],
   );
+
+  useEffect(() => () => setActiveChapter(null), []);
+
+  /* Returning from an exhibition: once the scroll position is restored, the
+     chapter in view resolves back into place, the reverse of entering. */
+  useLayoutEffect(() => {
+    if (document.documentElement.dataset.nav !== 'return' || prefersReducedMotion()) return;
+    const raf = requestAnimationFrame(() => {
+      const stage = chapterInView()?.querySelector<HTMLElement>('[data-stage]');
+      stage?.animate(
+        [
+          { scale: '1.04', opacity: 0.4 },
+          { scale: '1', opacity: 1 },
+        ],
+        { duration: 520, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' },
+      );
+    });
+    return () => cancelAnimationFrame(raf);
+  }, []);
 
   useChapterChoreography({ rootRef, datumRef, order: ORDER, holdBuilders: HOLDS, intro: identityIntro, onActive });
 

@@ -2,6 +2,7 @@ import { Link } from 'react-router';
 import { chapterById } from '../../../content/chapters';
 import { robotics, titleBlock } from '../../../content/robotics';
 import { Datum } from '../../../components/ui/Datum';
+import { enterProps } from '../../../lib/journey';
 import type { HoldBuilder } from '../choreography';
 import home from '../Home.module.css';
 import s from './RoboticsScene.module.css';
@@ -54,7 +55,7 @@ export function RoboticsScene() {
             </div>
           ))}
         </dl>
-        <Link to={chapter.route} viewTransition className={`${home.cta} arrow-link`}>
+        <Link to={chapter.route} {...enterProps(chapter.id)} className={`${home.cta} arrow-link`}>
           {chapter.routeLabel}
           <span className="arrow" aria-hidden="true">
             →

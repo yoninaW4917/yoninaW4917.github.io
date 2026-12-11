@@ -23,6 +23,7 @@ export const router = createBrowserRouter([
       { path: 'research', lazy: page(() => import('./pages/research/ResearchPage')) },
       { path: 'achievements', lazy: page(() => import('./pages/achievements/AchievementsPage')) },
       { path: 'robotics', lazy: page(() => import('./pages/robotics/RoboticsPage')) },
+      { path: 'media', lazy: page(() => import('./pages/media/MediaPage')) },
       { path: 'creative', lazy: page(() => import('./pages/creative/CreativePage')) },
       { path: 'creative/writing/:slug', lazy: page(() => import('./pages/creative/WritingReader')) },
       { path: 'contact', lazy: page(() => import('./pages/contact/ContactPage')) },

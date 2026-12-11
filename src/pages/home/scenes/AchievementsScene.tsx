@@ -4,6 +4,7 @@ import { chapterById } from '../../../content/chapters';
 import { achievements, byDate, timeOf } from '../../../content/achievements';
 import { Datum } from '../../../components/ui/Datum';
 import { formatDate } from '../../../lib/format';
+import { enterProps } from '../../../lib/journey';
 import type { HoldBuilder } from '../choreography';
 import home from '../Home.module.css';
 import s from './AchievementsScene.module.css';
@@ -48,11 +49,7 @@ export function AchievementsScene() {
         <h2 id="achievements-title" className={`${s.headline} t-headline`}>
           Four years, read left to right.
         </h2>
-        <p className={s.body}>
-          Scholarships, mathematics and computing awards, robotics and debate results, and the teams I started, kept as an
-          archive rather than a list.
-        </p>
-        <Link to={chapter.route} viewTransition className={`${home.cta} arrow-link`}>
+        <Link to={chapter.route} {...enterProps(chapter.id)} className={`${home.cta} arrow-link`}>
           {chapter.routeLabel}
           <span className="arrow" aria-hidden="true">
             →

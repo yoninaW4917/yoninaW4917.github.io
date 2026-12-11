@@ -10,7 +10,7 @@
 
 .back {
   color: var(--fg-soft);
-  margin-bottom: var(--space-8);
+  margin-bottom: var(--space-7);
 }
 
 .head {
@@ -50,7 +50,7 @@
   margin-top: var(--space-8);
   font-family: var(--font-serif);
   font-size: var(--step-1);
-  line-height: 1.6;
+  line-height: 1.7;
 }
 
 .body p + p {
@@ -77,4 +77,80 @@
 
 .readThere {
   font-size: var(--step-0);
+}
+
+.motif {
+  margin-bottom: var(--space-4);
+  width: min(100%, 28rem);
+}
+
+/* The end of the text: one datum, like a full stop for the whole piece */
+.end {
+  display: block;
+  margin: var(--space-6) auto 0;
+}
+
+/* ——— Reading progress: a hairline with the datum at its head ———————— */
+.progress {
+  --p: 0;
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: var(--header-h);
+  z-index: 20;
+  height: 9px;
+  pointer-events: none;
+}
+
+.progressLine {
+  position: absolute;
+  left: 0;
+  top: 4px;
+  width: 100%;
+  height: 1px;
+  background: var(--accent);
+  transform-origin: 0 50%;
+  transform: scaleX(var(--p));
+}
+
+.progressHead {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  transform: translateX(calc(var(--p) * (100vw - 9px)));
+}
+
+/* ——— After the text ———————————————————————————————————————————————— */
+.after {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: var(--space-5);
+  width: min(100%, var(--measure));
+  margin: var(--space-9) 0 var(--space-8);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--line-strong);
+}
+
+.next {
+  display: grid;
+  gap: var(--space-2);
+  text-decoration: none;
+}
+
+.nextTitle {
+  font-family: var(--font-serif);
+  font-size: var(--step-3);
+  line-height: var(--leading-snug);
+  transition: color var(--dur-1);
+}
+
+.next:hover .nextTitle,
+.next:focus-visible .nextTitle {
+  color: var(--accent-text);
 }

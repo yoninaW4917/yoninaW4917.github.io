@@ -72,7 +72,7 @@ export function IdentityScene() {
 
       <nav className={s.contents} aria-label="Contents">
         <p className={`${s.contentsLabel} t-label mute`} data-intro-fade="">
-          Contents
+          Scroll, or jump to
         </p>
         <span className={s.contentsRule} data-intro-rule="" aria-hidden="true" />
         <ol role="list" className={s.contentsList}>
