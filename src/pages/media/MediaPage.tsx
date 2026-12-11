@@ -10,7 +10,7 @@ import { ReelExhibit } from './ReelExhibit';
 import s from './MediaPage.module.css';
 
 /*
-  05 — UGC & Digital Media. Selected short-form work from Yonina's time as a
+  UGC & Digital Media. Selected short-form work from Yonina's time as a
   User-Generated Content (UGC) creator, presented as a small portfolio rather
   than a feed. The account handle appears only here, as the place the work was
   published, never as a way to get in touch.
@@ -28,7 +28,7 @@ export default function MediaPage() {
         <PageHero
           chapterId="media"
           
-          title="Selected UGC work."
+          title="Previous UGC work"
           lede={<p>{contentPractice.summary}</p>}
           meta={[
             { k: 'Format', v: 'Short-form, vertical' },
@@ -37,7 +37,7 @@ export default function MediaPage() {
           ]}
         />
 
-        <Section id="work" index="01" label="Selected work" title="Stories in nine by sixteen.">
+        <Section id="work" index="01" label="Videos" title="Selected videos">
           <ReelExhibit />
         </Section>
 

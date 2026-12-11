@@ -10,13 +10,18 @@ import type { Reel } from './types';
   (9:16, 640×1136). Add a reel here only once its cover file exists, so the
   exhibition never shows an empty frame.
 
+  Playback: pressing play on a cover opens the video on the site. Your own
+  export (/media/reels/<shortcode>.mp4, set as `video`) is used first; then
+  Instagram's official embed, loaded only on that click; otherwise the cover
+  links to Instagram. See `video` and `embeds` in types.ts.
+
   To feature a reel: add its cover, then add an entry below. The first three
   appear on the homepage; up to four appear in the exhibition.
 */
 
 export const contentPractice = {
   /** The one line that says why these videos are on the site */
-  summary: 'Short-form video from my time as a User-Generated Content (UGC) creator.',
+  summary: 'Short-form videos I made as a User-Generated Content (UGC) creator, published on Instagram.',
   handle: '@yoninawu.exe',
   href: 'https://www.instagram.com/yoninawu.exe/',
   also: 'Communications Lead, Polypass: pitch decks, product briefs and digital content.',
@@ -36,6 +41,14 @@ export const accountViews: { value: number | null; asOf: string | null } = {
 export const reelUrl = (r: Pick<Reel, 'shortcode' | 'kind'>) =>
   `https://www.instagram.com/${r.kind === 'post' ? 'p' : 'reel'}/${r.shortcode}/`;
 
+/** Instagram's official embed page for a post; loaded only when a visitor presses play. */
+export const embedUrl = (r: Pick<Reel, 'shortcode' | 'kind'>) => `${reelUrl(r)}embed/`;
+
+export type Playback = 'video' | 'embed' | 'instagram';
+export const playbackOf = (r: Reel): Playback => (r.video ? 'video' : r.embeds ? 'embed' : 'instagram');
+/** Whether the video can be watched without leaving the site */
+export const playsHere = (r: Reel) => playbackOf(r) !== 'instagram';
+
 const cover = (shortcode: string, alt: string) => ({ src: `/media/reels/${shortcode}.webp`, alt, width: 640, height: 1136 });
 
 export const featuredReels: Reel[] = [
@@ -45,6 +58,7 @@ export const featuredReels: Reel[] = [
     kind: 'post',
     date: '2026-02-26',
     caption: '“I’ll recognize it when i see it on the test”',
+    embeds: true,
     cover: cover('DVPo5lUjFCO', 'Yonina at a desk with a laptop, pen to her lips, under the caption “I’ll recognize it when i see it on the test”.'),
   },
   {
@@ -53,6 +67,9 @@ export const featuredReels: Reel[] = [
     kind: 'reel',
     date: '2026-03-27',
     caption: 'Healthcare majors',
+    // Uses licensed music, so Instagram's embed shows "Watch on Instagram"
+    // instead of playing. Add /media/reels/DWZCiUljSRx.mp4 and set `video`.
+    embeds: false,
     cover: cover('DWZCiUljSRx', 'Yonina pouring sparkling water from a green bottle into a glass, captioned “healthcare majors”.'),
   },
   {
@@ -61,6 +78,7 @@ export const featuredReels: Reel[] = [
     kind: 'reel',
     date: '2026-05-13',
     caption: 'Cramming for finals: good, better, best',
+    embeds: true,
     cover: cover('DYSyGdkPsde', 'Yonina pouring a can into a tumbler under the title “Cramming for finals edition: good, better, best”.'),
   },
   /*

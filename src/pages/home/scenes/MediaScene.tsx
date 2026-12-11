@@ -1,7 +1,8 @@
-import type { CSSProperties, MouseEvent } from 'react';
+import { Suspense, lazy, useCallback, useState, type CSSProperties, type MouseEvent } from 'react';
+import { createPortal } from 'react-dom';
 import { Link } from 'react-router';
 import { chapterById } from '../../../content/chapters';
-import { accountViews, contentPractice, featuredReels, reelUrl } from '../../../content/reels';
+import { accountViews, contentPractice, featuredReels, playsHere, reelUrl } from '../../../content/reels';
 import { Datum } from '../../../components/ui/Datum';
 import { formatDate } from '../../../lib/format';
 import { enterProps } from '../../../lib/journey';
@@ -10,30 +11,39 @@ import home from '../Home.module.css';
 import s from './MediaScene.module.css';
 
 /*
-  05 — UGC & Digital Media. Evidence of previous work as a User-Generated
-  Content creator: three real covers, fanned like cards in a hand. The datum
-  is the play-head: while the scene is pinned it runs along the scrubber, and
-  whichever cover it is passing comes to the front. Hover or focus brings any
-  cover forward; selecting it opens the post on Instagram. On a touch screen,
-  where there is no hover, the first tap brings a cover forward and the
-  second opens it. Nothing plays here.
+  UGC & Digital Media. Previous work as a User-Generated Content creator:
+  three real covers, fanned like cards in a hand. The datum is the play-head:
+  while the scene is pinned it runs along the scrubber, and whichever cover it
+  is passing comes to the front. Hover or focus brings any cover forward;
+  pressing it plays the video in the same viewer as /media (loaded on first
+  use). A reel Instagram only plays on its own site links there instead. On a
+  touch screen, where there is no hover, the first tap brings a cover forward
+  and the second plays it.
 */
+const ReelViewer = lazy(() => import('../../media/ReelViewer'));
 const FRAMES = featuredReels.slice(0, 3);
+/** The viewer steps through the same reels as /media (up to four) */
+const VIEWER_COUNT = Math.min(4, featuredReels.length);
 const pad = (n: number) => String(n).padStart(2, '0');
 const views = accountViews.value;
 const MIDDLE = Math.floor(FRAMES.length / 2);
 
-function tapToFront(e: MouseEvent<HTMLAnchorElement>) {
-  if (!window.matchMedia('(hover: none)').matches) return;
+/** On touch, the first tap only brings a cover forward. Returns true if it did. */
+function tapToFront(e: MouseEvent<HTMLElement>) {
+  if (!window.matchMedia('(hover: none)').matches) return false;
   const frame = e.currentTarget.closest<HTMLElement>('[data-frame]');
-  if (!frame || frame.hasAttribute('data-front')) return;
+  if (!frame || frame.hasAttribute('data-front')) return false;
   e.preventDefault();
   frame.parentElement?.querySelectorAll('[data-frame]').forEach((f) => f.toggleAttribute('data-front', f === frame));
   e.currentTarget.focus({ preventScroll: true });
+  return true;
 }
 
 export function MediaScene() {
   const chapter = chapterById('media');
+  const [open, setOpen] = useState<number | null>(null);
+  const close = useCallback(() => setOpen(null), []);
+  const step = useCallback((d: number) => setOpen((i) => (i === null ? i : (i + d + VIEWER_COUNT) % VIEWER_COUNT)), []);
   if (FRAMES.length === 0) return <MediaFallback />;
 
   return (
@@ -52,7 +62,7 @@ export function MediaScene() {
           </h2>
         ) : (
           <h2 id="media-title" className={`${s.headline} t-headline`}>
-            Stories in nine by sixteen.
+            Previous UGC work
           </h2>
         )}
         <p className={s.context}>{contentPractice.summary}</p>
@@ -74,29 +84,24 @@ export function MediaScene() {
               data-front={i === MIDDLE ? '' : undefined}
               style={{ '--i': i, '--n': FRAMES.length } as CSSProperties}
             >
-              <a
-                href={reelUrl(r)}
-                target="_blank"
-                rel="noreferrer"
-                className={s.link}
-                onClick={tapToFront}
-              >
-                <img
-                  src={r.cover.src}
-                  alt={r.cover.alt}
-                  width={r.cover.width}
-                  height={r.cover.height}
-                  loading="lazy"
-                  decoding="async"
-                  className={s.cover}
-                />
-                <span className={s.frameMeta} aria-hidden="true">
-                  <span>{pad(i + 1)}</span>
-                  <span>{formatDate(r.date, 'short')}</span>
-                  <span className={s.out}>↗</span>
-                </span>
-                <span className="visually-hidden">, opens on Instagram</span>
-              </a>
+              {playsHere(r) ? (
+                <button
+                  type="button"
+                  className={s.link}
+                  aria-haspopup="dialog"
+                  onClick={(e) => {
+                    if (!tapToFront(e)) setOpen(i);
+                  }}
+                >
+                  <Cover r={r} i={i} mark="▶" />
+                  <span className="visually-hidden">, play video</span>
+                </button>
+              ) : (
+                <a href={reelUrl(r)} target="_blank" rel="noreferrer" className={s.link} onClick={tapToFront}>
+                  <Cover r={r} i={i} mark="↗" />
+                  <span className="visually-hidden">, watch on Instagram</span>
+                </a>
+              )}
             </li>
           ))}
         </ul>
@@ -111,7 +116,35 @@ export function MediaScene() {
           </span>
         </div>
       </div>
+      {open !== null &&
+        createPortal(
+          <Suspense fallback={null}>
+            <ReelViewer index={open} onClose={close} onStep={step} />
+          </Suspense>,
+          document.body,
+        )}
     </div>
+  );
+}
+
+function Cover({ r, i, mark }: { r: (typeof FRAMES)[number]; i: number; mark: string }) {
+  return (
+    <>
+      <img
+        src={r.cover.src}
+        alt={r.cover.alt}
+        width={r.cover.width}
+        height={r.cover.height}
+        loading="lazy"
+        decoding="async"
+        className={s.cover}
+      />
+      <span className={s.frameMeta} aria-hidden="true">
+        <span>{pad(i + 1)}</span>
+        <span>{formatDate(r.date, 'short')}</span>
+        <span className={s.out}>{mark}</span>
+      </span>
+    </>
   );
 }
 
@@ -126,7 +159,7 @@ function MediaFallback() {
           <span>{chapter.title}</span>
         </p>
         <h2 id="media-title" className={`${s.headline} t-headline`}>
-          Stories in nine by sixteen.
+          Previous UGC work
         </h2>
         <p className={s.context}>{contentPractice.summary}</p>
         <a className="arrow-link" href={contentPractice.href} target="_blank" rel="noreferrer">

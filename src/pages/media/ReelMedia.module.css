@@ -1,0 +1,49 @@
+.video,
+.poster {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  background: #000;
+}
+
+/* The embed's own layout: a header, the video, then likes and a link. Its
+   width is the player's; its height comes from the embed (or this estimate). */
+.embed {
+  position: relative;
+  width: 100%;
+  background: #fff;
+}
+
+.frame {
+  display: block;
+  width: 100%;
+  height: calc(var(--embed-w, 22rem) * 1.25 + 13rem);
+  border: 0;
+}
+
+.loading {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.elsewhere {
+  position: relative;
+  height: 100%;
+}
+
+.out {
+  position: absolute;
+  left: 50%;
+  bottom: var(--space-5);
+  transform: translateX(-50%);
+  padding: 0.7rem 1.1rem;
+  border-radius: 999px;
+  background: rgb(10 10 12 / 0.82);
+  color: #fff;
+  white-space: nowrap;
+}

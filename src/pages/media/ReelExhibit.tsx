@@ -1,138 +1,64 @@
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
-import { accountViews, contentPractice, featuredReels, reelUrl } from '../../content/reels';
+import { useCallback, useState, type CSSProperties } from 'react';
+import { motion } from 'motion/react';
+import { accountViews, contentPractice, playsHere, reelUrl } from '../../content/reels';
 import type { Reel } from '../../content/types';
 import { formatDate } from '../../lib/format';
-import { useDialog } from '../../lib/useDialog';
+import ReelViewer, { viewerReels as items } from './ReelViewer';
 import s from './Reels.module.css';
 
 /*
-  Up to four covers, hung at staggered heights. Selecting one grows it into a
-  viewer (shared element) with its caption and a link to the original post.
-  Covers are local files; nothing is requested from Instagram until a visitor
-  follows a link, and nothing plays on the page.
+  Up to four covers, hung at staggered heights, each marked Play. Pressing
+  one opens the viewer with the video playing (one click from cover to
+  video). A reel Instagram will only play on its own site is marked so, and
+  its cover links there directly. Nothing is requested from Instagram until
+  a visitor presses play.
 */
-
 const spring = { type: 'spring', stiffness: 240, damping: 30 } as const;
-const items = featuredReels.slice(0, 4);
 const pad = (n: number) => String(n).padStart(2, '0');
 
-function Viewer({ index, onClose, onStep }: { index: number; onClose: () => void; onStep: (d: number) => void }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const r = items[index]!;
-  useDialog(true, ref, onClose);
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'ArrowRight') onStep(1);
-      if (e.key === 'ArrowLeft') onStep(-1);
-    };
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, [onStep]);
-
-  return (
-    <div ref={ref} className={s.viewer} role="dialog" aria-modal="true" aria-label={r.caption} data-theme="screen">
-      <motion.div className={s.backdrop} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} />
+function Cover({ r, i, hidden, onOpen }: { r: Reel; i: number; hidden: boolean; onOpen: () => void }) {
+  const here = playsHere(r);
+  const image = (
+    <>
       <motion.img
-        key={r.id}
         layoutId={`reel-${r.id}`}
         transition={spring}
         src={r.cover.src}
         alt={r.cover.alt}
-        className={s.viewerCover}
+        width={r.cover.width}
+        height={r.cover.height}
+        loading="lazy"
+        decoding="async"
+        className={s.img}
+        style={{ visibility: hidden ? 'hidden' : 'visible' }}
       />
-      <motion.div
-        className={s.viewerText}
-        initial={{ opacity: 0, x: 16 }}
-        animate={{ opacity: 1, x: 0, transition: { delay: 0.12 } }}
-        exit={{ opacity: 0 }}
-      >
-        <p className="t-label mute">
-          {pad(index + 1)} / {pad(items.length)} · {formatDate(r.date)}
-        </p>
-        <p className={s.viewerCaption}>{r.caption}</p>
-        <dl className={s.details}>
-          <div>
-            <dt className="t-label mute">Format</dt>
-            <dd>Instagram {r.kind === 'reel' ? 'reel' : 'post'}</dd>
-          </div>
-          {r.context?.brand && (
-            <div>
-              <dt className="t-label mute">Made for</dt>
-              <dd>{r.context.brand}</dd>
-            </div>
-          )}
-          {r.context?.contribution && (
-            <div>
-              <dt className="t-label mute">My part</dt>
-              <dd>{r.context.contribution}</dd>
-            </div>
-          )}
-          {r.context?.views !== undefined && (
-            <div>
-              <dt className="t-label mute">Views</dt>
-              <dd>
-                {r.context.views.toLocaleString('en-CA')}
-                {r.context.viewsAsOf && <span className="mute"> · {formatDate(r.context.viewsAsOf, 'short')}</span>}
-              </dd>
-            </div>
-          )}
-        </dl>
-        <a href={reelUrl(r)} target="_blank" rel="noreferrer" className="arrow-link">
-          {r.kind === 'reel' ? 'Watch on Instagram' : 'Open on Instagram'}
-          <span className="arrow" data-dir="up-right" aria-hidden="true">
-            ↗
-          </span>
-        </a>
-        <div className={s.viewerNav}>
-          {items.length > 1 && (
-            <>
-              <button type="button" className="arrow-link" onClick={() => onStep(-1)}>
-                <span className="arrow" data-dir="left" aria-hidden="true">
-                  ←
-                </span>
-                Previous
-              </button>
-              <button type="button" className="arrow-link" onClick={() => onStep(1)}>
-                Next
-                <span className="arrow" aria-hidden="true">
-                  →
-                </span>
-              </button>
-            </>
-          )}
-          <button type="button" className="arrow-link" onClick={onClose} data-autofocus="">
-            Close
-            <span className="arrow" aria-hidden="true">
-              ×
-            </span>
-          </button>
-        </div>
-      </motion.div>
-    </div>
+      <span className={s.badge} aria-hidden="true">
+        {here ? (
+          <>
+            <span className={s.playIcon} /> Play
+          </>
+        ) : (
+          'Instagram ↗'
+        )}
+      </span>
+    </>
   );
-}
-
-function Cover({ r, i, hidden, onOpen }: { r: Reel; i: number; hidden: boolean; onOpen: () => void }) {
   return (
     <li className={s.item} style={{ '--i': i } as CSSProperties}>
-      <button type="button" className={s.cover} onClick={onOpen} aria-haspopup="dialog">
-        <motion.img
-          layoutId={`reel-${r.id}`}
-          transition={spring}
-          src={r.cover.src}
-          alt={r.cover.alt}
-          width={r.cover.width}
-          height={r.cover.height}
-          loading="lazy"
-          decoding="async"
-          className={s.img}
-          style={{ visibility: hidden ? 'hidden' : 'visible' }}
-        />
-      </button>
-      <p className={s.meta} aria-hidden="true">
-        <span>{pad(i + 1)}</span>
+      {here ? (
+        <button type="button" className={s.cover} onClick={onOpen} aria-haspopup="dialog">
+          {image}
+          <span className="visually-hidden">Play video</span>
+        </button>
+      ) : (
+        <a href={reelUrl(r)} target="_blank" rel="noreferrer" className={s.cover}>
+          {image}
+          <span className="visually-hidden">Watch on Instagram (opens in a new tab)</span>
+        </a>
+      )}
+      <p className={s.meta}>
+        <span aria-hidden="true">{pad(i + 1)}</span>
+        <span className={s.caption}>{r.caption}</span>
         <span>{formatDate(r.date, 'short')}</span>
       </p>
     </li>
@@ -178,7 +104,7 @@ export function ReelExhibit() {
         <span className="soft">{contentPractice.also}</span>
       </p>
 
-      <AnimatePresence>{open !== null && <Viewer index={open} onClose={close} onStep={step} />}</AnimatePresence>
+      <ReelViewer index={open} onClose={close} onStep={step} />
     </div>
   );
 }

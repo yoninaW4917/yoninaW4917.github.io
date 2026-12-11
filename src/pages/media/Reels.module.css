@@ -56,6 +56,7 @@
 }
 
 .cover {
+  position: relative;
   display: block;
   width: 100%;
   border-radius: 14px;
@@ -67,7 +68,48 @@
   transition:
     transform var(--dur-3) var(--ease-out),
     outline-color var(--dur-2);
-  cursor: zoom-in;
+  cursor: pointer;
+}
+
+/* What pressing the cover does, said on the cover itself. */
+.badge {
+  position: absolute;
+  left: var(--space-3);
+  bottom: var(--space-3);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.45rem 0.8rem;
+  border-radius: 999px;
+  background: rgb(10 10 12 / 0.78);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background-color var(--dur-2);
+}
+
+.cover:hover .badge,
+.cover:focus-visible .badge {
+  background: var(--accent);
+}
+
+.playIcon {
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 5px 0 5px 8px;
+  border-color: transparent transparent transparent currentColor;
+}
+
+.caption {
+  flex: 1;
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--font-sans);
+  font-size: var(--step--1);
+  color: var(--fg-soft);
 }
 
 .cover:hover,
@@ -91,6 +133,8 @@
 
 .meta {
   display: flex;
+  gap: var(--space-3);
+  align-items: baseline;
   justify-content: space-between;
   font-family: var(--font-mono);
   font-size: var(--step--2);
@@ -130,13 +174,27 @@
   background: rgb(8 8 9 / 0.94);
 }
 
-.viewerCover {
+/* The player. A video is 9:16 at most 86% of the screen's height; the
+   Instagram embed sets its own height at a fixed width. */
+.stage {
   position: relative;
-  height: min(86svh, 56rem);
-  width: auto;
-  aspect-ratio: 9 / 16;
-  object-fit: cover;
+  overflow: hidden;
   border-radius: 16px;
+  background: #000;
+}
+
+.stage[data-mode='video'],
+.stage[data-mode='instagram'] {
+  height: min(86svh, 56rem);
+  aspect-ratio: 9 / 16;
+}
+
+.stage[data-mode='embed'] {
+  --embed-w: min(24rem, calc(100vw - 2 * var(--gutter)));
+  width: var(--embed-w);
+  max-height: calc(100svh - 2 * var(--space-6));
+  overflow-y: auto;
+  border-radius: 8px;
 }
 
 .viewerText {
@@ -232,11 +290,16 @@
     padding: var(--space-5) var(--gutter);
   }
 
-  .viewerCover {
+  .stage[data-mode='video'],
+  .stage[data-mode='instagram'] {
     height: auto;
     max-height: 100%;
     max-width: 100%;
     min-height: 0;
+  }
+
+  .stage[data-mode='embed'] {
+    max-height: 100%;
   }
 
   .viewerText {

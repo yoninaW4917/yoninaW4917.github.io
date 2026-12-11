@@ -145,6 +145,16 @@ export type Reel = {
   caption: string;
   cover: MediaAsset & { src: string };
   /**
+   * How the video plays on the site, best first:
+   * - `video`: your own export, /media/reels/<shortcode>.mp4. Plays in a
+   *   native player on the site. Set it once the file is in public/media/reels.
+   * - `embeds: true`: Instagram's official embed plays it in the page.
+   * - otherwise the cover links to Instagram. Instagram plays reels that use
+   *   licensed music only on Instagram, so their embeds cannot play here.
+   */
+  video?: string;
+  embeds: boolean;
+  /**
    * Optional, verified context shown in the viewer. Leave a field out rather
    * than guess: nothing here is displayed unless it is set.
    */
