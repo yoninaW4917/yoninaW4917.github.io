@@ -372,8 +372,22 @@ export const achievements: Achievement[] = [
   },
 ];
 
-/** Featured stories with longer narratives on the Achievements page. */
-export const featuredIds = ['debate-team-founder', 'ncwit-national-2026', 'scouting-division', 'music-for-healing'];
+/**
+  The strongest distinctions, listed first on the Achievements page:
+  competitive results, national recognition and scholarships.
+*/
+export const distinctionIds = [
+  'ncwit-national-2026',
+  'richard-garnett',
+  'uoft-deans-merit',
+  'amc12-2023',
+  'amc10-2022',
+  'seed-canada-cup',
+  'rcm-10',
+];
+
+/** Things I founded or ran, with the longer account shown in full. */
+export const featuredIds = ['debate-team-founder', 'scouting-division', 'tedx-organizer', 'music-for-healing'];
 
 export const yearOf = (a: Achievement) => Number(a.date.slice(0, 4));
 

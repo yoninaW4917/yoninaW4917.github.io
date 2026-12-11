@@ -2,6 +2,40 @@
   min-height: 100svh;
 }
 
+/* ——— Distinctions: a ruled list, the title carrying the weight ————— */
+.distinctions {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--fg);
+}
+
+.distinction {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: 0.3rem var(--space-5);
+  align-items: baseline;
+  padding-block: var(--space-4);
+  border-bottom: 1px solid var(--line);
+}
+
+.distinctionDate {
+  grid-row: 1 / span 2;
+  color: var(--accent-text);
+}
+
+.distinctionTitle {
+  font-family: var(--font-serif);
+  font-size: var(--step-2);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.distinctionIssuer {
+  font-size: var(--step--1);
+}
+
 /* ——— Featured stories ——————————————————————————————————————————— */
 .featured {
   list-style: none;
@@ -22,15 +56,6 @@
 
 .story:nth-child(even) {
   margin-top: var(--space-8);
-}
-
-.storyNum {
-  font-family: var(--font-serif);
-  font-weight: 300;
-  font-size: var(--step-4);
-  line-height: 0.9;
-  letter-spacing: -0.04em;
-  color: var(--accent-text);
 }
 
 .storyTitle {
@@ -107,5 +132,15 @@
   /* The chart needs width to be legible; small screens get the register only */
   .chartWrap {
     display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .distinction {
+    grid-template-columns: 1fr;
+  }
+
+  .distinctionDate {
+    grid-row: auto;
   }
 }
