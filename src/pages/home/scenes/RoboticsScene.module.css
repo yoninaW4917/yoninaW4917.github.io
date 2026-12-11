@@ -22,7 +22,7 @@
 }
 
 .text {
-  grid-column: 1 / span 4;
+  grid-column: 1 / span 5;
   display: grid;
   gap: var(--space-5);
   align-content: center;
@@ -32,41 +32,68 @@
   font-size: clamp(2rem, 1.3rem + 2.5vw, 3.7rem);
 }
 
-.stats {
+.role {
+  margin-top: calc(var(--space-3) * -1);
+  max-width: 34ch;
+  color: var(--fg-soft);
+}
+
+/* The record: one result set large, then a ruled list. Team results and my
+   own work carry different notes, so they are never confused. */
+.record {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-4) var(--space-5);
+  gap: var(--space-4);
   border-top: 1px solid var(--line-strong);
   padding-top: var(--space-4);
 }
 
-.stats dd {
+.lead {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.leadTitle {
+  font-family: var(--font-serif);
+  font-size: var(--step-2);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  max-width: 22ch;
+}
+
+.recordList {
+  display: grid;
   margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recordList li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-4);
+  padding-block: 0.45rem;
+  border-top: 1px solid var(--line);
   font-size: var(--step--1);
   line-height: 1.35;
-  display: grid;
 }
 
-.statValue {
-  font-family: var(--font-serif);
-  font-size: var(--step-3);
-  line-height: 1;
-  letter-spacing: -0.02em;
-  margin-bottom: 0.3rem;
-}
-
-.statNote {
+.note {
+  flex: none;
   font-family: var(--font-mono);
   font-size: var(--step--2);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--fg-mute);
-  margin-top: 0.15rem;
+}
+
+.note[data-mine] {
+  color: var(--accent-text);
 }
 
 /* ——— The drawing ———————————————————————————————————————————————— */
 .drawing {
-  grid-column: 6 / span 7;
+  grid-column: 7 / span 6;
 }
 
 .frame {
@@ -281,17 +308,8 @@
     grid-column: 1 / -1;
   }
 
-  .stats {
-    grid-template-columns: repeat(4, auto);
-    gap: var(--space-3);
-  }
-
-  .statValue {
-    font-size: var(--step-2);
-  }
-
-  .statNote {
-    display: none;
+  .leadTitle {
+    font-size: var(--step-1);
   }
 
   .diagram,
@@ -356,12 +374,14 @@
 }
 
 @media (max-width: 600px) {
-  .stats {
-    grid-template-columns: 1fr 1fr;
+  .recordList li {
+    padding-block: 0.3rem;
+    font-size: var(--step--2);
   }
 
-  .stats dd {
-    font-size: var(--step--2);
+  /* The title block in the drawing names the role on larger screens. */
+  .role {
+    display: none;
   }
 
   .list {

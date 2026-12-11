@@ -3,8 +3,9 @@ import { formatDate } from '../../lib/format';
 import s from './Documents.module.css';
 
 /*
-  The two documents, presented as drawing sheets. When a real cover image is
-  added (see content/robotics.ts) it replaces the generated sheet.
+  The two documents, presented as drawing sheets that open the document
+  itself. The sheet leads with my role; the page count is small print. When a
+  real cover image is added (see content/robotics.ts) it replaces the sheet.
 */
 
 function Sheet({ d }: { d: RoboticsDocument }) {
@@ -16,13 +17,10 @@ function Sheet({ d }: { d: RoboticsDocument }) {
       <span className={s.sheetCode}>{d.code}</span>
       <span className={s.sheetTitle}>{d.title}</span>
       <span className={s.sheetRule} />
-      <span className={s.sheetPages}>
-        {d.pages}
-        <small>pp.</small>
-      </span>
+      <span className={s.sheetRole}>{d.role.split(':')[0]}</span>
       <span className={s.sheetBlock}>
         <span>FRC 5409</span>
-        <span>{d.kind}</span>
+        <span>{d.pages} pp.</span>
         <span>{formatDate(d.published, 'short')}</span>
       </span>
     </div>
@@ -35,53 +33,14 @@ export function Documents() {
       <ul role="list" className={s.docs}>
         {documents.map((d) => (
           <li key={d.id} className={s.doc}>
-            <Sheet d={d} />
+            <a href={d.document.href} target="_blank" rel="noreferrer" className={s.sheetLink} tabIndex={-1} aria-hidden="true">
+              <Sheet d={d} />
+            </a>
             <div className={s.body}>
               <p className="t-label soft">
                 <span className={s.code}>{d.code}</span> · {d.kind}
               </p>
               <h3 className={s.title}>{d.title}</h3>
-              <dl className={s.facts}>
-                <div>
-                  <dt className="t-label mute">Role</dt>
-                  <dd>{d.role}</dd>
-                </div>
-                <div>
-                  <dt className="t-label mute">Length</dt>
-                  <dd>{d.pages} pages</dd>
-                </div>
-                <div>
-                  <dt className="t-label mute">Published</dt>
-                  <dd>{formatDate(d.published)}</dd>
-                </div>
-                <div>
-                  <dt className="t-label mute">Forum views</dt>
-                  <dd>
-                    {d.views} <span className="mute">as of {d.viewsAsOf}</span>
-                  </dd>
-                </div>
-              </dl>
-              <p className={s.summary}>{d.summary}</p>
-
-              <details className={s.contents}>
-                <summary className="t-label">
-                  <span>Contents</span>
-                  <span className="mute">{d.contents.length} sections listed</span>
-                </summary>
-                <ol>
-                  {d.contents.map((c) => (
-                    <li key={c}>{c}</li>
-                  ))}
-                </ol>
-              </details>
-
-              {d.reception && (
-                <p className={s.reception}>
-                  <span className="t-label mute">On the forum</span>
-                  {d.reception}
-                </p>
-              )}
-
               <div className={s.links}>
                 <a href={d.document.href} target="_blank" rel="noreferrer" className="arrow-link">
                   {d.document.label}
@@ -104,6 +63,44 @@ export function Documents() {
                   </a>
                 )}
               </div>
+              <dl className={s.facts}>
+                <div>
+                  <dt className="t-label mute">Role</dt>
+                  <dd>{d.role}</dd>
+                </div>
+                <div>
+                  <dt className="t-label mute">Length</dt>
+                  <dd>{d.pages} pages</dd>
+                </div>
+                <div>
+                  <dt className="t-label mute">Published</dt>
+                  <dd>{formatDate(d.published)}</dd>
+                </div>
+                <div>
+                  <dt className="t-label mute">Forum views</dt>
+                  <dd>
+                    {d.views} <span className="mute">as of {d.viewsAsOf}</span>
+                  </dd>
+                </div>
+              </dl>
+              <p className={s.summary}>{d.summary}</p>
+
+              <div className={s.contents}>
+                <p className="t-label mute">Covers</p>
+                <ul role="list">
+                  {d.contents.map((c) => (
+                    <li key={c}>{c}</li>
+                  ))}
+                </ul>
+              </div>
+
+              {d.reception && (
+                <p className={s.reception}>
+                  <span className="t-label mute">On the forum</span>
+                  {d.reception}
+                </p>
+              )}
+
             </div>
           </li>
         ))}

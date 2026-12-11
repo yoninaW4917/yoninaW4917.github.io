@@ -56,21 +56,13 @@
   background: var(--fg-soft);
 }
 
-.sheetPages {
+.sheetRole {
   align-self: end;
   font-family: var(--font-serif);
   font-weight: 300;
-  font-size: var(--step-5);
-  line-height: 0.85;
-  letter-spacing: -0.04em;
-}
-
-.sheetPages small {
-  margin-left: 0.15em;
-  font-family: var(--font-mono);
-  font-size: var(--step--1);
-  letter-spacing: 0.06em;
-  color: var(--fg-soft);
+  font-size: var(--step-3);
+  line-height: 1;
+  letter-spacing: -0.02em;
 }
 
 .sheetBlock {
@@ -129,39 +121,32 @@
 }
 
 .contents {
-  border: 1px solid var(--line);
+  display: grid;
+  gap: var(--space-2);
 }
 
-.contents summary {
+.contents ul {
   display: flex;
-  justify-content: space-between;
-  gap: var(--space-4);
-  padding: var(--space-3) var(--space-4);
-  cursor: pointer;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
   list-style: none;
 }
 
-.contents summary::-webkit-details-marker {
-  display: none;
-}
-
-.contents summary span:first-child::before {
-  content: '+';
-  display: inline-block;
-  width: 1.2em;
-  color: var(--accent-text);
-}
-
-.contents[open] summary span:first-child::before {
-  content: '−';
-}
-
-.contents ol {
-  margin: 0;
-  padding: 0 var(--space-4) var(--space-4) calc(var(--space-4) + 1.4em);
-  display: grid;
-  gap: var(--space-2);
+.contents li {
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--line);
   font-size: var(--step--1);
+}
+
+.sheetLink {
+  display: block;
+  transition: transform var(--dur-2) var(--ease-out);
+}
+
+.sheetLink:hover {
+  transform: translateY(-4px);
 }
 
 .reception {

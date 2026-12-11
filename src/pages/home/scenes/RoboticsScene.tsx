@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 import { chapterById } from '../../../content/chapters';
-import { robotics, titleBlock } from '../../../content/robotics';
+import { robotics, teamResults, titleBlock } from '../../../content/robotics';
 import { Datum } from '../../../components/ui/Datum';
 import { enterProps } from '../../../lib/journey';
 import type { HoldBuilder } from '../choreography';
@@ -8,7 +8,7 @@ import home from '../Home.module.css';
 import s from './RoboticsScene.module.css';
 
 /*
-  04 — Robotics. The room is a technical drawing. The datum becomes datum A,
+  Robotics. The room is a technical drawing. The datum becomes datum A,
   the reference every dimension is measured from. While pinned, the scouting
   cycle is drafted stage by stage.
 */
@@ -22,11 +22,15 @@ const BOX = { w: 142, h: 76, y: 150, x0: 70, gap: 46 };
 const bx = (i: number) => BOX.x0 + i * (BOX.w + BOX.gap);
 const CY = BOX.y + BOX.h / 2;
 
-const STATS = [
-  { v: '37 pp.', k: 'Scouting & strategy guide', d: 'Author' },
-  { v: '48 pp.', k: 'Team handbook', d: 'Co-author' },
-  { v: '2nd', k: 'Worldwide, trap notes scored', d: '2024 · team' },
-  { v: '3×', k: 'World Championship qualifier', d: '2023–25 · team' },
+/*
+  The text column leads with the strongest result, then what I did myself.
+  Team results say so; nothing here is a bare number.
+*/
+const [lead, ...otherResults] = teamResults;
+const MINE = [
+  { what: 'Scouting & strategy division', who: 'Founder' },
+  { what: 'Scouting & Strategy Guide', who: 'Author' },
+  { what: '5409 Student Handbook', who: 'Co-author' },
 ];
 
 export function RoboticsScene() {
@@ -44,17 +48,34 @@ export function RoboticsScene() {
         <h2 id="robotics-title" className={`${s.headline} t-headline`}>
           {robotics.headline}
         </h2>
-        <dl className={s.stats}>
-          {STATS.map((st) => (
-            <div key={st.k} data-stat="">
-              <dt className={s.statValue}>{st.v}</dt>
-              <dd>
-                {st.k}
-                <span className={s.statNote}>{st.d}</span>
-              </dd>
-            </div>
-          ))}
-        </dl>
+        <p className={s.role}>Scouting & strategy lead and programming co-lead, {robotics.period.replace(' – ', '–')}</p>
+
+        <div className={s.record}>
+          {lead && (
+            <p className={s.lead} data-stat="">
+              <span className={s.leadTitle}>{lead.title}</span>
+              <span className={s.note}>
+                {lead.detail} · Team result
+              </span>
+            </p>
+          )}
+          <ul role="list" className={s.recordList}>
+            {otherResults.map((r) => (
+              <li key={r.id} data-stat="">
+                <span>{r.short}</span>
+                <span className={s.note}>{r.detail.replace(' and ', ', ').replace(' season', '')} · Team</span>
+              </li>
+            ))}
+            {MINE.map((m) => (
+              <li key={m.what} data-stat="">
+                <span>{m.what}</span>
+                <span className={s.note} data-mine="">
+                  {m.who}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
         <Link to={chapter.route} {...enterProps(chapter.id)} className={`${home.cta} arrow-link`}>
           {chapter.routeLabel}
           <span className="arrow" aria-hidden="true">

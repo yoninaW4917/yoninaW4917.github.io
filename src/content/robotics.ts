@@ -13,9 +13,9 @@ export const robotics = {
   roles: ['Scouting/Strategy Lead', 'Programming Co-Lead'],
   period: '2022 – 2026',
   periodNote: 'Four seasons, two roles',
-  headline: 'The scouting system behind the strategy.',
+  headline: 'FRC Team 5409 Chargers',
   /** Shown under the headline */
-  lede: 'Four seasons on FRC Team 5409: scouting and strategy lead, programming co-lead.',
+  lede: 'Scouting & strategy lead and programming co-lead for four seasons, 2022–2026. I founded the team’s scouting division, wrote its scouting and strategy guide, and programmed the robot’s scoring mechanisms.',
   /** Longer form, kept for reference */
   intro:
     'For four seasons I held two roles on FRC Team 5409: leading scouting and strategy, and co-leading programming. I founded the scouting division, designed how it collected and analysed match data, and wrote it all down so the next leads, and other teams, could pick it up.',
@@ -41,59 +41,106 @@ export const workflow = [
     id: 'train',
     code: 'S1',
     name: 'Recruit & train',
-    detail:
-      'I founded the division from scratch, then recruited and trained a five-member student scouting team.',
+    detail: 'I founded the division, then recruited and trained a five-member student scouting team.',
   },
   {
     id: 'collect',
     code: 'S2',
     name: 'Collect',
     detail:
-      'Scouts record every match through the team’s web-based scouting app. Quantitative counts sit alongside qualitative notes on how a robot actually plays.',
+      'Scouts recorded every match in the team’s web-based scouting app: counts, alongside written notes on how each robot actually played.',
   },
   {
     id: 'flow',
     code: 'S3',
     name: 'Manage the flow',
-    detail:
-      'At events I managed the data flow from the scouts’ records to the people analysing them.',
+    detail: 'At events I managed the flow of data from the scouts’ records to the people analysing them.',
   },
   {
     id: 'analyse',
     code: 'S4',
     name: 'Analyse live',
-    detail:
-      'Analysis runs in real time during the event itself, not after it.',
+    detail: 'Analysis ran during the event, not after it.',
   },
   {
     id: 'strategy',
     code: 'S5',
     name: 'Match strategy',
-    detail:
-      'The analysis informs match strategy.',
+    detail: 'The analysis informed the strategy for each match.',
   },
   {
     id: 'picklist',
     code: 'S6',
     name: 'Alliance selection',
     detail:
-      'For playoff alliance decisions, qualitative notes are cross-checked against the quantitative data, then discussed with the team before selection.',
+      'Before playoff alliance selection, the written notes were checked against the numbers, then discussed with the team.',
   },
   {
     id: 'document',
     code: 'S7',
     name: 'Document',
     detail:
-      'The whole system is written into a 37-page guide so future leads have a starting point, and shared publicly so rookie and small teams can build their own.',
+      'I wrote the system into a guide so future leads had a starting point, and published it so rookie and small teams could build their own.',
   },
 ] as const;
 
-export const programming = {
-  headline: 'Programming the scoring mechanisms',
-  body:
-    'As Programming Co-Lead I led subsystem planning and the technical ramp-up for robot programming. I programmed the scoring mechanisms that helped Team 5409 rank 2nd worldwide for trap notes scored in the 2024 season.',
-  figure: { value: '2nd', label: 'worldwide for trap notes scored, 2024 season (team ranking)' },
-};
+/*
+  What the team achieved together. Credited to FRC Team 5409; shown as team
+  results everywhere on the site. Sources: résumé; The Blue Alliance.
+*/
+export const teamResults: { id: string; title: string; short: string; detail: string }[] = [
+  {
+    id: 'worlds',
+    title: 'Qualified for the FIRST World Championship',
+    short: 'FIRST World Championship qualifier',
+    detail: '2023, 2024 and 2025',
+  },
+  {
+    id: 'trap',
+    title: '2nd worldwide in trap notes scored',
+    short: '2nd worldwide, trap notes',
+    detail: '2024 season',
+  },
+  {
+    id: 'ontario',
+    title: 'Ontario Provincial Championship division finalist',
+    short: 'Ontario provincial division finalist',
+    detail: '2024 and 2025',
+  },
+];
+
+/*
+  What I did myself, from the résumé and the Chief Delphi threads. Each line
+  states the contribution; the documents are covered in full below.
+*/
+export const contributions = [
+  {
+    id: 'scouting',
+    role: 'Founder and lead, Scouting & Strategy',
+    period: '2022 – 2026',
+    detail:
+      'Started the team’s scouting division, recruited and trained five scouts, and designed the data system the team used for match strategy and playoff alliance selection.',
+  },
+  {
+    id: 'programming',
+    role: 'Programming co-lead',
+    period: '2022 – 2026',
+    detail:
+      'Led subsystem planning and the technical ramp-up for new programmers. I programmed the scoring mechanisms behind the team’s 2024 trap result.',
+  },
+  {
+    id: 'guide',
+    role: 'Author, Scouting & Strategy Guide',
+    period: '2025',
+    detail: 'The team’s scouting procedure, published on Chief Delphi for other teams to adapt.',
+  },
+  {
+    id: 'handbook',
+    role: 'Co-author, 5409 Student Handbook',
+    period: '2025',
+    detail: 'Wrote the scouting, programming and future pathways sections of the handbook new members start with.',
+  },
+];
 
 export type RoboticsDocument = {
   id: string;
@@ -175,12 +222,6 @@ export const documents: RoboticsDocument[] = [
     cover: null,
     pdf: null,
   },
-];
-
-export const teamResults = [
-  { value: '3×', label: 'FIRST World Championship qualifier', detail: '2023, 2024, 2025' },
-  { value: '2×', label: 'Ontario Provincial Championship division finalist', detail: '2024, 2025' },
-  { value: '2nd', label: 'worldwide in trap notes scored', detail: '2024 season' },
 ];
 
 /*

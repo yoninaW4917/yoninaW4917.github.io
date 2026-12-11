@@ -1,4 +1,4 @@
-import { programming, robotics, scoutingDataset, teamResults, titleBlock } from '../../content/robotics';
+import { contributions, robotics, scoutingDataset, teamResults, titleBlock } from '../../content/robotics';
 import { PageHero } from '../../components/ui/PageHero';
 import { Section } from '../../components/ui/Section';
 import { Reveal } from '../../components/ui/Reveal';
@@ -20,7 +20,6 @@ export default function RoboticsPage() {
       <div className={s.grid} aria-hidden="true" />
       <PageHero
         chapterId="robotics"
-        kicker={`Robotics & Engineering · ${robotics.team}`}
         title={robotics.headline}
         lede={<p>{robotics.lede}</p>}
       >
@@ -34,59 +33,20 @@ export default function RoboticsPage() {
         </dl>
       </PageHero>
 
-      <Section
-        id="workflow"
-        index="01"
-        label="The scouting cycle"
-        title="From the stands to the alliance pick."
-      >
-        <Workflow />
-      </Section>
-
-      {scoutingDataset && (
-        <Section id="data" index="01b" label="Scouting data" title={`What the data looked like at ${scoutingDataset.event}.`}>
-          <div className="wrap">
-            <ScoutingChart data={scoutingDataset} />
-          </div>
-        </Section>
-      )}
-
-      <Section id="programming" index="02" label="Programming" title={programming.headline}>
-        <div className={`${s.programming} wrap`}>
-          <Reveal className={s.bigFigure}>
-            <span className={s.figureValue}>{programming.figure.value}</span>
-            <span className={`${s.figureLabel} t-label`}>{programming.figure.label}</span>
-          </Reveal>
-          <p className={s.programmingText}>{programming.body}</p>
-        </div>
-      </Section>
-
-      <Section
-        id="documents"
-        index="03"
-        label="Documentation"
-        title="Written down so the next lead could start from page one."
-        intro={<p>My writing for the team, public on Chief Delphi, the FIRST forum. Views as of December 2026.</p>}
-      >
-        <Documents />
-      </Section>
-
-      <Section id="results" index="04" label="Team results" title="What the team did together.">
-        <div className="wrap">
-          <ul role="list" className={s.results}>
-            {teamResults.map((r, i) => (
-              <Reveal as="li" key={r.label} delay={i * 90} className={s.result}>
-                <span className={s.resultValue}>{r.value}</span>
-                <span className={s.resultLabel}>{r.label}</span>
-                <span className="t-label mute">{r.detail}</span>
-              </Reveal>
-            ))}
-          </ul>
-          <div className={s.credit}>
-            <p className="t-label mute">Acknowledgement</p>
-            <p>
-              Five trained scouts worked every match; the drive team, programmers and mentors of FRC Team{' '}
-              {robotics.team.replace(/\D/g, '')} {robotics.teamName} acted on it.
+      <Section id="record" index="01" label="Results & role" title="What the team achieved, and what I did">
+        <div className={`${s.record} wrap`}>
+          <div>
+            <h3 className={`${s.colHead} t-label`}>Team results</h3>
+            <ul role="list" className={s.results}>
+              {teamResults.map((r, i) => (
+                <Reveal as="li" key={r.id} delay={i * 90} className={s.result}>
+                  <span className={s.resultTitle}>{r.title}</span>
+                  <span className="t-label mute">{r.detail}</span>
+                </Reveal>
+              ))}
+            </ul>
+            <p className={`${s.colNote} t-small mute`}>
+              Credited to the whole team: scouts, drive team, programmers, builders and mentors.
             </p>
             <a href={robotics.blueAlliance.href} target="_blank" rel="noreferrer" className="arrow-link">
               {robotics.blueAlliance.label}
@@ -95,8 +55,44 @@ export default function RoboticsPage() {
               </span>
             </a>
           </div>
+          <div>
+            <h3 className={`${s.colHead} t-label`}>My contributions</h3>
+            <ul role="list" className={s.mine}>
+              {contributions.map((c, i) => (
+                <Reveal as="li" key={c.id} delay={i * 90} className={s.contribution}>
+                  <span className={s.contributionRole}>
+                    {c.role}
+                    <span className="t-label mute">{c.period}</span>
+                  </span>
+                  <span className={s.contributionText}>{c.detail}</span>
+                </Reveal>
+              ))}
+            </ul>
+          </div>
         </div>
       </Section>
+
+      <Section
+        id="documents"
+        index="02"
+        label="Documents"
+        title="The scouting guide and the team handbook"
+        intro={<p>Both are public on Chief Delphi, the FIRST forum, and open in Google Docs.</p>}
+      >
+        <Documents />
+      </Section>
+
+      <Section id="workflow" index="03" label="Scouting system" title="How scouting ran at each event">
+        <Workflow />
+      </Section>
+
+      {scoutingDataset && (
+        <Section id="data" index="04" label="Scouting data" title={`Scouting data from ${scoutingDataset.event}`}>
+          <div className="wrap">
+            <ScoutingChart data={scoutingDataset} />
+          </div>
+        </Section>
+      )}
 
       <ExhibitionEnd chapter="robotics" />
       <CursorReadout />
