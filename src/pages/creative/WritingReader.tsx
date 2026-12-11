@@ -10,22 +10,15 @@ import { Datum } from '../../components/ui/Datum';
 import { RevealLines } from '../../components/ui/RevealLines';
 import NotFound from '../NotFound';
 import { Motif } from './Motif';
+import { paragraphsOf } from './essayText';
 import s from './WritingReader.module.css';
 
 /*
-  The reading view. Text comes from src/content/essays/<slug>.md exactly as
-  written: paragraphs split on blank lines, nothing else parsed. The page is
+  The reading view, without distractions. Text comes from
+  src/content/essays/<slug>.md exactly as written (see essayText.ts). The page is
   deliberately bare: a title, the text, a thin progress line with the datum at
   its head, and a way on to the next piece.
 */
-const texts = import.meta.glob<string>('../../content/essays/*.md', { query: '?raw', import: 'default', eager: true });
-const textOf = (slug: string) => texts[`../../content/essays/${slug}.md`];
-const paragraphs = (raw: string) =>
-  raw
-    .replace(/\r\n/g, '\n')
-    .split(/\n\s*\n/)
-    .map((p) => p.trim())
-    .filter(Boolean);
 
 export default function WritingReader() {
   const { slug = '' } = useParams();
@@ -77,8 +70,7 @@ function Reader({ entry }: { entry: WritingEntry }) {
   useMarkVisited('expression');
   const up = useReturnTo('/creative#writing', 'studio');
   const bodyRef = useRef<HTMLDivElement>(null);
-  const raw = textOf(entry.slug);
-  const body = raw ? paragraphs(raw) : [];
+  const body = paragraphsOf(entry.slug);
 
   const series = writing.filter((w) => w.collection === entry.collection);
   const next = series.length > 1 ? series[(series.findIndex((w) => w.slug === entry.slug) + 1) % series.length] : null;
@@ -144,7 +136,7 @@ function Reader({ entry }: { entry: WritingEntry }) {
             <span className="arrow" data-dir="left" aria-hidden="true">
               ←
             </span>
-            Back to the studio
+            Back to the essays
           </Link>
         </nav>
       </article>

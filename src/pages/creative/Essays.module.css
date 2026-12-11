@@ -1,0 +1,154 @@
+/* A printed essay: a contents column, and the text set for reading. */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(12rem, 3fr) minmax(0, 7fr);
+  gap: var(--space-8);
+  align-items: start;
+}
+
+.contents {
+  position: sticky;
+  top: calc(var(--header-h) + var(--space-5));
+  display: grid;
+  border-top: 1px solid var(--line-strong);
+}
+
+.tab {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  gap: 0.2rem 0;
+  align-items: baseline;
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  color: var(--fg-soft);
+  transition: color var(--dur-1);
+}
+
+.tab:hover,
+.tab[aria-selected='true'] {
+  color: var(--fg);
+}
+
+.num {
+  grid-row: 1 / span 2;
+  color: var(--fg-mute);
+}
+
+.tab[aria-selected='true'] .num {
+  color: var(--accent-text);
+}
+
+.tabTitle {
+  font-family: var(--font-serif);
+  font-size: var(--step-2);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.tab[aria-selected='true'] .tabTitle {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  text-decoration-color: var(--accent);
+}
+
+.tabMeta {
+  grid-column: 2;
+  color: var(--fg-mute);
+}
+
+.essay {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-6);
+  max-width: var(--measure);
+}
+
+.head {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-weight: 340;
+  font-size: var(--step-4);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.meta {
+  color: var(--fg-mute);
+}
+
+.body {
+  font-family: var(--font-serif);
+  font-size: var(--step-1);
+  line-height: 1.7;
+}
+
+.body p + p {
+  margin-top: 1.1em;
+}
+
+/* The opening line set a size larger, as a printed essay's first line. */
+.body p:first-child {
+  font-size: 1.2em;
+  line-height: 1.5;
+}
+
+.open {
+  margin-top: var(--space-2);
+}
+
+/* ——— Other writing ———————————————————————————————————————————————— */
+.archive {
+  margin-top: var(--space-9);
+  border-top: 1px solid var(--line-strong);
+}
+
+.archiveLink {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr) auto;
+  gap: var(--space-4);
+  align-items: baseline;
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+}
+
+.archiveTitle {
+  font-family: var(--font-serif);
+  font-size: var(--step-1);
+  transition: color var(--dur-1);
+}
+
+.archiveLink:hover .archiveTitle,
+.archiveLink:focus-visible .archiveTitle {
+  color: var(--accent-text);
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  .contents {
+    position: static;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    column-gap: var(--space-5);
+  }
+
+  .tabTitle {
+    font-size: var(--step-1);
+  }
+}
+
+@media (max-width: 600px) {
+  .archiveLink {
+    grid-template-columns: 1fr;
+    gap: var(--space-1);
+  }
+}

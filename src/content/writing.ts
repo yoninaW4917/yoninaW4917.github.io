@@ -14,7 +14,7 @@ import type { WritingEntry } from './types';
 */
 
 export const collection = {
-  title: 'Between Moments',
+  title: 'Essays',
 };
 
 export const writing: WritingEntry[] = [
