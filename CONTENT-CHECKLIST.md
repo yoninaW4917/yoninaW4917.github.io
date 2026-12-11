@@ -65,6 +65,7 @@ of this is urgent. Formats: [public/media/README.md](public/media/README.md).
 | Item | File | Where to set it | Purpose |
 | ---- | ---- | --------------- | ------- |
 | [ ] **Account view total** (exact, from Instagram Insights → Account → Views, "all time" or the longest range offered) | none | `src/content/reels.ts` → `accountViews.value` and `asOf` (`'2026-12'`) | The large number on the homepage chapter and the exhibition. Hidden while `null`. Do not use the sum of the featured reels. |
+| [ ] **Your own export of reel DWZCiUljSRx** (its licensed music does not play in Instagram embeds) | `public/media/reels/DWZCiUljSRx.mp4`, H.264, vertical, ≤ 15 MB | `src/content/reels.ts` → `video` on that entry | Lets it play on the site like the other two. Until then it shows its cover and "Watch on Instagram". Optional for the other reels. |
 | [ ] **Fourth featured reel**: your pick | `public/media/reels/<shortcode>.webp`, 640 × 1136, WebP | `src/content/reels.ts` → add an entry to `featuredReels` | Completes the four-cover exhibition. The three you chose are in place. |
 | [ ] **Context for each reel** (optional): the brand or campaign it was made for, what you did (concept, filming, editing…), and its views with the month you read them | none | `src/content/reels.ts` → `context` on each entry | Shown in the reel viewer on `/media`, one line each, only for the fields you set. Leave out anything you cannot confirm. |
 | [ ] **When you made UGC**: the years, if you would like them shown | none | `src/pages/media/MediaPage.tsx` → the hero facts | The page currently shows only the dates of the selected pieces (Feb – May 2026). |
@@ -79,8 +80,9 @@ DX7oyZSv0LN, DXngOXYDOpq, DXeXdyIjlLe.
 
 ### The Listening Room: 3 recordings
 
-Until at least one file exists, the room lists the programme and says
-"Recordings forthcoming". No player controls are shown.
+Until at least one file exists, the room shows the milestones and a short
+repertoire list headed "Repertoire · recordings to come". No player controls
+are shown.
 
 | Item | File | Where to set it |
 | ---- | ---- | --------------- |
@@ -169,23 +171,22 @@ and change anything that doesn't sound like you.
 - [ ] The disclaimer under the AI tools (_"…They are not a diagnosis."_)
       → `src/pages/research/ResearchPage.tsx`
 - [ ] The seven scouting-cycle station descriptions → `robotics.ts`, `workflow`
-- [ ] The Creative headlines: _"Drawn, played, written."_ (homepage chapter,
-      `src/pages/home/scenes/ExpressionScene.tsx`) and _"Seen, heard, written."_
-      (`src/pages/creative/CreativePage.tsx`)
-- [ ] The UGC line, on the homepage and `/media`: _"Short-form video from my
-      time as a User-Generated Content (UGC) creator."_ → `reels.ts`,
+- [ ] The Creative headline: _"Drawings, piano and essays"_ (homepage chapter,
+      `src/pages/home/scenes/ExpressionScene.tsx`, and
+      `src/pages/creative/CreativePage.tsx`)
+- [ ] The UGC line, on the homepage and `/media`: _"Short-form videos I made
+      as a User-Generated Content (UGC) creator, published on Instagram."_ → `reels.ts`,
       `contentPractice.summary`. It is in the past tense because this is
       previous work.
 - [ ] The Polypass line under the reels → `reels.ts`, `contentPractice.also`
-- [ ] The short room intros: _"My own drawings: graphite in the sketchbook,
-      and digital."_, _"Personal reflections, in my own words."_
-      (`CreativePage.tsx`), _"My two sole-authored reviews…"_ (`ResearchPage.tsx`),
+- [ ] The Sketchbook intro: _"Graphite drawings from my sketchbook, and
+      digital sketches."_ (`CreativePage.tsx`), _"My two sole-authored reviews…"_ (`ResearchPage.tsx`),
       _"My writing for the team…"_ (`RoboticsPage.tsx`)
 - [ ] The Credit Valley Hospital line in the Listening Room → `piano.ts`, `pianoNote`
 - [ ] The alt text on the four drawings: it describes what each shows, in
       words a screen-reader user hears → `artwork.ts`, `image.alt`
 - [ ] Narratives on the featured achievements (debate team, robotics, NCWIT,
-      hospital piano), now behind "The story" → `achievements.ts`, `narrative`
+      hospital piano), shown in full under "Leadership & service" → `achievements.ts`, `narrative`
 - [ ] The Contact lede → `src/pages/contact/ContactPage.tsx`
 
 ## 7. Optional, later
@@ -207,8 +208,9 @@ and change anything that doesn't sound like you.
   appears only in the UGC & Digital Media chapter and on `/media`, never on Contact, in
   the footer or in the site's structured data.
 - Reel covers and drawings are served from this site, re-encoded so they
-  carry no camera or location metadata. Nothing is embedded from Instagram;
-  each reel opens on Instagram only when a visitor follows its link.
+  carry no camera or location metadata. A reel's official Instagram embed
+  loads only when a visitor opens that reel; nothing is downloaded from
+  Instagram.
 - YouTube loads nothing until a visitor opens a talk. Piano recordings load
   only when a visitor presses play.
 - The raw screenshots and photographs you supplied live in `intake/`, which

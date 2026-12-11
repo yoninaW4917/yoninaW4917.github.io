@@ -14,16 +14,20 @@ destination, not a step in a sequence:
 
 | Chapter                    | Exhibition      | Theme     |
 | -------------------------- | --------------- | --------- |
-| 01 Identity                | the tour itself | paper     |
-| 02 Health Research         | `/research`     | clinic    |
-| 03 Achievements            | `/achievements` | archive   |
-| 04 Robotics & Engineering  | `/robotics`     | blueprint |
-| 05 UGC & Digital Media     | `/media`        | screen    |
-| 06 Drawing, Piano & Writing| `/creative`     | umber     |
-| 07 Contact                 | `/contact`      | paper     |
+| 01 About                                | the tour itself | paper     |
+| 02 Achievements & Extracurriculars      | `/achievements` | archive   |
+| 03 Biomedical Research & Health Innov.  | `/research`     | clinic    |
+| 04 Robotics & Engineering               | `/robotics`     | blueprint |
+| 05 UGC & Digital Media                  | `/media`        | screen    |
+| 06 Art, Piano & Writing                 | `/creative`     | umber     |
+| 07 Contact                              | `/contact`      | paper     |
+
+The order lives in one place, the `order` array in `src/content/chapters.ts`.
+Chapter numbers, the rail, the Index, page kickers and "next exhibition"
+suggestions are all derived from it, so reordering means moving one entry.
 
 Entering an exhibition is a deliberate choice, made from its chapter's single
-"Explore …" link or from the Index. Every exhibition is the child of exactly
+link (its `routeLabel`, such as "See all achievements" or "Watch the videos") or from the Index. Every exhibition is the child of exactly
 one chapter, so "back" always has one meaning. (Until this refinement, Digital
 Media and the studio shared `/creative`; `/creative#content` now redirects to
 `/media`.)
@@ -86,13 +90,15 @@ With reduced motion they are skipped entirely.
 
 ## Consistent interaction rules
 
-- One verb per action. Entering an exhibition is always "Explore …";
-  returning is always "Return to the tour" or "← Chapter NN".
+- One link per chapter into its exhibition, labelled with what the visitor
+  will find there ("See the research", "Watch the videos"); returning is always "Return to the tour" or "← Chapter NN".
 - Links that leave the site carry ↗ and open in a new tab. Links inside it
   carry → or ←.
 - Anything that opens over the page (Index, viewers, the full-screen drawing,
   the publication panel) is a dialog: focus moves in, Escape closes, focus
   returns to what opened it.
+- Work is shown first. Essays are set in full on the page; a reel plays
+  from one click on its cover; a recording plays from one click on its row.
 - Hover previews have a touch equivalent: on a touch screen, the first tap on
   a reel cover brings it forward, and a second tap opens it.
 - Secondary detail sits behind a disclosure whose toggle is the datum.

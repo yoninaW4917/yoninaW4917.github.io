@@ -105,13 +105,17 @@ Common edits:
   blank line between paragraphs, exactly as written. Then add an entry to
   `writing.ts` with the same `slug`, a one-line `excerpt` taken from the text,
   and `collection: 'between-moments'`. `motif` is optional: `'passing'` (rows
-  of dots drifting past, a train window) or `'clock'` (twenty ticks). The
-  studio page shows only the title and excerpt; the full text is on the
-  essay's own page, with a reading-progress line.
+  of dots drifting past, a train window) or `'clock'` (twenty ticks), shown in
+  the reading view. The studio page sets every essay in full, one at a time,
+  with a list to switch between them; each also has its own reading view.
 - **Add a reel.** Save its cover as `public/media/reels/<shortcode>.webp`
   (640 × 1136) and add an entry to `featuredReels` in `reels.ts`, keeping the
   caption as posted. The homepage shows the first three; `/media` shows up
-  to four. Each links to the original on Instagram. An optional `context`
+  to four. A reel plays on the site through Instagram's official embed when
+  `embeds: true`; set `embeds: false` for a reel whose music Instagram will
+  not play in embeds. To play a reel from this site instead, save your own
+  export as `public/media/reels/<shortcode>.mp4` and set `video`. A reel with
+  neither shows its cover and a "Watch on Instagram" link. An optional `context`
   (brand, your contribution, views) appears in the viewer only when set; add
   it only from verified sources.
 - **Show the account's total views.** In `reels.ts`, set
@@ -121,8 +125,9 @@ Common edits:
   never use the sum of the featured reels.
 - **Add a piano recording.** Save your own recording as
   `public/media/piano/<file>.mp3` (names in `piano.ts`) and set that track's
-  `src`. The player appears as soon as one track has a file; until then the
-  room shows the programme as "Recordings forthcoming".
+  `src`. The player appears as soon as one track has a file, with that row
+  playable in one click; until then the room shows the milestones and a short
+  repertoire list marked "recordings to come", with no play controls.
 - **Add a drawing.** Save `<id>.webp` and a 720 px-wide `<id>-sm.webp` in
   `public/media/artwork/`, uncropped, and add an entry to `artworks` with its
   real dimensions, a `date` (or `null`) and alt text describing what it shows.
@@ -240,8 +245,9 @@ durations, defined once in `tokens.css` and `src/lib/motion.ts`.
   appear in their finished state, the settle and the datum's travel are off,
   reveals are instant and view transitions are skipped. Nothing is lost.
 
-**Media policy.** Nothing autoplays. Reel covers and drawings are served from
-this site; nothing is embedded from Instagram. Talks load from the
+**Media policy.** Nothing autoplays with sound. Reel covers and drawings are
+served from this site. A reel's Instagram embed (or its local `.mp4`) loads
+only when a visitor opens that reel, and only one plays at a time. Talks load from the
 privacy-enhanced `youtube-nocookie` domain only when opened. Piano recordings
 use one shared player with `preload="none"`, so no audio is fetched until a
 visitor presses play, and only one track plays at a time. The Listening Room's

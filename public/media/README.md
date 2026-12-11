@@ -7,6 +7,7 @@ entry there, and nothing is ever shown as an empty frame or a dead player.
 | Folder      | What goes here | Filename | Entry in |
 | ----------- | -------------- | -------- | -------- |
 | `reels/`    | Reel cover, 9:16, 640 × 1136, WebP, ≤ 80 KB | `<shortcode>.webp` (the code in the Instagram URL) | `src/content/reels.ts` → `featuredReels` |
+| `reels/`    | Optional: your own export of a reel, vertical H.264 MP4, ≤ 15 MB | `<shortcode>.mp4` | `src/content/reels.ts` → that reel's `video` |
 | `artwork/`  | A drawing: full size (≈ 1440 px long side for photographs, native size for digital work) and a 720 px-wide copy | `<id>.webp` and `<id>-sm.webp` | `src/content/artwork.ts` → `artworks` |
 | `piano/`    | Your own recording, MP3 192–256 kbps or AAC `.m4a`, ≤ 15 MB | `chopin-ballade-no-1.mp3`, `rachmaninoff-prelude-c-sharp-minor.mp3`, `debussy-clair-de-lune.mp3` | `src/content/piano.ts` → `tracks[].src` |
 | `scouting/` | Scouting guide and handbook covers (`.jpg`) and PDF exports | lowercase-with-hyphens | `src/content/robotics.ts` → `documents` |
