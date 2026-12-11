@@ -367,3 +367,53 @@
     display: none;
   }
 }
+
+/* ——— Live site ——————————————————————————————————————————————————— */
+.live {
+  margin-top: var(--space-5);
+}
+
+.liveLink {
+  align-items: center;
+  padding-bottom: 0.4em;
+  font-size: var(--step-0);
+  color: var(--fg);
+  border-bottom: 1px solid var(--line-strong);
+  transition: border-color var(--dur-2) var(--ease-out);
+}
+
+.liveLink:hover,
+.liveLink:focus-visible {
+  border-color: var(--accent);
+}
+
+.liveLink :global(.arrow) {
+  color: var(--accent-text);
+}
+
+/* The datum, marking the platform as live */
+.liveDot {
+  position: relative;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .liveDot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 1px solid var(--signal);
+    animation: live-ring 2.4s var(--ease-out) infinite;
+  }
+}
+
+@keyframes live-ring {
+  from {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  to {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}

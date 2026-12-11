@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 import { chapterById } from '../../../content/chapters';
-import { researchIntro } from '../../../content/research';
+import { healthHubUs, researchIntro } from '../../../content/research';
 import { Datum } from '../../../components/ui/Datum';
 import type { HoldBuilder } from '../choreography';
 import home from '../Home.module.css';
@@ -12,10 +12,10 @@ import s from './ResearchScene.module.css';
   the work it led to.
 */
 const BRANCHES = [
-  { id: 'build', verb: 'Build', title: 'HealthHubUs', meta: 'Health platform · 2023 –', x: 452, y: 92 },
+  { id: 'build', verb: 'Build', title: 'HealthHubUs', meta: 'Health platform · 2023 –', x: 452, y: 92, href: healthHubUs.site.href },
   { id: 'investigate', verb: 'Investigate', title: 'Two papers', meta: 'NHSJS · 2025', x: 520, y: 250 },
   { id: 'speak', verb: 'Speak', title: 'Two TEDx talks', meta: 'TEDxGarth Webb School', x: 452, y: 408 },
-];
+] as { id: string; verb: string; title: string; meta: string; x: number; y: number; href?: string }[];
 const ORIGIN = { x: 70, y: 250 };
 const W = 640;
 const H = 500;
@@ -74,7 +74,17 @@ export function ResearchScene() {
               style={{ left: `${(b.x / W) * 100}%`, top: `${(b.y / H) * 100}%` }}
             >
               <span className="t-label mute">{b.verb}</span>
-              <span className={s.labelTitle}>{b.title}</span>
+              {b.href ? (
+                <a href={b.href} target="_blank" rel="noreferrer" className={`${s.labelTitle} ${s.labelLink}`}>
+                  {b.title}
+                  <span className={s.labelArrow} aria-hidden="true">
+                    ↗
+                  </span>
+                  <span className="visually-hidden"> (opens the live site)</span>
+                </a>
+              ) : (
+                <span className={s.labelTitle}>{b.title}</span>
+              )}
               <span className={s.labelMeta}>{b.meta}</span>
             </div>
           ))}

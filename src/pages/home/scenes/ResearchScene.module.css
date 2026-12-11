@@ -93,6 +93,35 @@
   color: var(--fg-soft);
 }
 
+/* The one branch that leads somewhere live */
+.labelLink {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 0.18em;
+  transition: text-decoration-color var(--dur-2) var(--ease-out);
+}
+
+.labelLink:hover,
+.labelLink:focus-visible {
+  text-decoration-color: var(--accent);
+}
+
+.labelArrow {
+  display: inline-block;
+  margin-left: 0.35em;
+  vertical-align: 0.6em;
+  font-family: var(--font-mono);
+  font-size: 0.5em;
+  color: var(--accent-text);
+  transition: transform var(--dur-2) var(--ease-out);
+}
+
+.labelLink:hover .labelArrow,
+.labelLink:focus-visible .labelArrow {
+  transform: translate(0.18em, -0.18em);
+}
+
 @media (max-width: 900px) {
   .scene {
     align-content: center;

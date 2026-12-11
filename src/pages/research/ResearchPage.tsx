@@ -6,6 +6,7 @@ import { Section } from '../../components/ui/Section';
 import { Reveal } from '../../components/ui/Reveal';
 import { NextDoor } from '../../components/layout/NextDoor';
 import { MotionScope } from '../../components/ui/MotionScope';
+import { Datum } from '../../components/ui/Datum';
 import { usePageTheme } from '../../lib/theme';
 import { useDocumentMeta } from '../../lib/useDocumentMeta';
 import { formatDate } from '../../lib/format';
@@ -86,7 +87,20 @@ export default function ResearchPage() {
           index="Act I"
           label="Build"
           title={healthHubUs.name}
-          intro={<p>{healthHubUs.summary}</p>}
+          intro={
+            <>
+              <p>{healthHubUs.summary}</p>
+              <p className={s.live}>
+                <a href={healthHubUs.site.href} target="_blank" rel="noreferrer" className={`${s.liveLink} arrow-link`}>
+                  <Datum size="0.55em" className={s.liveDot} />
+                  {healthHubUs.site.label}
+                  <span className="arrow" data-dir="up-right" aria-hidden="true">
+                    ↗
+                  </span>
+                </a>
+              </p>
+            </>
+          }
         >
           <div className={`${s.build} wrap`}>
             <dl className={s.impact}>

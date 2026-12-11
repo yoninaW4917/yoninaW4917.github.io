@@ -34,6 +34,7 @@ export const healthHubUs = {
     { name: 'Yonina Wu', role: 'Founder & Developer' },
     { name: 'Tony Yin', role: 'UI Designer' },
   ],
+  site: { label: 'Explore HealthHubUs', href: 'https://yoninawu.me/HealthHubUs/' },
   archive: { label: 'Archived HealthHubUs site', href: 'https://healthhubuscom.wixsite.com/healthhubus' },
 };
 
