@@ -7,15 +7,15 @@ import styles from './NotFound.module.css';
 
 export default function NotFound() {
   usePageTheme('paper');
-  useDocumentMeta('/404', { title: 'Not found — Yonina Wu', description: 'This room does not exist.' });
+  useDocumentMeta('/404', { title: 'Not found — Yonina Wu', description: 'Page not found.' });
   return (
     <main className={`${styles.page} wrap`} data-theme="paper">
       <p className="t-label mute">Error 404</p>
       <h1 className={styles.title}>
-        No room here
+        Page not found
         <Datum size="0.16em" />
       </h1>
-      <p className={`${styles.lede} t-lede soft`}>The page you followed doesn’t exist, or has moved. These rooms do:</p>
+      <p className={`${styles.lede} t-lede soft`}>This page doesn’t exist or has moved. Here is everything on the site:</p>
       <ul role="list" className={styles.list}>
         {chapters.map((c) => (
           <li key={c.id}>
