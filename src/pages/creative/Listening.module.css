@@ -84,11 +84,6 @@
   background: var(--accent);
 }
 
-.forthcoming {
-  align-self: end;
-  color: var(--fg-soft);
-}
-
 /* ——— Controls ————————————————————————————————————————————————————— */
 .controls {
   display: grid;
@@ -271,25 +266,33 @@ button.track:focus-visible {
   color: var(--fg-mute);
 }
 
-/* The current track's datum, breathing while it plays */
-.now {
+/* Each playable row shows what a click does: a play triangle, or pause bars
+   while that piece is playing. */
+.rowPlay {
   align-self: center;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--accent);
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 7px 0 7px 11px;
+  border-color: transparent transparent transparent var(--accent);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .now {
-    animation: breathe 1.6s var(--ease-in-out) infinite alternate;
-  }
+.rowPlay[data-playing] {
+  width: 11px;
+  height: 14px;
+  border: 0;
+  border-inline: 4px solid var(--accent);
 }
 
-@keyframes breathe {
-  to {
-    scale: 1.6;
-  }
+.repertoire {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 40rem;
+  margin-top: var(--space-7);
+}
+
+.repertoireHead {
+  color: var(--fg-soft);
 }
 
 @media (max-width: 900px) {
@@ -319,4 +322,8 @@ button.track:focus-visible {
   .entryTitle {
     font-size: var(--step-1);
   }
+}
+
+.repertoire .track {
+  padding-block: var(--space-3);
 }

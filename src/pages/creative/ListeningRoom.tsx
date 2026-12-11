@@ -7,7 +7,11 @@ import c from './Creative.module.css';
 import s from './Listening.module.css';
 
 /*
-  The Listening Room: a record sleeve with a programme of three pieces.
+  Piano: my recordings, and the milestones behind them.
+
+  With at least one recording: the player comes first. The programme is a
+  list of play buttons, one click each, beside a sleeve whose dots move with
+  the sound.
 
   One <audio> element serves every track, so only one can ever play. It uses
   preload="none": nothing downloads until a visitor presses play. The dots on
@@ -15,8 +19,9 @@ import s from './Listening.module.css';
   a band of the recording's real frequency spectrum (Web Audio AnalyserNode).
   With reduced motion, or while paused, they rest on the lines.
 
-  Tracks without a file are listed but cannot be selected. If no track has a
-  file yet, the room says the recordings are forthcoming and shows no controls.
+  Tracks without a file are listed but cannot be selected. With no files yet,
+  the milestones come first and the repertoire is a short list marked
+  "Recording to come", with no sleeve and no controls.
 */
 
 const DOTS = 28;
@@ -260,7 +265,7 @@ function Player() {
                   {t.from && <span className={s.from}>{t.from}</span>}
                 </span>
               </span>
-              {isCurrent && playing && <span className={s.now} aria-hidden="true" />}
+              {t.src && <span className={s.rowPlay} data-playing={isCurrent && playing ? '' : undefined} aria-hidden="true" />}
             </>
           );
           return (
@@ -289,17 +294,14 @@ function Player() {
   );
 }
 
-/* No recordings yet: the programme, the staff at rest, and one honest line. */
-function Forthcoming() {
+/* No recordings yet: the repertoire, plainly, with nothing that looks playable. */
+function Repertoire() {
   return (
-    <div className={s.room}>
-      <div className={s.sleeve}>
-        <p className={`${s.composer} t-label`}>My programme</p>
-        <p className={s.work}>Chopin, Rachmaninoff, Debussy</p>
-        <DotField analyser={null} playing={false} />
-        <p className={`${s.forthcoming} t-label`}>My recordings are forthcoming</p>
-      </div>
-      <ol className={s.programme} aria-label="Programme">
+    <div className={s.repertoire}>
+      <p className={`${s.repertoireHead} t-label`}>
+        Repertoire <span className="mute">· recordings to come</span>
+      </p>
+      <ol className={s.programme} aria-label="Repertoire">
         {tracks.map((t, i) => (
           <li key={t.id}>
             <div className={s.track} data-pending="">
@@ -319,39 +321,55 @@ function Forthcoming() {
   );
 }
 
+function Milestones() {
+  return (
+    <Reveal className={c.staff}>
+      <div className={c.staffLines} aria-hidden="true">
+        {[0, 1, 2, 3, 4].map((l) => (
+          <span key={l} style={{ top: `${l * 25}%` }} />
+        ))}
+      </div>
+      <ol className={c.moments} aria-label="Milestones">
+        {pianoMoments.map((m, i) => (
+          <li
+            key={m.id}
+            className={c.moment}
+            style={{
+              left: `${10 + (i * 60) / Math.max(1, pianoMoments.length - 1)}%`,
+              top: `${100 - m.pitch * 12.5}%`,
+              ['--i' as string]: i,
+            }}
+          >
+            <span className={c.head} aria-hidden="true" />
+            <span className={c.stem} aria-hidden="true" />
+            <span className={c.momentText}>
+              <span className={`${c.momentDate} t-label`}>{formatDate(m.date, 'short')}</span>
+              <span className={c.momentTitle}>{m.title}</span>
+              <span className={c.momentDetail}>{m.detail}</span>
+            </span>
+          </li>
+        ))}
+      </ol>
+    </Reveal>
+  );
+}
+
+export const hasRecordings = playable.length > 0;
+
 export function ListeningRoom() {
   return (
     <div className="wrap">
-      {playable.length > 0 ? <Player /> : <Forthcoming />}
-
-      <Reveal className={c.staff}>
-        <div className={c.staffLines} aria-hidden="true">
-          {[0, 1, 2, 3, 4].map((l) => (
-            <span key={l} style={{ top: `${l * 25}%` }} />
-          ))}
-        </div>
-        <ol className={c.moments} aria-label="Milestones">
-          {pianoMoments.map((m, i) => (
-            <li
-              key={m.id}
-              className={c.moment}
-              style={{
-                left: `${10 + (i * 60) / Math.max(1, pianoMoments.length - 1)}%`,
-                top: `${100 - m.pitch * 12.5}%`,
-                ['--i' as string]: i,
-              }}
-            >
-              <span className={c.head} aria-hidden="true" />
-              <span className={c.stem} aria-hidden="true" />
-              <span className={c.momentText}>
-                <span className={`${c.momentDate} t-label`}>{formatDate(m.date, 'short')}</span>
-                <span className={c.momentTitle}>{m.title}</span>
-                <span className={c.momentDetail}>{m.detail}</span>
-              </span>
-            </li>
-          ))}
-        </ol>
-      </Reveal>
+      {hasRecordings ? (
+        <>
+          <Player />
+          <Milestones />
+        </>
+      ) : (
+        <>
+          <Milestones />
+          <Repertoire />
+        </>
+      )}
     </div>
   );
 }
