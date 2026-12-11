@@ -4,7 +4,7 @@
 }
 
 .text {
-  grid-column: 1 / span 6;
+  grid-column: 1 / span 8;
   display: grid;
   gap: var(--space-4);
   align-content: start;
@@ -14,11 +14,6 @@
   font-size: clamp(2.1rem, 1.3rem + 2.9vw, 4.1rem);
 }
 
-.body {
-  color: var(--fg-soft);
-  max-width: 40ch;
-}
-
 /* ——— The band ——————————————————————————————————————————————————— */
 .band {
   grid-column: 1 / -1;
@@ -26,17 +21,23 @@
   margin-inline: calc(var(--gutter) * -1);
   overflow-x: auto;
   overflow-y: hidden;
-  min-height: 21rem;
+  min-height: 24rem;
   align-self: stretch;
   scrollbar-width: thin;
 }
 
 .track {
+  /* One column per date. A label may be two columns wide (its neighbours'
+     labels sit on the other side of the axis), less a gap. */
+  --col: 10.5rem;
+  --mx: 1rem; /* the marker's distance into its column */
+  --stem: 1.75rem; /* gap between the axis and the nearest line of text */
   position: relative;
-  width: max(2400px, 330vw);
+  width: max-content;
   height: 100%;
-  min-height: 21rem;
+  min-height: 24rem;
   margin-inline: var(--gutter);
+  padding-right: var(--col);
 }
 
 .axis {
@@ -48,29 +49,48 @@
   background: var(--line-strong);
 }
 
-.yearTick {
+.items {
+  display: flex;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A year divider: a short tick across the axis, the year set on the line. */
+.yearMark {
+  position: relative;
+  flex: none;
+  width: 4.5rem;
+}
+
+.yearMark span {
   position: absolute;
   top: 50%;
-  height: 50%;
-  border-left: 1px solid var(--line);
-  padding-left: 0.5rem;
-  display: flex;
-  align-items: flex-end;
+  left: 0;
+  transform: translateY(-50%);
+  padding: 0.3rem 0.55rem;
+  border-left: 1px solid var(--fg-mute);
+  background: var(--bg);
+  line-height: 1;
   color: var(--fg-mute);
 }
 
 .mark {
-  position: absolute;
-  top: 50%;
-  width: 0;
+  position: relative;
+  flex: none;
+  width: var(--col);
 }
 
+/* 11 px across, centred on the 1 px connector and the 1 px axis. */
 .dot {
   position: absolute;
-  left: -5px;
-  top: -5px;
-  width: 10px;
-  height: 10px;
+  z-index: 1;
+  left: calc(var(--mx) - 5px);
+  top: calc(50% - 5px);
+  width: 11px;
+  height: 11px;
+  box-sizing: border-box;
   border-radius: 50%;
   background: var(--bg);
   border: 1.5px solid var(--fg);
@@ -79,42 +99,28 @@
     transform var(--dur-2) var(--ease-out);
 }
 
-.stem {
-  position: absolute;
-  left: 0;
-  width: 1px;
-  background: var(--line-strong);
-  height: calc(1.6rem + var(--level) * 3.3rem);
-}
-
-.mark[data-side='above'] .stem {
-  bottom: 6px;
-}
-
-.mark[data-side='below'] .stem {
-  top: 6px;
-}
-
+/* The label's left border is the connector: it runs from the first line of
+   text to the axis, so the two can never separate. */
 .markLabel {
   position: absolute;
-  left: -1px;
+  left: var(--mx);
   display: grid;
-  gap: 0.1rem;
+  gap: 0.35rem;
   width: max-content;
-  max-width: 15rem;
+  max-width: calc(2 * var(--col) - var(--mx) - 1.5rem);
   padding-left: 0.6rem;
   border-left: 1px solid var(--line-strong);
-  background: var(--bg);
-  z-index: 1;
   transition: color var(--dur-2);
 }
 
 .mark[data-side='above'] .markLabel {
-  bottom: calc(1.6rem + var(--level) * 3.3rem + 6px);
+  bottom: 50%;
+  padding-bottom: var(--stem);
 }
 
 .mark[data-side='below'] .markLabel {
-  top: calc(1.6rem + var(--level) * 3.3rem + 6px);
+  top: calc(50% + 1px);
+  padding-top: var(--stem);
 }
 
 .markDate {
@@ -123,6 +129,14 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--fg-mute);
+}
+
+.markTitles {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .markTitle {
@@ -194,12 +208,9 @@
     grid-column: 1 / -1;
   }
 
-  .body {
-    display: none;
-  }
-
   .track {
-    width: max(2900px, 740vw);
+    --col: 8.25rem;
+    min-height: 26rem;
   }
 
   .head {
@@ -211,17 +222,8 @@
     right: 0.9rem;
   }
 
-  .markLabel {
-    max-width: 9.5rem;
-  }
-
   .markTitle {
     font-size: var(--step--1);
   }
 }
 
-@media (max-height: 760px) and (min-width: 901px) {
-  .body {
-    display: none;
-  }
-}
