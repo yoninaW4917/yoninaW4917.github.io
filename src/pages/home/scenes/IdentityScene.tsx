@@ -7,8 +7,8 @@ import home from '../Home.module.css';
 import s from './IdentityScene.module.css';
 
 /*
-  01 — Identity. The opening plate of the exhibition: a name, a single
-  sentence of positioning, the evidence for it, and the table of contents.
+  About. The opening plate: a name, two plain sentences on what I study and
+  what I have done, the strongest distinctions, and the table of contents.
   The full stop after the name is the datum: the mark that will travel
   through every room that follows.
 */

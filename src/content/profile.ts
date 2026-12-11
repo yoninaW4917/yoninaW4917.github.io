@@ -15,18 +15,17 @@ export const profile = {
   location: 'Toronto, Ontario',
   hometown: 'Oakville, Ontario',
 
-  /** The statement a visitor should absorb in the first ten seconds. */
+  /** Two plain sentences: what I study, and the work the site shows. */
   statement:
-    'I build tools for decisions made with incomplete information, and I write down how they work so other people can build on them.',
+    'I study Engineering Science at the University of Toronto. I founded HealthHubUs, published two papers on Canadian healthcare, and led scouting and strategy for FRC Team 5409.',
 
   /** Grounded proof points, each traceable to the résumé or a public source. */
   credentials: [
-    'Founder, HealthHubUs',
-    'Two papers, NHSJS 2025',
+    'NCWIT Aspirations in Computing National Winner, 2026',
+    'Two papers in NHSJS, 2025',
     'Two TEDx talks',
-    'FRC 5409 scouting & strategy lead',
-    'NCWIT Aspirations in Computing, National Winner',
-    'Pianist, RCM Level 10',
+    'AMC 12 top 1%, AIME qualifier',
+    'RCM Level 10, First Class Honours',
   ],
 
   interests: ['Health technology', 'Applied AI', 'Robotics & strategy', 'Public policy', 'Music', 'Writing'],

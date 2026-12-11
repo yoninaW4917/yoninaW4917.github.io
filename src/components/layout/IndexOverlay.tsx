@@ -97,7 +97,7 @@ export function IndexOverlay({ open, onClose }: Props) {
     >
       <div className={styles.inner}>
         <div className={styles.head}>
-          <p className={`${styles.kicker} t-label`}>Index · the tour and its exhibitions</p>
+          <p className={`${styles.kicker} t-label`}>Index · every chapter and exhibition</p>
           <p className={`${styles.legend} t-label`} aria-hidden="true">
             <span data-state="here">You are here</span>
             <span data-state="visited">Visited</span>

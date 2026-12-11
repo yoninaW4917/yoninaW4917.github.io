@@ -1,8 +1,7 @@
 import { Link } from 'react-router';
 import { chapterById } from '../../../content/chapters';
 import { artworks } from '../../../content/artwork';
-import { tracks } from '../../../content/piano';
-import { collection, writing } from '../../../content/writing';
+import { writing } from '../../../content/writing';
 import { Datum } from '../../../components/ui/Datum';
 import { enterProps } from '../../../lib/journey';
 import type { HoldBuilder } from '../choreography';
@@ -10,16 +9,15 @@ import home from '../Home.module.css';
 import s from './ExpressionScene.module.css';
 
 /*
-  06 — Drawing, piano, writing. The datum becomes a note head. While pinned,
-  the five lines of a staff are drawn across the room and three notes are set
-  on it, one for each room of the creative archive.
+  Art, piano, writing. The datum becomes a note head. While pinned, the five
+  lines of a staff are drawn across the room and three notes are set on it,
+  one for each room of the studio; each opens that room directly.
 */
-const surname = (name: string) => name.split(' ').at(-1);
 const essays = writing.filter((w) => w.collection === 'between-moments').length;
 const NOTES = [
-  { id: 'drawing', label: 'The Sketchbook', sub: `${artworks.length} drawings`, to: '/creative#drawing', pitch: 2, x: 30 },
-  { id: 'piano', label: 'The Listening Room', sub: tracks.map((t) => surname(t.composer)).join(' · '), to: '/creative#piano', pitch: 5, x: 55 },
-  { id: 'writing', label: collection.title, sub: `${essays} essays`, to: '/creative#writing', pitch: 7, x: 80 },
+  { id: 'drawing', label: 'Sketchbook', sub: `${artworks.length} drawings`, to: '/creative#drawing', pitch: 2, x: 30 },
+  { id: 'piano', label: 'Piano', sub: 'RCM Level 10, First Class Honours', to: '/creative#piano', pitch: 5, x: 55 },
+  { id: 'writing', label: 'Essays', sub: `${essays} to read in full`, to: '/creative#writing', pitch: 7, x: 80 },
 ];
 
 export function ExpressionScene() {
@@ -32,7 +30,7 @@ export function ExpressionScene() {
           <span style={{ viewTransitionName: 'kicker-expression' }}>{chapter.title}</span>
         </p>
         <h2 id="expression-title" className={`${s.headline} t-headline`}>
-          Drawn, played, written.
+          Drawings, piano and essays
         </h2>
         <Link to={chapter.route} {...enterProps(chapter.id)} className={`${home.cta} arrow-link`}>
           {chapter.routeLabel}

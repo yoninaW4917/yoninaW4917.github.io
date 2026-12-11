@@ -7,7 +7,7 @@ import home from '../Home.module.css';
 import s from './ContactScene.module.css';
 
 /*
-  07 — Contact. The datum comes to rest where it began: as a full stop.
+  Contact. The datum comes to rest where it began: as a full stop.
   The end of the tour offers its two ways on: start again, or open any
   exhibition from the index.
 */
@@ -27,7 +27,7 @@ export function ContactScene() {
         <span style={{ viewTransitionName: 'kicker-contact' }}>{chapter.title}</span>
       </p>
       <h2 id="contact-title" className={s.headline} data-contact-headline="">
-        The rest is a conversation
+        Get in touch
         <Datum anchor size="0.16em" className={s.stop} />
       </h2>
       <ul role="list" className={s.rows}>

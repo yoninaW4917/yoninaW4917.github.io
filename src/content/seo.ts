@@ -21,37 +21,35 @@ export const routeMeta: RouteMeta[] = [
     path: '/',
     title: 'Yonina Wu — Engineering Science, University of Toronto',
     description:
-      'Yonina Wu builds tools for decisions made with incomplete information: a health platform, a robotics scouting system, published research on Canadian healthcare, and a practice in piano, drawing and writing.',
+      'Yonina Wu, Engineering Science at the University of Toronto: achievements and scholarships, the HealthHubUs health platform, two papers on Canadian healthcare, FRC Team 5409 scouting and strategy, UGC videos, drawings, piano and essays.',
   },
   {
     path: '/research',
-    title: 'Health Research & Innovation — Yonina Wu',
+    title: 'Biomedical Research & Health Innovation — Yonina Wu',
     description:
-      'HealthHubUs, two papers in the National High School Journal of Science, and two TEDx talks on healthcare reform: one question pursued by building, investigating and speaking.',
+      'HealthHubUs, two papers in the National High School Journal of Science, and two TEDx talks on healthcare reform in Canada.',
   },
   {
     path: '/achievements',
-    title: 'Achievements & Beyond — Yonina Wu',
+    title: 'Achievements & Extracurriculars — Yonina Wu',
     description:
-      'An archive of scholarships, mathematics and computing awards, robotics and debate results, and the teams and programmes Yonina Wu founded.',
+      'Scholarships, mathematics and computing awards, robotics and debate results, and the teams and programmes Yonina Wu founded, 2022–2026.',
   },
   {
     path: '/robotics',
     title: 'Robotics — FRC Team 5409 Chargers — Yonina Wu',
     description:
-      'Scouting, strategy and programming for FIRST Robotics Competition Team 5409: the data system, the 37-page scouting guide, and the team handbook.',
+      'Scouting, strategy and programming for FIRST Robotics Competition Team 5409, a three-time World Championship qualifier: team results, the scouting guide and the team handbook.',
   },
   {
     path: '/media',
     title: 'UGC & Digital Media — Yonina Wu',
-    description:
-      'Selected short-form video from Yonina Wu’s time as a User-Generated Content (UGC) creator.',
+    description: 'Short-form videos Yonina Wu made as a User-Generated Content (UGC) creator, playable on the page.',
   },
   {
     path: '/creative',
-    title: 'Drawing, Piano & Writing — Yonina Wu',
-    description:
-      'The Sketchbook, the Listening Room and Between Moments: Yonina Wu’s drawings, piano and personal essays.',
+    title: 'Art, Piano & Writing — Yonina Wu',
+    description: 'Yonina Wu’s drawings, piano milestones and repertoire, and two personal essays to read in full.',
   },
   {
     path: '/contact',

@@ -1,3 +1,4 @@
+import { chapterById } from '../../content/chapters';
 import { mailto, profile, resumeLink } from '../../content/profile';
 import { usePageTheme } from '../../lib/theme';
 import { useDocumentMeta } from '../../lib/useDocumentMeta';
@@ -37,15 +38,15 @@ export default function ContactPage() {
           <ReturnLink chapter="contact" />
         </div>
         <p className={`${s.kicker} t-label`}>
-          <b>07</b>
+          <b>{chapterById('contact').number}</b>
           <span style={{ viewTransitionName: 'kicker-contact' }}>Contact</span>
         </p>
         <h1 className={s.headline}>
-          <RevealLines text="The rest is a conversation" />
+          <RevealLines text="Get in touch" />
           <Datum size="0.16em" transitionName="datum" className={s.stop} />
         </h1>
         <p className={`${s.lede} t-lede`}>
-          Write about research, robotics, a collaboration, or anything else on this site.
+          Write to me about research, robotics, a collaboration or anything else.
         </p>
 
         <ul role="list" className={s.rows}>
